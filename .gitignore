@@ -37,3 +37,6 @@ results/runlog/
 
 # Downloadable bundles duplicate the checked-in offline HTML and assets.
 /writeup/artifact/*.zip
+
+# Smoke runs of the open-system decoder grid are throwaway; keep them out of git
+/results/open_system_decoders/smoke/

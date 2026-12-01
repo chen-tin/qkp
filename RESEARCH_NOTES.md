@@ -893,7 +893,7 @@ The four unresolved completed physics comparisons are nearest-lattice loss, loss
 
 **Method and sources:** `quantum/torch_reference.py` ports the finite-ancilla, lumped-gate path of `quantum/reference_runner.simulate` and the `channels.py` unravelings to PyTorch. All randomness is drawn on the host from the same named numpy streams. `experiments/open_system_decoders.py` runs NL, the physics-mapped Bayes filter (matched and deliberately mismatched) and the frozen `h256_l3_s0.pt` LSTM on common random numbers. The loss anchor is Sivak et al. 2023 (arXiv:2211.09116; T1 610 us, cycle 9.848 us) as in docs/hardware.md. The dephasing values are stress values only; no hardware anchor exists in the repo. Conventions, mapping and caveats: [docs/open_system_gpu.md](docs/open_system_gpu.md).
 
-**Configuration and data:** smoke profile: cutoff 96, 4 trajectories per cardinal state, 2 cycles, seed 26113001, 14 conditions (7 loss/dephasing x AR(1) displacement off/on), sigma_m/L=.05, complex128, CPU. Run path: `results/open_system_decoders/smoke/<digest>/result.json`.
+**Configuration and data:** smoke profile: cutoff 96, 4 trajectories per cardinal state, 2 cycles, seed 26113001, 14 conditions (7 loss/dephasing x AR(1) displacement off/on), sigma_m/L=.05, complex128, CPU. Run path: `results/open_system_decoders/smoke/<digest>/result.json` (local only; smoke outputs are git-ignored).
 
 **Metric and decision rule:** six-cardinal mean logical fidelity per cycle and paired decoder-minus-NL differences with 95% intervals; existing stage gates. The cutoff +/-.01 equivalence analysis is not implemented yet.
 
