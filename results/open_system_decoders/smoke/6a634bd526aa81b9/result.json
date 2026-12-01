@@ -1,0 +1,3701 @@
+{
+  "config": {
+    "schema": 1,
+    "profile": "smoke",
+    "status": "UNVALIDATED",
+    "seed": 26113001,
+    "data_delta": 0.3,
+    "logical_bins": 192,
+    "per_state": 4,
+    "rounds": 2,
+    "cutoffs": [
+      96
+    ],
+    "sigma_m_over_L": 0.05,
+    "conditions": [
+      [
+        "off",
+        "off"
+      ],
+      [
+        "hw_sivak",
+        "off"
+      ],
+      [
+        "stress",
+        "off"
+      ],
+      [
+        "off",
+        "stress_low"
+      ],
+      [
+        "off",
+        "stress"
+      ],
+      [
+        "hw_sivak",
+        "stress_low"
+      ],
+      [
+        "stress",
+        "stress"
+      ]
+    ],
+    "displacement": [
+      "off",
+      "ar1_stress"
+    ],
+    "decoders": [
+      "nearest",
+      "bayes_matched",
+      "bayes_mismatched",
+      "lstm_256x3_s0"
+    ],
+    "measurement_resource": "smooth",
+    "gate_backend": "lumped",
+    "time_unit": "one QEC cycle (cycle_time=1)",
+    "loss_values": {
+      "off": 0.0,
+      "hw_sivak": 0.01614426229508197,
+      "stress": 0.1
+    },
+    "dephasing_values": {
+      "off": 0.0,
+      "stress_low": 0.001,
+      "stress": 0.01
+    },
+    "displacement_values": {
+      "off": [
+        0.0,
+        0.0
+      ],
+      "ar1_stress": [
+        0.05,
+        0.9
+      ]
+    },
+    "source_hashes": {
+      "experiments/open_system_decoders.py": "fdf398550ddde8404e7113a30e1ebf3c87adb708d626d78e0e966787e10d390f",
+      "quantum/torch_reference.py": "26c35b75b88dad08e9f2e1437ea103f7b61172e78297ddbaa4a2ae5c4f9c85b2",
+      "quantum/qutip_reference.py": "c01d7112d3a47f1e68970ed374b25811d4f28463dfbf56983b6bc38e24545de5",
+      "quantum/continuous_ancilla.py": "32a50a47a8ba8bb90686920a7fd0aa9cd0fdeb861d79367c406da234b8299616",
+      "quantum/reference_noise.py": "110f966222e8075f026300c5968eb4b0bfd3763b34c0ce85d50dd1741382ec6d",
+      "quantum/quality.py": "7620dd543356ef14fe93f2c805bc308aa727a1e25e0cc000110c849709c6546e",
+      "experiments/qutip_reference.py": "f4c3639de84f148b075e3437df0a034b6e5f3a8accfe16df41ea92da2c8abd4e",
+      "decoders/bayesian/grid_filter.py": "3a6befd5377552089d0b633a0689f043cd2dab9514d05cc0d6fa5acd877d7e06",
+      "simulator/sim.py": "90cf8a88cd14fe7f75e5bea7c64b8cedf98a8c7621d9d3487f699e55ac01d89e"
+    },
+    "checkpoint_sha256": "5f4486abe6368d0e071722923c85cfee829b0583b75e0655da2c52e891a115af",
+    "device": "cpu",
+    "device_name": "x86_64",
+    "dtype": "complex128",
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "qutip": "5.3.1",
+    "torch": "2.11.0+cu128"
+  },
+  "rows": [
+    {
+      "cutoff": 96,
+      "condition": "loss-off_deph-off_disp-off",
+      "loss_per_cycle": 0.0,
+      "eta": 1.0,
+      "dephasing_per_cycle": 0.0,
+      "displacement_sigma_q_over_L": 0.0,
+      "displacement_rho": 0.0,
+      "labels": {
+        "loss": "off",
+        "dephasing": "off",
+        "displacement": "off"
+      },
+      "bayes_assumed": {
+        "nearest": null,
+        "bayes_matched": {
+          "sigma_q": 0.01772453850905516,
+          "sigma_m": 0.0886226925452758,
+          "rho": 0.0
+        },
+        "bayes_mismatched": {
+          "sigma_q": 0.03544907701811032,
+          "sigma_m": 0.0886226925452758,
+          "rho": 0.9
+        },
+        "lstm_256x3_s0": null
+      },
+      "oscillator_setup_seconds": 0.012789860000339104,
+      "seconds": {
+        "nearest": 0.016650715000650962,
+        "bayes_matched": 0.026726213000074495,
+        "bayes_mismatched": 0.019020142000954365,
+        "lstm_256x3_s0": 0.055974372999116895
+      },
+      "extraction_trace_error": 1.424022749791228e-14,
+      "decoders": {
+        "nearest": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9527453581893862,
+              0.807455213477776
+            ],
+            "se": [
+              0.0,
+              0.005381826791767164,
+              0.03684722294556208
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9421971715064901,
+              0.7352359835741584
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9632935448722824,
+              0.8796744433813937
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.02567036773560094,
+            0.09868161286062388
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.4095906263002373,
+            "max_mean_edge": 0.07240943495223982,
+            "max_norm_error": 1.9095836023552692e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 44.03622210485408,
+          "minus_nearest": null
+        },
+        "bayes_matched": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9527453581893862,
+              0.8089620874604976
+            ],
+            "se": [
+              0.0,
+              0.005381826791767164,
+              0.036279688374434016
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9421971715064901,
+              0.7378552048762723
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9632935448722824,
+              0.8800689700447228
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.02567036773560094,
+            0.09769936073190177
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.4095906263002373,
+            "max_mean_edge": 0.07240943495223982,
+            "max_norm_error": 1.9095836023552692e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 44.413071113566076,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              0.0015068739827214864
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.0015068739827214864
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              -0.0014465447526529774
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.00446029271809595
+            ]
+          }
+        },
+        "bayes_mismatched": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9527453581893862,
+              0.8089620874604976
+            ],
+            "se": [
+              0.0,
+              0.005381826791767164,
+              0.036279688374434016
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9421971715064901,
+              0.7378552048762723
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9632935448722824,
+              0.8800689700447228
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.02567036773560094,
+            0.09769936073190177
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.4095906263002373,
+            "max_mean_edge": 0.07240943495223982,
+            "max_norm_error": 1.9095836023552692e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 44.413071113566076,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              0.0015068739827214864
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.0015068739827214864
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              -0.0014465447526529774
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.00446029271809595
+            ]
+          }
+        },
+        "lstm_256x3_s0": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9527453581893862,
+              0.807455213477776
+            ],
+            "se": [
+              0.0,
+              0.005381826791767164,
+              0.03684722294556208
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9421971715064901,
+              0.7352359835741584
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9632935448722824,
+              0.8796744433813937
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.02567036773560094,
+            0.09868161286062388
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.4095906263002373,
+            "max_mean_edge": 0.07240943495223982,
+            "max_norm_error": 1.9095836023552692e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 44.03622210485408,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "cutoff": 96,
+      "condition": "loss-off_deph-off_disp-ar1_stress",
+      "loss_per_cycle": 0.0,
+      "eta": 1.0,
+      "dephasing_per_cycle": 0.0,
+      "displacement_sigma_q_over_L": 0.05,
+      "displacement_rho": 0.9,
+      "labels": {
+        "loss": "off",
+        "dephasing": "off",
+        "displacement": "ar1_stress"
+      },
+      "bayes_assumed": {
+        "nearest": null,
+        "bayes_matched": {
+          "sigma_q": 0.0886226925452758,
+          "sigma_m": 0.0886226925452758,
+          "rho": 0.9
+        },
+        "bayes_mismatched": {
+          "sigma_q": 0.1772453850905516,
+          "sigma_m": 0.0886226925452758,
+          "rho": 0.0
+        },
+        "lstm_256x3_s0": null
+      },
+      "oscillator_setup_seconds": 0.012789860000339104,
+      "seconds": {
+        "nearest": 0.012392110000291723,
+        "bayes_matched": 0.019820892999632633,
+        "bayes_mismatched": 0.019636890001493157,
+        "lstm_256x3_s0": 0.04666723000082129
+      },
+      "extraction_trace_error": 1.424022749791228e-14,
+      "decoders": {
+        "nearest": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9491398040105734,
+              0.8381123829859779
+            ],
+            "se": [
+              0.0,
+              0.006398170676754977,
+              0.02928671379294697
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9365996199171938,
+              0.780711478726271
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.961679988103953,
+              0.8955132872456848
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.02944781383595446,
+            0.07914870717768563
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.25219897719479445,
+            "max_mean_edge": 0.06665000161838218,
+            "max_norm_error": 2.0650148258027912e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 43.63725372586375,
+          "minus_nearest": null
+        },
+        "bayes_matched": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9491398040105734,
+              0.8381123829859779
+            ],
+            "se": [
+              0.0,
+              0.006398170676754977,
+              0.02928671379294697
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9365996199171938,
+              0.780711478726271
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.961679988103953,
+              0.8955132872456848
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.02944781383595446,
+            0.07914870717768563
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.25219897719479445,
+            "max_mean_edge": 0.06665000161838218,
+            "max_norm_error": 2.0650148258027912e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 43.63725372586375,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "bayes_mismatched": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9491398040105734,
+              0.8381123829859779
+            ],
+            "se": [
+              0.0,
+              0.006398170676754977,
+              0.02928671379294697
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9365996199171938,
+              0.780711478726271
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.961679988103953,
+              0.8955132872456848
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.02944781383595446,
+            0.07914870717768563
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.25219897719479445,
+            "max_mean_edge": 0.06665000161838218,
+            "max_norm_error": 2.0650148258027912e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 43.63725372586375,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "lstm_256x3_s0": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9491398040105734,
+              0.8383818529849641
+            ],
+            "se": [
+              0.0,
+              0.006398170676754977,
+              0.02928962126131895
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9365996199171938,
+              0.780975250191962
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.961679988103953,
+              0.8957884557779663
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.02944781383595446,
+            0.0789810348055422
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.25219897719479445,
+            "max_mean_edge": 0.06665000161838218,
+            "max_norm_error": 2.0650148258027912e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 43.54205399104532,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              0.0002694699989863926
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.0002694699989863927
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              -0.00025868149394096736
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.0007976214919137527
+            ]
+          }
+        }
+      }
+    },
+    {
+      "cutoff": 96,
+      "condition": "loss-hw_sivak_deph-off_disp-off",
+      "loss_per_cycle": 0.01614426229508197,
+      "eta": 0.9839853578295855,
+      "dephasing_per_cycle": 0.0,
+      "displacement_sigma_q_over_L": 0.0,
+      "displacement_rho": 0.0,
+      "labels": {
+        "loss": "hw_sivak",
+        "dephasing": "off",
+        "displacement": "off"
+      },
+      "bayes_assumed": {
+        "nearest": null,
+        "bayes_matched": {
+          "sigma_q": 0.12757462536294378,
+          "sigma_m": 0.0886226925452758,
+          "rho": 0.0
+        },
+        "bayes_mismatched": {
+          "sigma_q": 0.25514925072588757,
+          "sigma_m": 0.0886226925452758,
+          "rho": 0.9
+        },
+        "lstm_256x3_s0": null
+      },
+      "oscillator_setup_seconds": 0.012789860000339104,
+      "seconds": {
+        "nearest": 0.014541054999426706,
+        "bayes_matched": 0.024091765999401105,
+        "bayes_mismatched": 0.026068074999784585,
+        "lstm_256x3_s0": 0.05205702599960205
+      },
+      "extraction_trace_error": 1.424022749791228e-14,
+      "decoders": {
+        "nearest": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.945022940211579,
+              0.7880106065972377
+            ],
+            "se": [
+              0.0,
+              0.0075923086460556385,
+              0.031547282140256754
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9301422887057983,
+              0.7261790697922125
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9599035917173596,
+              0.8498421434022628
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.033760945835074385,
+            0.11157929850628301
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.3429126526166038,
+            "max_mean_edge": 0.08295882869644997,
+            "max_norm_error": 3.064215547965432e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 44.47126294940355,
+          "minus_nearest": null
+        },
+        "bayes_matched": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.945022940211579,
+              0.7882614060200509
+            ],
+            "se": [
+              0.0,
+              0.0075923086460556385,
+              0.03145846567715348
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9301422887057983,
+              0.7266039462839423
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9599035917173596,
+              0.8499188657561595
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.033760945835074385,
+            0.11141021707774551
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.3429126526166038,
+            "max_mean_edge": 0.08295882869644997,
+            "max_norm_error": 3.064215547965432e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 44.11427276850376,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              0.0002507994228131555
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.0002507994228131555
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              -0.00024075841324404889
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.0007423572588703598
+            ]
+          }
+        },
+        "bayes_mismatched": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.945022940211579,
+              0.7880106065972377
+            ],
+            "se": [
+              0.0,
+              0.0075923086460556385,
+              0.031547282140256754
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9301422887057983,
+              0.7261790697922125
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9599035917173596,
+              0.8498421434022628
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.033760945835074385,
+            0.11157929850628301
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.3429126526166038,
+            "max_mean_edge": 0.08295882869644997,
+            "max_norm_error": 3.064215547965432e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 44.47126294940355,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "lstm_256x3_s0": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.945022940211579,
+              0.7880106065972377
+            ],
+            "se": [
+              0.0,
+              0.0075923086460556385,
+              0.031547282140256754
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9301422887057983,
+              0.7261790697922125
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9599035917173596,
+              0.8498421434022628
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.033760945835074385,
+            0.11157929850628301
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.3429126526166038,
+            "max_mean_edge": 0.08295882869644997,
+            "max_norm_error": 3.064215547965432e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 44.47126294940355,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "cutoff": 96,
+      "condition": "loss-hw_sivak_deph-off_disp-ar1_stress",
+      "loss_per_cycle": 0.01614426229508197,
+      "eta": 0.9839853578295855,
+      "dephasing_per_cycle": 0.0,
+      "displacement_sigma_q_over_L": 0.05,
+      "displacement_rho": 0.9,
+      "labels": {
+        "loss": "hw_sivak",
+        "dephasing": "off",
+        "displacement": "ar1_stress"
+      },
+      "bayes_assumed": {
+        "nearest": null,
+        "bayes_matched": {
+          "sigma_q": 0.1553359799610829,
+          "sigma_m": 0.0886226925452758,
+          "rho": 0.29294646899599985
+        },
+        "bayes_mismatched": {
+          "sigma_q": 0.3106719599221658,
+          "sigma_m": 0.0886226925452758,
+          "rho": 0.9
+        },
+        "lstm_256x3_s0": null
+      },
+      "oscillator_setup_seconds": 0.012789860000339104,
+      "seconds": {
+        "nearest": 0.014100528998824302,
+        "bayes_matched": 0.01968031100113876,
+        "bayes_mismatched": 0.020563048999974853,
+        "lstm_256x3_s0": 0.035292125001433305
+      },
+      "extraction_trace_error": 1.424022749791228e-14,
+      "decoders": {
+        "nearest": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.946504308951106,
+              0.8387728111966272
+            ],
+            "se": [
+              0.0,
+              0.005872087580007992,
+              0.029111097097085807
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9349952287802258,
+              0.7817161093358921
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9580133891219863,
+              0.8958295130573622
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.03220895402166757,
+            0.07873788745034216
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.27814228583508965,
+            "max_mean_edge": 0.0710161785429126,
+            "max_norm_error": 3.108624468950438e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 43.918462544007866,
+          "minus_nearest": null
+        },
+        "bayes_matched": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.946504308951106,
+              0.8387728111966272
+            ],
+            "se": [
+              0.0,
+              0.005872087580007992,
+              0.029111097097085807
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9349952287802258,
+              0.7817161093358921
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9580133891219863,
+              0.8958295130573622
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.03220895402166757,
+            0.07873788745034216
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.27814228583508965,
+            "max_mean_edge": 0.0710161785429126,
+            "max_norm_error": 3.108624468950438e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 43.918462544007866,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "bayes_mismatched": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.946504308951106,
+              0.8388527814089407
+            ],
+            "se": [
+              0.0,
+              0.005872087580007992,
+              0.02911590595609505
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9349952287802258,
+              0.7817866543577408
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9580133891219863,
+              0.8959189084601407
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.03220895402166757,
+            0.07868816912645116
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.27814228583508965,
+            "max_mean_edge": 0.07051017686894413,
+            "max_norm_error": 3.108624468950438e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 43.7210037406311,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              7.997021231364217e-05
+            ],
+            "se": [
+              0.0,
+              0.0,
+              7.997021231364218e-05
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              -7.676852365711373e-05
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.00023670894828439808
+            ]
+          }
+        },
+        "lstm_256x3_s0": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.946504308951106,
+              0.8388527814089407
+            ],
+            "se": [
+              0.0,
+              0.005872087580007992,
+              0.02911590595609505
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9349952287802258,
+              0.7817866543577408
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9580133891219863,
+              0.8959189084601407
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.03220895402166757,
+            0.07868816912645116
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.27814228583508965,
+            "max_mean_edge": 0.07051017686894413,
+            "max_norm_error": 3.108624468950438e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 43.7210037406311,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              7.997021231364217e-05
+            ],
+            "se": [
+              0.0,
+              0.0,
+              7.997021231364218e-05
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              -7.676852365711373e-05
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.00023670894828439808
+            ]
+          }
+        }
+      }
+    },
+    {
+      "cutoff": 96,
+      "condition": "loss-stress_deph-off_disp-off",
+      "loss_per_cycle": 0.1,
+      "eta": 0.9048374180359595,
+      "dephasing_per_cycle": 0.0,
+      "displacement_sigma_q_over_L": 0.0,
+      "displacement_rho": 0.0,
+      "labels": {
+        "loss": "stress",
+        "dephasing": "off",
+        "displacement": "off"
+      },
+      "bayes_assumed": {
+        "nearest": null,
+        "bayes_matched": {
+          "sigma_q": 0.3243006599987852,
+          "sigma_m": 0.0886226925452758,
+          "rho": 0.0
+        },
+        "bayes_mismatched": {
+          "sigma_q": 0.6486013199975704,
+          "sigma_m": 0.0886226925452758,
+          "rho": 0.9
+        },
+        "lstm_256x3_s0": null
+      },
+      "oscillator_setup_seconds": 0.012789860000339104,
+      "seconds": {
+        "nearest": 0.011097328999312595,
+        "bayes_matched": 0.017375399998854846,
+        "bayes_mismatched": 0.026849703999687335,
+        "lstm_256x3_s0": 0.03767095699913625
+      },
+      "extraction_trace_error": 1.424022749791228e-14,
+      "decoders": {
+        "nearest": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9451254246130296,
+              0.8601673644246425
+            ],
+            "se": [
+              0.0,
+              0.008494661528994552,
+              0.011844232105833267
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9284761939553428,
+              0.8369530960726769
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9617746552707165,
+              0.8833816327766081
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.03365357557147336,
+            0.06563951811917884
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.1643171851528304,
+            "max_mean_edge": 0.05790252536991347,
+            "max_norm_error": 4.107825191113079e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 41.00656167385563,
+          "minus_nearest": null
+        },
+        "bayes_matched": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9451254246130296,
+              0.8601673644246425
+            ],
+            "se": [
+              0.0,
+              0.008494661528994552,
+              0.011844232105833267
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9284761939553428,
+              0.8369530960726769
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9617746552707165,
+              0.8833816327766081
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.03365357557147336,
+            0.06563951811917884
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.1643171851528304,
+            "max_mean_edge": 0.05790252536991347,
+            "max_norm_error": 4.107825191113079e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 41.00656167385563,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "bayes_mismatched": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9451254246130296,
+              0.8378791984173567
+            ],
+            "se": [
+              0.0,
+              0.008494661528994552,
+              0.03246114341069968
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9284761939553428,
+              0.7742565264353973
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9617746552707165,
+              0.9015018703993161
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.03365357557147336,
+            0.07929385559314411
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.1643171851528304,
+            "max_mean_edge": 0.0579085052983033,
+            "max_norm_error": 4.107825191113079e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 40.791996785350186,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              -0.02228816600728563
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.024077273217408185
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              -0.0694787543593352
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.024902422344763947
+            ]
+          }
+        },
+        "lstm_256x3_s0": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9451254246130296,
+              0.8160191347710183
+            ],
+            "se": [
+              0.0,
+              0.008494661528994552,
+              0.03487805672624532
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9284761939553428,
+              0.7476593997368344
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9617746552707165,
+              0.8843788698052022
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.03365357557147336,
+            0.09313079796633528
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.1643171851528304,
+            "max_mean_edge": 0.057137740498021596,
+            "max_norm_error": 4.107825191113079e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 40.71305527901554,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              -0.04414822965362409
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.03145271730821186
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              -0.10579442279363722
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.017497963486389045
+            ]
+          }
+        }
+      }
+    },
+    {
+      "cutoff": 96,
+      "condition": "loss-stress_deph-off_disp-ar1_stress",
+      "loss_per_cycle": 0.1,
+      "eta": 0.9048374180359595,
+      "dephasing_per_cycle": 0.0,
+      "displacement_sigma_q_over_L": 0.05,
+      "displacement_rho": 0.9,
+      "labels": {
+        "loss": "stress",
+        "dephasing": "off",
+        "displacement": "ar1_stress"
+      },
+      "bayes_assumed": {
+        "nearest": null,
+        "bayes_matched": {
+          "sigma_q": 0.3361917603238101,
+          "sigma_m": 0.0886226925452758,
+          "rho": 0.06254005523329179
+        },
+        "bayes_mismatched": {
+          "sigma_q": 0.6723835206476202,
+          "sigma_m": 0.0886226925452758,
+          "rho": 0.9
+        },
+        "lstm_256x3_s0": null
+      },
+      "oscillator_setup_seconds": 0.012789860000339104,
+      "seconds": {
+        "nearest": 0.019861348999256734,
+        "bayes_matched": 0.03474253000058525,
+        "bayes_mismatched": 0.04392093400019803,
+        "lstm_256x3_s0": 0.032664319000105024
+      },
+      "extraction_trace_error": 1.424022749791228e-14,
+      "decoders": {
+        "nearest": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9492099955710559,
+              0.876199510009537
+            ],
+            "se": [
+              0.0,
+              0.0091330407238582,
+              0.015553214262866537
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9313095646829567,
+              0.8457157702104847
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9671104264591551,
+              0.9066832498085893
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.02937427594877462,
+            0.05607741565327784
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.24326446217312314,
+            "max_mean_edge": 0.06456956095351223,
+            "max_norm_error": 3.7969627442180354e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 41.06955639914715,
+          "minus_nearest": null
+        },
+        "bayes_matched": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9492099955710559,
+              0.876199510009537
+            ],
+            "se": [
+              0.0,
+              0.0091330407238582,
+              0.015553214262866537
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9313095646829567,
+              0.8457157702104847
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9671104264591551,
+              0.9066832498085893
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.02937427594877462,
+            0.05607741565327784
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.24326446217312314,
+            "max_mean_edge": 0.06456956095351223,
+            "max_norm_error": 3.7969627442180354e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 41.06955639914715,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "bayes_mismatched": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9492099955710559,
+              0.8780653927836845
+            ],
+            "se": [
+              0.0,
+              0.0091330407238582,
+              0.015533056038725892
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9313095646829567,
+              0.8476211623779402
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9671104264591551,
+              0.9085096231894287
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.02937427594877462,
+            0.0549778887323224
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.24326446217312314,
+            "max_mean_edge": 0.06342935525854992,
+            "max_norm_error": 3.7969627442180354e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 40.77942523893575,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              0.0018658827741473798
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.0018278120941239704
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              -0.0017165631008422388
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.005448328649136998
+            ]
+          }
+        },
+        "lstm_256x3_s0": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9492099955710559,
+              0.8528126350351832
+            ],
+            "se": [
+              0.0,
+              0.0091330407238582,
+              0.028892733975203845
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9313095646829567,
+              0.7961839170288885
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9671104264591551,
+              0.909441353041478
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.02937427594877462,
+            0.07009728066182036
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.24326446217312314,
+            "max_mean_edge": 0.06267029967118325,
+            "max_norm_error": 3.7969627442180354e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 40.67102839726764,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              -0.023386874974353832
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.023469262738988753
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              -0.06938578468647838
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.02261203473777072
+            ]
+          }
+        }
+      }
+    },
+    {
+      "cutoff": 96,
+      "condition": "loss-off_deph-stress_low_disp-off",
+      "loss_per_cycle": 0.0,
+      "eta": 1.0,
+      "dephasing_per_cycle": 0.001,
+      "displacement_sigma_q_over_L": 0.0,
+      "displacement_rho": 0.0,
+      "labels": {
+        "loss": "off",
+        "dephasing": "stress_low",
+        "displacement": "off"
+      },
+      "bayes_assumed": {
+        "nearest": null,
+        "bayes_matched": {
+          "sigma_q": 0.07463610025851478,
+          "sigma_m": 0.0886226925452758,
+          "rho": 0.0
+        },
+        "bayes_mismatched": {
+          "sigma_q": 0.14927220051702955,
+          "sigma_m": 0.0886226925452758,
+          "rho": 0.9
+        },
+        "lstm_256x3_s0": null
+      },
+      "oscillator_setup_seconds": 0.012789860000339104,
+      "seconds": {
+        "nearest": 0.009374166000270634,
+        "bayes_matched": 0.015922971000691177,
+        "bayes_mismatched": 0.01456901200072025,
+        "lstm_256x3_s0": 0.030257745000199066
+      },
+      "extraction_trace_error": 1.424022749791228e-14,
+      "decoders": {
+        "nearest": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9475603790910143,
+              0.811384734395094
+            ],
+            "se": [
+              0.0,
+              0.010802996551179231,
+              0.04389689877169387
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9263868949255932,
+              0.7253483937695758
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9687338632564354,
+              0.8974210750206121
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.031102536579617146,
+            0.09612517198568316
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.343406385584349,
+            "max_mean_edge": 0.0690061430473097,
+            "max_norm_error": 1.7319479184152442e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 42.790056431314476,
+          "minus_nearest": null
+        },
+        "bayes_matched": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9475603790910143,
+              0.811384734395094
+            ],
+            "se": [
+              0.0,
+              0.010802996551179231,
+              0.04389689877169387
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9263868949255932,
+              0.7253483937695758
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9687338632564354,
+              0.8974210750206121
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.031102536579617146,
+            0.09612517198568316
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.343406385584349,
+            "max_mean_edge": 0.0690061430473097,
+            "max_norm_error": 1.7319479184152442e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 42.790056431314476,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "bayes_mismatched": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9475603790910143,
+              0.811384734395094
+            ],
+            "se": [
+              0.0,
+              0.010802996551179231,
+              0.04389689877169387
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9263868949255932,
+              0.7253483937695758
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9687338632564354,
+              0.8974210750206121
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.031102536579617146,
+            0.09612517198568316
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.343406385584349,
+            "max_mean_edge": 0.0690061430473097,
+            "max_norm_error": 1.7319479184152442e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 42.790056431314476,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "lstm_256x3_s0": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9475603790910143,
+              0.8106123105670364
+            ],
+            "se": [
+              0.0,
+              0.010802996551179231,
+              0.044474419319438595
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9263868949255932,
+              0.7234440504676067
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9687338632564354,
+              0.8977805706664661
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.031102536579617146,
+            0.09662641082439749
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.343406385584349,
+            "max_mean_edge": 0.0690061430473097,
+            "max_norm_error": 1.7319479184152442e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 42.76577554494943,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              -0.0007724238280575751
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.0007724238280575751
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              -0.00228634671185094
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.0007414990557357897
+            ]
+          }
+        }
+      }
+    },
+    {
+      "cutoff": 96,
+      "condition": "loss-off_deph-stress_low_disp-ar1_stress",
+      "loss_per_cycle": 0.0,
+      "eta": 1.0,
+      "dephasing_per_cycle": 0.001,
+      "displacement_sigma_q_over_L": 0.05,
+      "displacement_rho": 0.9,
+      "labels": {
+        "loss": "off",
+        "dephasing": "stress_low",
+        "displacement": "ar1_stress"
+      },
+      "bayes_assumed": {
+        "nearest": null,
+        "bayes_matched": {
+          "sigma_q": 0.11586427014301498,
+          "sigma_m": 0.0886226925452758,
+          "rho": 0.5265423777734177
+        },
+        "bayes_mismatched": {
+          "sigma_q": 0.23172854028602996,
+          "sigma_m": 0.0886226925452758,
+          "rho": 0.0
+        },
+        "lstm_256x3_s0": null
+      },
+      "oscillator_setup_seconds": 0.012789860000339104,
+      "seconds": {
+        "nearest": 0.010338975000195205,
+        "bayes_matched": 0.016245852999418275,
+        "bayes_mismatched": 0.015655256000172812,
+        "lstm_256x3_s0": 0.04102043099919683
+      },
+      "extraction_trace_error": 1.424022749791228e-14,
+      "decoders": {
+        "nearest": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9474914671256842,
+              0.7994051379833769
+            ],
+            "se": [
+              0.0,
+              0.010948381367446794,
+              0.03666767073171073
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9260330339564797,
+              0.7275378239522523
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9689499002948887,
+              0.8712724520145014
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.031174733867965654,
+            0.10397030459490642
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.6952987237103443,
+            "max_mean_edge": 0.07836904935096113,
+            "max_norm_error": 1.9317880628477724e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 43.84841325109752,
+          "minus_nearest": null
+        },
+        "bayes_matched": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9474914671256842,
+              0.7994051379833769
+            ],
+            "se": [
+              0.0,
+              0.010948381367446794,
+              0.03666767073171073
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9260330339564797,
+              0.7275378239522523
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9689499002948887,
+              0.8712724520145014
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.031174733867965654,
+            0.10397030459490642
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.6952987237103443,
+            "max_mean_edge": 0.07836904935096113,
+            "max_norm_error": 1.9317880628477724e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 43.84841325109752,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "bayes_mismatched": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9474914671256842,
+              0.7994051379833769
+            ],
+            "se": [
+              0.0,
+              0.010948381367446794,
+              0.03666767073171073
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9260330339564797,
+              0.7275378239522523
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9689499002948887,
+              0.8712724520145014
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.031174733867965654,
+            0.10397030459490642
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.6952987237103443,
+            "max_mean_edge": 0.07836904935096113,
+            "max_norm_error": 1.9317880628477724e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 43.84841325109752,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "lstm_256x3_s0": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9474914671256842,
+              0.7634611021522214
+            ],
+            "se": [
+              0.0,
+              0.010948381367446794,
+              0.05184433529936442
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9260330339564797,
+              0.6618480721630513
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9689499002948887,
+              0.8650741321413915
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.031174733867965654,
+            0.1285020860109986
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.6952987237103443,
+            "max_mean_edge": 0.0784966175967438,
+            "max_norm_error": 1.9317880628477724e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 43.64520628181675,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              -0.03594403583115547
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.03539792219705783
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              -0.10532268846493784
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.0334346168026269
+            ]
+          }
+        }
+      }
+    },
+    {
+      "cutoff": 96,
+      "condition": "loss-off_deph-stress_disp-off",
+      "loss_per_cycle": 0.0,
+      "eta": 1.0,
+      "dephasing_per_cycle": 0.01,
+      "displacement_sigma_q_over_L": 0.0,
+      "displacement_rho": 0.0,
+      "labels": {
+        "loss": "off",
+        "dephasing": "stress",
+        "displacement": "off"
+      },
+      "bayes_assumed": {
+        "nearest": null,
+        "bayes_matched": {
+          "sigma_q": 0.23602007248958867,
+          "sigma_m": 0.0886226925452758,
+          "rho": 0.0
+        },
+        "bayes_mismatched": {
+          "sigma_q": 0.47204014497917735,
+          "sigma_m": 0.0886226925452758,
+          "rho": 0.9
+        },
+        "lstm_256x3_s0": null
+      },
+      "oscillator_setup_seconds": 0.012789860000339104,
+      "seconds": {
+        "nearest": 0.012039769999319105,
+        "bayes_matched": 0.018272306999278953,
+        "bayes_mismatched": 0.023901309999928344,
+        "lstm_256x3_s0": 0.04604855400066299
+      },
+      "extraction_trace_error": 1.424022749791228e-14,
+      "decoders": {
+        "nearest": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.911517710596231,
+              0.7584604419970837
+            ],
+            "se": [
+              0.0,
+              0.02082690027177491,
+              0.04885021763140002
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.8706977361539459,
+              0.6627157748025988
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9523376850385161,
+              0.8542051091915687
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.0688635105658083,
+            0.13204461034367376
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.2643832175856228,
+            "max_mean_edge": 0.0644306781561179,
+            "max_norm_error": 2.0650148258027912e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 41.779792438681675,
+          "minus_nearest": null
+        },
+        "bayes_matched": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.911517710596231,
+              0.7559735255254106
+            ],
+            "se": [
+              0.0,
+              0.02082690027177491,
+              0.04930213874389146
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.8706977361539459,
+              0.6593431092265892
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9523376850385161,
+              0.852603941824232
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.0688635105658083,
+            0.1338191298537687
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.2643832175856228,
+            "max_mean_edge": 0.0644306781561179,
+            "max_norm_error": 2.0650148258027912e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 42.00325285388181,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              -0.002486916471673227
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.002486916471673227
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              -0.007361183188712043
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.002387350245365589
+            ]
+          }
+        },
+        "bayes_mismatched": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.911517710596231,
+              0.7059497957871853
+            ],
+            "se": [
+              0.0,
+              0.02082690027177491,
+              0.05684738127133718
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.8706977361539459,
+              0.5945309758799507
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9523376850385161,
+              0.8173686156944199
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.0688635105658083,
+            0.17154278197778466
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.21880985873390402,
+            "max_mean_edge": 0.0644306781561179,
+            "max_norm_error": 2.0650148258027912e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 41.544057986918126,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              -0.05251064620989859
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.027393509957438254
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              -0.10620093913661544
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.001179646716818257
+            ]
+          }
+        },
+        "lstm_256x3_s0": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.911517710596231,
+              0.7097831744522298
+            ],
+            "se": [
+              0.0,
+              0.02082690027177491,
+              0.05690494846822242
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.8706977361539459,
+              0.5982515249124092
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9523376850385161,
+              0.8213148239920505
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.0688635105658083,
+            0.1685000602721345
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.21880985873390402,
+            "max_mean_edge": 0.0644306781561179,
+            "max_norm_error": 2.0650148258027912e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 41.03758602247703,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              -0.048677267544854096
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.02948652219246949
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              -0.10646978907143373
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.009115253981725545
+            ]
+          }
+        }
+      }
+    },
+    {
+      "cutoff": 96,
+      "condition": "loss-off_deph-stress_disp-ar1_stress",
+      "loss_per_cycle": 0.0,
+      "eta": 1.0,
+      "dephasing_per_cycle": 0.01,
+      "displacement_sigma_q_over_L": 0.05,
+      "displacement_rho": 0.9,
+      "labels": {
+        "loss": "off",
+        "dephasing": "stress",
+        "displacement": "ar1_stress"
+      },
+      "bayes_assumed": {
+        "nearest": null,
+        "bayes_matched": {
+          "sigma_q": 0.25211000823443164,
+          "sigma_m": 0.0886226925452758,
+          "rho": 0.11121214509066042
+        },
+        "bayes_mismatched": {
+          "sigma_q": 0.5042200164688633,
+          "sigma_m": 0.0886226925452758,
+          "rho": 0.9
+        },
+        "lstm_256x3_s0": null
+      },
+      "oscillator_setup_seconds": 0.012789860000339104,
+      "seconds": {
+        "nearest": 0.015943510001307004,
+        "bayes_matched": 0.02482137200058787,
+        "bayes_mismatched": 0.032338974000595044,
+        "lstm_256x3_s0": 0.05018724899855442
+      },
+      "extraction_trace_error": 1.424022749791228e-14,
+      "decoders": {
+        "nearest": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9155994388215275,
+              0.7542123012624801
+            ],
+            "se": [
+              0.0,
+              0.028763911353109965,
+              0.04586674003966891
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.8592232085149307,
+              0.6643151426964702
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9719756691281243,
+              0.84410945982849
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.06458718920085632,
+            0.1350810568795569
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.26077010124974037,
+            "max_mean_edge": 0.06402877102358584,
+            "max_norm_error": 1.6209256159527285e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 42.38926895583233,
+          "minus_nearest": null
+        },
+        "bayes_matched": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9155994388215275,
+              0.7542123012624801
+            ],
+            "se": [
+              0.0,
+              0.028763911353109965,
+              0.04586674003966891
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.8592232085149307,
+              0.6643151426964702
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9719756691281243,
+              0.84410945982849
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.06458718920085632,
+            0.1350810568795569
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.26077010124974037,
+            "max_mean_edge": 0.06402877102358584,
+            "max_norm_error": 1.6209256159527285e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 42.38926895583233,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "bayes_mismatched": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9155994388215275,
+              0.7390041754226605
+            ],
+            "se": [
+              0.0,
+              0.028763911353109965,
+              0.05168784764873813
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.8592232085149307,
+              0.6376978555927433
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9719756691281243,
+              0.8403104952525777
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.06458718920085632,
+            0.1461649332109501
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.18209347502127288,
+            "max_mean_edge": 0.06752071940602557,
+            "max_norm_error": 1.6209256159527285e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 43.046080670056995,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              -0.015208125839819476
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.01875144981575583
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              -0.051960292136610124
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.021544040456971177
+            ]
+          }
+        },
+        "lstm_256x3_s0": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9155994388215275,
+              0.7414792827769463
+            ],
+            "se": [
+              0.0,
+              0.028763911353109965,
+              0.05139785127369705
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.8592232085149307,
+              0.6407413453977567
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9719756691281243,
+              0.8422172201561359
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.06458718920085632,
+            0.14433750893315123
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.18209347502127288,
+            "max_mean_edge": 0.06318080806642956,
+            "max_norm_error": 1.6209256159527285e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 42.53619849477901,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              -0.012733018485533836
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.019175465406154363
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              -0.05031624006838907
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.024850203097321402
+            ]
+          }
+        }
+      }
+    },
+    {
+      "cutoff": 96,
+      "condition": "loss-hw_sivak_deph-stress_low_disp-off",
+      "loss_per_cycle": 0.01614426229508197,
+      "eta": 0.9839853578295855,
+      "dephasing_per_cycle": 0.001,
+      "displacement_sigma_q_over_L": 0.0,
+      "displacement_rho": 0.0,
+      "labels": {
+        "loss": "hw_sivak",
+        "dephasing": "stress_low",
+        "displacement": "off"
+      },
+      "bayes_assumed": {
+        "nearest": null,
+        "bayes_matched": {
+          "sigma_q": 0.14780335753390222,
+          "sigma_m": 0.0886226925452758,
+          "rho": 0.0
+        },
+        "bayes_mismatched": {
+          "sigma_q": 0.29560671506780445,
+          "sigma_m": 0.0886226925452758,
+          "rho": 0.9
+        },
+        "lstm_256x3_s0": null
+      },
+      "oscillator_setup_seconds": 0.012789860000339104,
+      "seconds": {
+        "nearest": 0.016877297000974067,
+        "bayes_matched": 0.023625922000064747,
+        "bayes_mismatched": 0.02623307400062913,
+        "lstm_256x3_s0": 0.05356506999851263
+      },
+      "extraction_trace_error": 1.424022749791228e-14,
+      "decoders": {
+        "nearest": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9286230120129747,
+              0.8605959997489295
+            ],
+            "se": [
+              0.0,
+              0.01804179650138093,
+              0.025665832061131846
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.8932617406538683,
+              0.810291893275859
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9639842833720811,
+              0.910900106222
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.05094272753840551,
+            0.06538112868215679
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.3455701268727973,
+            "max_mean_edge": 0.05773358116053173,
+            "max_norm_error": 3.019806626980426e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 40.22262612162567,
+          "minus_nearest": null
+        },
+        "bayes_matched": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9286230120129747,
+              0.8605959997489295
+            ],
+            "se": [
+              0.0,
+              0.01804179650138093,
+              0.025665832061131846
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.8932617406538683,
+              0.810291893275859
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9639842833720811,
+              0.910900106222
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.05094272753840551,
+            0.06538112868215679
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.3455701268727973,
+            "max_mean_edge": 0.05773358116053173,
+            "max_norm_error": 3.019806626980426e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 40.22262612162567,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "bayes_mismatched": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9286230120129747,
+              0.8444904128280305
+            ],
+            "se": [
+              0.0,
+              0.01804179650138093,
+              0.03534113611706907
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.8932617406538683,
+              0.7752230588658493
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9639842833720811,
+              0.9137577667902117
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.05094272753840551,
+            0.07519785860275757
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.3455701268727973,
+            "max_mean_edge": 0.05627418883477523,
+            "max_norm_error": 3.019806626980426e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 40.199566073756806,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              -0.016105586920899074
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.016105586920899077
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              -0.047671957235739734
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.01546078339394159
+            ]
+          }
+        },
+        "lstm_256x3_s0": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9286230120129747,
+              0.8605959997489295
+            ],
+            "se": [
+              0.0,
+              0.01804179650138093,
+              0.025665832061131846
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.8932617406538683,
+              0.810291893275859
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9639842833720811,
+              0.910900106222
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.05094272753840551,
+            0.06538112868215679
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.3455701268727973,
+            "max_mean_edge": 0.05773358116053173,
+            "max_norm_error": 3.019806626980426e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 40.22262612162567,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "cutoff": 96,
+      "condition": "loss-hw_sivak_deph-stress_low_disp-ar1_stress",
+      "loss_per_cycle": 0.01614426229508197,
+      "eta": 0.9839853578295855,
+      "dephasing_per_cycle": 0.001,
+      "displacement_sigma_q_over_L": 0.05,
+      "displacement_rho": 0.9,
+      "labels": {
+        "loss": "hw_sivak",
+        "dephasing": "stress_low",
+        "displacement": "ar1_stress"
+      },
+      "bayes_assumed": {
+        "nearest": null,
+        "bayes_matched": {
+          "sigma_q": 0.17233634013831503,
+          "sigma_m": 0.0886226925452758,
+          "rho": 0.2380009329047275
+        },
+        "bayes_mismatched": {
+          "sigma_q": 0.34467268027663006,
+          "sigma_m": 0.0886226925452758,
+          "rho": 0.9
+        },
+        "lstm_256x3_s0": null
+      },
+      "oscillator_setup_seconds": 0.012789860000339104,
+      "seconds": {
+        "nearest": 0.01566396199996234,
+        "bayes_matched": 0.023724796999886166,
+        "bayes_mismatched": 0.024540372000046773,
+        "lstm_256x3_s0": 0.04457669699877442
+      },
+      "extraction_trace_error": 1.424022749791228e-14,
+      "decoders": {
+        "nearest": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9365032993770858,
+              0.7925632127446839
+            ],
+            "se": [
+              0.0,
+              0.012367745050480335,
+              0.04489470708411614
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9122629645081715,
+              0.7045712037633435
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9607436342460001,
+              0.8805552217260243
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.042686753755471596,
+            0.10852143691227945
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.6914841313386846,
+            "max_mean_edge": 0.08785595114393552,
+            "max_norm_error": 3.042011087472929e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 42.33008089727949,
+          "minus_nearest": null
+        },
+        "bayes_matched": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9365032993770858,
+              0.7925632127446839
+            ],
+            "se": [
+              0.0,
+              0.012367745050480335,
+              0.04489470708411614
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9122629645081715,
+              0.7045712037633435
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9607436342460001,
+              0.8805552217260243
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.042686753755471596,
+            0.10852143691227945
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.6914841313386846,
+            "max_mean_edge": 0.08785595114393552,
+            "max_norm_error": 3.042011087472929e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 42.33008089727949,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "bayes_mismatched": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9365032993770858,
+              0.7686449564074217
+            ],
+            "se": [
+              0.0,
+              0.012367745050480335,
+              0.045896507934823666
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9122629645081715,
+              0.6786894538390129
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9607436342460001,
+              0.8586004589758305
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.042686753755471596,
+            0.1248650972175463
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.6914841313386846,
+            "max_mean_edge": 0.08785595114393552,
+            "max_norm_error": 3.042011087472929e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 42.31837286408943,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              -0.023918256337262245
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.023918256337262245
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              -0.07079717733129187
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.022960664656767375
+            ]
+          }
+        },
+        "lstm_256x3_s0": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9365032993770858,
+              0.7686449564074217
+            ],
+            "se": [
+              0.0,
+              0.012367745050480335,
+              0.045896507934823666
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.9122629645081715,
+              0.6786894538390129
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9607436342460001,
+              0.8586004589758305
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.042686753755471596,
+            0.1248650972175463
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.6914841313386846,
+            "max_mean_edge": 0.08785595114393552,
+            "max_norm_error": 3.042011087472929e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 42.31837286408943,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              -0.023918256337262245
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.023918256337262245
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              -0.07079717733129187
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.022960664656767375
+            ]
+          }
+        }
+      }
+    },
+    {
+      "cutoff": 96,
+      "condition": "loss-stress_deph-stress_disp-off",
+      "loss_per_cycle": 0.1,
+      "eta": 0.9048374180359595,
+      "dephasing_per_cycle": 0.01,
+      "displacement_sigma_q_over_L": 0.0,
+      "displacement_rho": 0.0,
+      "labels": {
+        "loss": "stress",
+        "dephasing": "stress",
+        "displacement": "off"
+      },
+      "bayes_assumed": {
+        "nearest": null,
+        "bayes_matched": {
+          "sigma_q": 0.40109399483617103,
+          "sigma_m": 0.0886226925452758,
+          "rho": 0.0
+        },
+        "bayes_mismatched": {
+          "sigma_q": 0.8021879896723421,
+          "sigma_m": 0.0886226925452758,
+          "rho": 0.9
+        },
+        "lstm_256x3_s0": null
+      },
+      "oscillator_setup_seconds": 0.012789860000339104,
+      "seconds": {
+        "nearest": 0.017944491999514867,
+        "bayes_matched": 0.023622634000275866,
+        "bayes_mismatched": 0.03770686000098067,
+        "lstm_256x3_s0": 0.03309058299964818
+      },
+      "extraction_trace_error": 1.424022749791228e-14,
+      "decoders": {
+        "nearest": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.8998310667454029,
+              0.715764725915138
+            ],
+            "se": [
+              0.0,
+              0.035708526292273425,
+              0.046562683689758334
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.8298436412715473,
+              0.6245035428596836
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9698184922192585,
+              0.8070259089705923
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.08110730584697268,
+            0.16380724484289333
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.22925973200477753,
+            "max_mean_edge": 0.06611986369700802,
+            "max_norm_error": 3.708144902248023e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 41.55243996748393,
+          "minus_nearest": null
+        },
+        "bayes_matched": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.8998310667454029,
+              0.7454924931258938
+            ],
+            "se": [
+              0.0,
+              0.035708526292273425,
+              0.04271070129918207
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.8298436412715473,
+              0.6617810568250512
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9698184922192585,
+              0.8292039294267365
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.08110730584697268,
+            0.14139426102109354
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.22925973200477753,
+            "max_mean_edge": 0.0650912623959899,
+            "max_norm_error": 3.708144902248023e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 41.56014726188341,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              0.029727767210755787
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.029727767210755787
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              -0.02853758586311469
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.08799312028462626
+            ]
+          }
+        },
+        "bayes_mismatched": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.8998310667454029,
+              0.7462675065551813
+            ],
+            "se": [
+              0.0,
+              0.035708526292273425,
+              0.04403597249140035
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.8298436412715473,
+              0.6599585864478423
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9698184922192585,
+              0.8325764266625202
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.08110730584697268,
+            0.1408286525667783
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.22925973200477753,
+            "max_mean_edge": 0.06494197834488637,
+            "max_norm_error": 3.708144902248023e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 41.44953809128899,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              0.030502780640043286
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.055392058669911357
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              -0.07806365938250963
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.1390692206625962
+            ]
+          }
+        },
+        "lstm_256x3_s0": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.8998310667454029,
+              0.7669030540557743
+            ],
+            "se": [
+              0.0,
+              0.035708526292273425,
+              0.040692224268029126
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.8298436412715473,
+              0.6871477600396126
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9698184922192585,
+              0.846658348071936
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.08110730584697268,
+            0.12608326835150552
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.22925973200477753,
+            "max_mean_edge": 0.06494197834488637,
+            "max_norm_error": 3.708144902248023e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 41.37395472128564,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              0.0511383281406364
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.05588161370816524
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              -0.058387622125344235
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.16066427840661704
+            ]
+          }
+        }
+      }
+    },
+    {
+      "cutoff": 96,
+      "condition": "loss-stress_deph-stress_disp-ar1_stress",
+      "loss_per_cycle": 0.1,
+      "eta": 0.9048374180359595,
+      "dephasing_per_cycle": 0.01,
+      "displacement_sigma_q_over_L": 0.05,
+      "displacement_rho": 0.9,
+      "labels": {
+        "loss": "stress",
+        "dephasing": "stress",
+        "displacement": "ar1_stress"
+      },
+      "bayes_assumed": {
+        "nearest": null,
+        "bayes_matched": {
+          "sigma_q": 0.41076802982658334,
+          "sigma_m": 0.0886226925452758,
+          "rho": 0.041892774189266145
+        },
+        "bayes_mismatched": {
+          "sigma_q": 0.8215360596531667,
+          "sigma_m": 0.0886226925452758,
+          "rho": 0.9
+        },
+        "lstm_256x3_s0": null
+      },
+      "oscillator_setup_seconds": 0.012789860000339104,
+      "seconds": {
+        "nearest": 0.010967367999910493,
+        "bayes_matched": 0.019871967000653967,
+        "bayes_mismatched": 0.03491876400039473,
+        "lstm_256x3_s0": 0.03489350400013791
+      },
+      "extraction_trace_error": 1.424022749791228e-14,
+      "decoders": {
+        "nearest": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9057967837676357,
+              0.7268401038273723
+            ],
+            "se": [
+              0.0,
+              0.028030055357564334,
+              0.053885154351287434
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.8508588847821471,
+              0.6212271419974701
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9607346827531243,
+              0.8324530656572745
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.0748571780208902,
+            0.15528669523324762
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.17031510368479813,
+            "max_mean_edge": 0.06109288741805802,
+            "max_norm_error": 3.730349362740526e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 41.501286086716945,
+          "minus_nearest": null
+        },
+        "bayes_matched": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9057967837676357,
+              0.7268401038273723
+            ],
+            "se": [
+              0.0,
+              0.028030055357564334,
+              0.053885154351287434
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.8508588847821471,
+              0.6212271419974701
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9607346827531243,
+              0.8324530656572745
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.0748571780208902,
+            0.15528669523324762
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.17031510368479813,
+            "max_mean_edge": 0.06109288741805802,
+            "max_norm_error": 3.730349362740526e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 41.501286086716945,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "bayes_mismatched": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9057967837676357,
+              0.7538482839017105
+            ],
+            "se": [
+              0.0,
+              0.028030055357564334,
+              0.04560302022138005
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.8508588847821471,
+              0.6644680066815563
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9607346827531243,
+              0.8432285611218648
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.0748571780208902,
+            0.1353424219229833
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.17031510368479813,
+            "max_mean_edge": 0.06363596718135901,
+            "max_norm_error": 3.730349362740526e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 41.72865955851095,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              0.027008180074338178
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.056339744706611655
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              -0.08341569044879878
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.13743205059747512
+            ]
+          }
+        },
+        "lstm_256x3_s0": {
+          "fidelity": {
+            "mean": [
+              0.9772476010280321,
+              0.9057967837676357,
+              0.7308155197725764
+            ],
+            "se": [
+              0.0,
+              0.028030055357564334,
+              0.05184908435304595
+            ],
+            "ci95_low": [
+              0.9772476010280321,
+              0.8508588847821471,
+              0.6291931818092299
+            ],
+            "ci95_high": [
+              0.9772476010280321,
+              0.9607346827531243,
+              0.8324378577359229
+            ]
+          },
+          "per_cycle_error_from_mean": [
+            null,
+            0.0748571780208902,
+            0.15227923149596173
+          ],
+          "stage_gates": {
+            "pass": false,
+            "valid_through_cycle": 0,
+            "max_edge": 0.17031510368479813,
+            "max_mean_edge": 0.06310410195225388,
+            "max_norm_error": 3.730349362740526e-14
+          },
+          "max_inverse_cdf_residual": 1.3877787807814457e-16,
+          "mean_energy_final": 41.72234363760138,
+          "minus_nearest": {
+            "mean": [
+              0.0,
+              0.0,
+              0.003975415945204158
+            ],
+            "se": [
+              0.0,
+              0.0,
+              0.05141652079028542
+            ],
+            "ci95_low": [
+              0.0,
+              0.0,
+              -0.0967991130141074
+            ],
+            "ci95_high": [
+              0.0,
+              0.0,
+              0.10474994490451572
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "complete": true,
+  "scope": "UNVALIDATED infrastructure output: no torch/CPU equivalence, mesolve, noise-free-limit or cutoff-convergence check has been run for this backend."
+}
