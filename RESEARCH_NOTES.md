@@ -885,6 +885,26 @@ The four unresolved completed physics comparisons are nearest-lattice loss, loss
 
 **Validation / provenance / limitations:** Published staged Python sources matched all138hashes from the recorded263-test local run; staged whitespace and size/raw/lock/credential-pattern checks passed. No tests or scientific experiments were rerun merely for publication. Used the existing personal account through a command-scoped credential helper; no default account/global credential setting changed. Raw arrays/checkpoints/logs remain local or in the existing private archive. The pre-publication notebook bytes remain available for the earlier sealed audit hash. Scientific failures, inconclusive comparisons and all550storage-blocked unrun jobs remain explicit; this Git operation does not change measured results or complete those experiments.
 
+### 2026-11-30 — Open-system GPU trajectory backend and decoder grid (implemented, unvalidated)
+
+**Question / purpose:** Is a decoder with memory (Bayes grid filter, frozen LSTM) still justified over nearest lattice once photon loss and number dephasing act in the finite-energy reference loop? This entry covers infrastructure only.
+
+**Status:** Implemented; UNVALIDATED infrastructure. On user instruction (scope change), validation was deferred to the user.
+
+**Method and sources:** `quantum/torch_reference.py` ports the finite-ancilla, lumped-gate path of `quantum/reference_runner.simulate` and the `channels.py` unravelings to PyTorch. All randomness is drawn on the host from the same named numpy streams. `experiments/open_system_decoders.py` runs NL, the physics-mapped Bayes filter (matched and deliberately mismatched) and the frozen `h256_l3_s0.pt` LSTM on common random numbers. The loss anchor is Sivak et al. 2023 (arXiv:2211.09116; T1 610 us, cycle 9.848 us) as in docs/hardware.md. The dephasing values are stress values only; no hardware anchor exists in the repo. Conventions, mapping and caveats: [docs/open_system_gpu.md](docs/open_system_gpu.md).
+
+**Configuration and data:** smoke profile: cutoff 96, 4 trajectories per cardinal state, 2 cycles, seed 26113001, 14 conditions (7 loss/dephasing x AR(1) displacement off/on), sigma_m/L=.05, complex128, CPU. Run path: `results/open_system_decoders/smoke/<digest>/result.json`.
+
+**Metric and decision rule:** six-cardinal mean logical fidelity per cycle and paired decoder-minus-NL differences with 95% intervals; existing stage gates. The cutoff +/-.01 equivalence analysis is not implemented yet.
+
+**Result and evidence:** none. The smoke run was an execution check; every stage gate fails at cutoff 96, and its numbers must not be interpreted.
+
+**Checks actually executed:** full pytest suite before and after (counts in the PR); interface tests in tests/test_torch_reference.py; `--smoke` on CPU; one smoke-size condition on CUDA (RTX 5080 Laptop GPU) to confirm execution.
+
+**Interpretation and limits:** no claim. Still outstanding: torch-vs-CPU equivalence under shared randomness, channel ports vs QuTiP mesolve, the noise-free limit, cutoff convergence, a GPU production run with measured runtime and memory, and a complex64 deviation test.
+
+**Decision / next step:** the user runs the validation checks, then the GPU production command in docs/open_system_gpu.md.
+
 ## Paper preparation: remaining decisions and evidence gaps
 
 1. Define the main contribution: decoder robustness, simulator validation, or a staged study combining them. No novelty or state-of-the-art claim has been established by this notebook.
