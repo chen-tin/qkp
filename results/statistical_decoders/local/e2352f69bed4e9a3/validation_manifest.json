@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "tests_passed": 42,
+  "elapsed_s": 2.4,
+  "scope": "all new statistical tests plus targeted existing parity-reduction/simulator controls",
+  "interrupted_broader_selection": {
+    "passed_before_interrupt": 39,
+    "elapsed_s": 69.1,
+    "reason": "stopped broad existing decoder benchmark-like tests; narrowed to relevant existing simulator/parity controls",
+    "log": "validation_interrupted.log"
+  },
+  "test_source_sha256": {
+    "tests/test_statistical_regression.py": "1857ad9edbee9113017025486b2de0cfd734b877cbe792fe375112fd3ece29c8",
+    "tests/test_statistical_mixture.py": "ac58312e55109624e25677113c9ca42f1d5dd4e688fa8ee00deeb7cf1b3b97b5",
+    "tests/test_statistical_adaptive.py": "b5ebb0b000f2ff19237aeb984602ab0fd716b340d00228408dd8f5fb0e542495",
+    "tests/test_statistical_particle.py": "82ea7f34201130f52a70ba9078082ed635a4b1e03176e756f71dd01c9097fda2",
+    "tests/test_statistical_benchmark.py": "c98d4fdbb47542bcc83515e6b2fe516d5b50e89e5324a287a868b833c4b58132",
+    "tests/test_fast.py": "2d828f75cc7bdfd270658cc148bd945e27f828a8bf49b31232396d1edda204a2",
+    "tests/test_core.py": "110cfc6a695ba88a17446f1eafefaf7b1297f9c666fa3a902034dd2847b020ef"
+  },
+  "command": "QKP_FUSED=0 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 .venv/bin/python -m pytest -q tests/test_statistical_regression.py tests/test_statistical_mixture.py tests/test_statistical_adaptive.py tests/test_statistical_particle.py tests/test_statistical_benchmark.py tests/test_fast.py::test_vectorised_simulator_matches_reference_loop tests/test_core.py::test_syndromes_do_not_depend_on_parity_choices tests/test_core.py::test_logical_state_is_parity_of_mistakes tests/test_core.py::test_cheat_decoder_has_zero_logical_error"
+}

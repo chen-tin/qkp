@@ -44,7 +44,8 @@ from torch import nn
 from decoders.learned import build, matched_kwargs, n_params
 from decoders.LSTM.model import HEADS, ParityLSTM, head_labels
 from experiments.common import (
-    get_budget, get_mode, is_complete, log, make_rng, out_dir, torch_device, write_sidecar,
+    epoch_timing, get_budget, get_mode, log, make_rng, out_dir, torch_device, training_complete,
+    write_sidecar,
 )
 from simulator.sim import NearestLattice, Simulator
 from training.datasets import DATASETS, sample_noise
@@ -161,7 +162,7 @@ def train_variant(v, budget, device):
                   n_train=n_train, n_val=n_val, batch=batch, max_epochs=budget.max_epochs,
                   patience=budget.patience, lr=LR, wd=WEIGHT_DECAY,
                   time_cap=budget.train_time_cap_s)
-    if is_complete(path, config):
+    if training_complete(path, config):
         log(f"{name}: checkpoint up to date, skipping")
         return path
 
@@ -256,9 +257,12 @@ def train_variant(v, budget, device):
     tmp = path.with_name(path.name + ".tmp")
     torch.save(ckpt, tmp)
     tmp.replace(path)
+    timing = epoch_timing([h["seconds"] for h in history])
+    if timing["stall_epochs"]:
+        log(f"{name}: WARNING stalled epoch(s) {timing['stall_epochs']}")
     write_sidecar(path, config, extra=dict(chosen_head=chosen, stop_reason=stop,
                                            train_seconds=train_seconds,
-                                           n_params=n_params(model)))
+                                           n_params=n_params(model), **timing))
     log(f"{name}: stop={stop} head={chosen} val mean LER {per_head[chosen]['mean_ler']:.5f} "
         f"({train_seconds:.0f}s, {n_params(model)} params)")
     return path

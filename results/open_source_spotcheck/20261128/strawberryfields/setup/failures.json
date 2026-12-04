@@ -1,0 +1,18 @@
+{
+  "scope": "infrastructure only; before scientific launch",
+  "first_import_failure": {
+    "type": "ModuleNotFoundError",
+    "message": "No module named 'pkg_resources'",
+    "repair": "installed setuptools80.9.0 in isolated SF environment only"
+  },
+  "missing_optional_requirement": {
+    "message": "QuTiP import warned matplotlib unavailable; our measurement dependency also needs matplotlib",
+    "repair": "installed matplotlib before final scientific preparation"
+  },
+  "source_syntax_test_failure": {
+    "message": "initial development sensitivity.append closing parenthesis missing; pytest collection failed",
+    "repair": "fixed before any frozen scientific execution; fresh3tests passed"
+  },
+  "superseded_prepared_run": "52bb0bc859c54d60",
+  "active_scientific_run": "b9cb2b77503dd440"
+}

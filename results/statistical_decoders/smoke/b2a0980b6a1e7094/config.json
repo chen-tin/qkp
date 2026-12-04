@@ -1,0 +1,103 @@
+{
+  "study": "statistical_decoders",
+  "profile": "smoke",
+  "rounds": 12,
+  "trials": 32,
+  "train_trials": 96,
+  "validation_trials": 32,
+  "adaptive_train_trials": 32,
+  "seeds": [
+    0
+  ],
+  "seed_entropy": 20261128,
+  "seed_namespace": 704,
+  "split_keys": {
+    "train": 0,
+    "validation": 1,
+    "evaluation": 2
+  },
+  "scenarios": {
+    "nominal": {
+      "sigma_q": 0.3544907701811032,
+      "sigma_m": 0.0886226925452758,
+      "rho": 0.9,
+      "family": "stationary"
+    },
+    "sigma_step": {
+      "sigma_q": 0.3544907701811032,
+      "sigma_m": 0.0886226925452758,
+      "rho": 0.9,
+      "family": "step",
+      "target": "sigma_q",
+      "before": 0.21269446210866189,
+      "after": 0.5671852322897651
+    }
+  },
+  "training_mixture": [
+    [
+      0.5,
+      {
+        "family": "stationary",
+        "sigma_q": [
+          0.21269446210866189,
+          0.5317361552716547
+        ],
+        "sigma_m": [
+          0.05317361552716547,
+          0.1772453850905516
+        ],
+        "rho": [
+          0.1,
+          0.97
+        ]
+      }
+    ],
+    [
+      0.25,
+      {
+        "sigma_q": 0.3544907701811032,
+        "sigma_m": 0.0886226925452758,
+        "rho": 0.9,
+        "family": "step",
+        "target": "sigma_q",
+        "before": 0.24814353912677226,
+        "after": 0.4962870782535445
+      }
+    ],
+    [
+      0.25,
+      {
+        "sigma_q": 0.3544907701811032,
+        "sigma_m": 0.0886226925452758,
+        "rho": 0.9,
+        "family": "telegraph",
+        "target": "sigma_q",
+        "levels": [
+          0.24814353912677226,
+          0.4962870782535445
+        ],
+        "p_switch": 0.025
+      }
+    ]
+  ],
+  "n_x": 32,
+  "refine_n_x": 48,
+  "refine_trials": 16,
+  "particle_refine_trials": 8,
+  "particle_count": 128,
+  "block": 32,
+  "logistic": {
+    "window": 8,
+    "l2": 0.001,
+    "max_train_rows": 2000,
+    "max_iter": 120
+  },
+  "wall_budget_s": 180,
+  "assumptions": {
+    "units": "q units; L=sqrt(pi), hbar=1",
+    "quadratures": "scalar q",
+    "measurement": "independent additive Gaussian",
+    "increment": "Gaussian AR(1), stationary initialization; schedule rescaling",
+    "evaluation": "exploratory fresh streams; common physical noise per scenario"
+  }
+}

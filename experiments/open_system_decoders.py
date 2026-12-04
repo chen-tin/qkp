@@ -1,8 +1,9 @@
 """Paired decoder comparison with photon loss, number dephasing and optional
 correlated displacement, on the torch finite-ancilla trajectory backend.
 
-Status: implemented, NOT validated (see docs/open_system_gpu.md). Outputs
-are infrastructure runs until the listed validation checks have passed.
+Status: CPU component checks passed; noisy cutoff convergence is inconclusive
+and CUDA is unvalidated (docs/open_system_gpu.md). Grid outputs still require
+their own numerical and horizon checks before scientific interpretation.
 
 Every decoder in a condition uses the same seed, hence the same host-drawn
 exogenous randomness (common random numbers); fidelity differences are
@@ -182,7 +183,7 @@ def main():
     source = ['experiments/open_system_decoders.py', 'quantum/torch_reference.py', 'quantum/qutip_reference.py',
               'quantum/continuous_ancilla.py', 'quantum/reference_noise.py', 'quantum/quality.py',
               'experiments/qutip_reference.py', 'decoders/bayesian/grid_filter.py', 'simulator/sim.py']
-    config = {'schema': 1, 'profile': 'smoke' if args.smoke else 'production', 'status': 'UNVALIDATED',
+    config = {'schema': 1, 'profile': 'smoke' if args.smoke else 'production', 'status': 'PARTIALLY_VALIDATED_CPU',
               'seed': args.seed, 'data_delta': .30, 'logical_bins': args.logical_bins,
               'per_state': args.per_state or (4 if args.smoke else 64),
               'rounds': args.rounds or (2 if args.smoke else 8),
@@ -206,7 +207,7 @@ def main():
     torch.set_num_threads(int(os.environ.get('OMP_NUM_THREADS', '1')))
     rows = run(config, out, device, dtype)
     save(out/'result.json', {'config': config, 'rows': rows, 'complete': True,
-                             'scope': 'UNVALIDATED infrastructure output: no torch/CPU equivalence, mesolve, noise-free-limit or cutoff-convergence check has been run for this backend.'})
+                             'scope': 'CPU port/channel checks passed in results/torch_open_system_validation/20261130; noisy two-cycle cutoff convergence remains inconclusive, CUDA and eight-cycle production accuracy remain unvalidated. This grid requires its own numerical gates and convergence checks; completion records execution, not physical validity.'})
     print('RESULT', out/'result.json', flush=True)
 
 

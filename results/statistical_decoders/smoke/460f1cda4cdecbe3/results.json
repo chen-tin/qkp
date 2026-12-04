@@ -1,0 +1,1433 @@
+{
+  "status": "complete_with_failures",
+  "config": {
+    "study": "statistical_decoders",
+    "profile": "smoke",
+    "rounds": 12,
+    "trials": 32,
+    "train_trials": 96,
+    "validation_trials": 32,
+    "adaptive_train_trials": 32,
+    "seeds": [
+      0
+    ],
+    "seed_entropy": 20261128,
+    "seed_namespace": 704,
+    "split_keys": {
+      "train": 0,
+      "validation": 1,
+      "evaluation": 2
+    },
+    "scenarios": {
+      "nominal": {
+        "sigma_q": 0.3544907701811032,
+        "sigma_m": 0.0886226925452758,
+        "rho": 0.9,
+        "family": "stationary"
+      },
+      "sigma_step": {
+        "sigma_q": 0.3544907701811032,
+        "sigma_m": 0.0886226925452758,
+        "rho": 0.9,
+        "family": "step",
+        "target": "sigma_q",
+        "before": 0.21269446210866189,
+        "after": 0.5671852322897651
+      }
+    },
+    "training_mixture": [
+      [
+        0.5,
+        {
+          "family": "stationary",
+          "sigma_q": [
+            0.21269446210866189,
+            0.5317361552716547
+          ],
+          "sigma_m": [
+            0.05317361552716547,
+            0.1772453850905516
+          ],
+          "rho": [
+            0.1,
+            0.97
+          ]
+        }
+      ],
+      [
+        0.25,
+        {
+          "sigma_q": 0.3544907701811032,
+          "sigma_m": 0.0886226925452758,
+          "rho": 0.9,
+          "family": "step",
+          "target": "sigma_q",
+          "before": 0.24814353912677226,
+          "after": 0.4962870782535445
+        }
+      ],
+      [
+        0.25,
+        {
+          "sigma_q": 0.3544907701811032,
+          "sigma_m": 0.0886226925452758,
+          "rho": 0.9,
+          "family": "telegraph",
+          "target": "sigma_q",
+          "levels": [
+            0.24814353912677226,
+            0.4962870782535445
+          ],
+          "p_switch": 0.025
+        }
+      ]
+    ],
+    "n_x": 32,
+    "refine_n_x": 48,
+    "refine_trials": 16,
+    "particle_refine_trials": 8,
+    "particle_count": 128,
+    "block": 32,
+    "logistic": {
+      "window": 8,
+      "l2": 0.001,
+      "max_train_rows": 2000,
+      "max_iter": 120
+    },
+    "wall_budget_s": 180,
+    "assumptions": {
+      "units": "q units; L=sqrt(pi), hbar=1",
+      "quadratures": "scalar q",
+      "measurement": "independent additive Gaussian",
+      "increment": "Gaussian AR(1), stationary initialization; schedule rescaling",
+      "evaluation": "exploratory fresh streams; common physical noise per scenario"
+    }
+  },
+  "rows": [
+    {
+      "scenario": "nominal",
+      "method": "nearest_lattice",
+      "seed": -1,
+      "trials": 32,
+      "rounds": 12,
+      "errors": 1,
+      "P_L": 0.03125,
+      "ci95": [
+        0.005537860164003122,
+        0.15744263820012558
+      ],
+      "curve": [
+        0.03125,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.03125,
+        0.0625,
+        0.0625,
+        0.09375,
+        0.03125,
+        0.0625,
+        0.03125
+      ],
+      "time_mean_error": 0.0546875,
+      "inference_s": 0.0,
+      "paired_vs_nominal": {
+        "difference": 0.03125,
+        "ci95": [
+          -0.12758299014538277,
+          0.18343510046636374
+        ],
+        "worse": 1,
+        "better": 0,
+        "exact_mcnemar_p": 1.0,
+        "interval": "Bonferroni simultaneous marginal Clopper-Pearson discordance intervals",
+        "holm_p": 1.0
+      },
+      "diagnostics": {},
+      "prediction_file": "predictions/nominal__nearest_lattice__s-1.npz"
+    },
+    {
+      "scenario": "nominal",
+      "method": "nominal_bayes",
+      "seed": -1,
+      "trials": 32,
+      "rounds": 12,
+      "errors": 0,
+      "P_L": 0.0,
+      "ci95": [
+        0.0,
+        0.1071791982550706
+      ],
+      "curve": [
+        0.03125,
+        0.0,
+        0.0,
+        0.0,
+        0.03125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "time_mean_error": 0.005208333333333333,
+      "inference_s": 0.001410541997756809,
+      "paired_vs_nominal": {
+        "difference": 0.0,
+        "ci95": [
+          -0.12797599984079652,
+          0.12797599984079652
+        ],
+        "worse": 0,
+        "better": 0,
+        "exact_mcnemar_p": 1.0,
+        "interval": "Bonferroni simultaneous marginal Clopper-Pearson discordance intervals",
+        "holm_p": 1.0
+      },
+      "diagnostics": {
+        "shared_six_expert_extraction_s": 0.0040561670321039855,
+        "n_x": 32,
+        "standalone_extraction_s": 0.001410541997756809,
+        "bank_vs_solo_max_probability_difference": 7.838010787963867e-05
+      },
+      "prediction_file": "predictions/nominal__nominal_bayes__s-1.npz"
+    },
+    {
+      "scenario": "nominal",
+      "method": "logistic_parity",
+      "seed": 0,
+      "trials": 32,
+      "rounds": 12,
+      "errors": 2,
+      "P_L": 0.0625,
+      "ci95": [
+        0.017310567031640967,
+        0.2014712314415458
+      ],
+      "curve": [
+        0.03125,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.09375,
+        0.15625,
+        0.09375,
+        0.125,
+        0.09375,
+        0.0625,
+        0.0625
+      ],
+      "time_mean_error": 0.08072916666666667,
+      "inference_s": 0.00015999999595806003,
+      "paired_vs_nominal": {
+        "difference": 0.0625,
+        "ci95": [
+          -0.12268440019650441,
+          0.23070759127263119
+        ],
+        "worse": 2,
+        "better": 0,
+        "exact_mcnemar_p": 0.5,
+        "interval": "Bonferroni simultaneous marginal Clopper-Pearson discordance intervals",
+        "holm_p": 1.0
+      },
+      "diagnostics": {},
+      "prediction_file": "predictions/nominal__logistic_parity__s0.npz"
+    },
+    {
+      "scenario": "nominal",
+      "method": "logistic_jump",
+      "seed": 0,
+      "trials": 32,
+      "rounds": 12,
+      "errors": 1,
+      "P_L": 0.03125,
+      "ci95": [
+        0.005537860164003122,
+        0.15744263820012558
+      ],
+      "curve": [
+        0.03125,
+        0.03125,
+        0.09375,
+        0.0625,
+        0.0625,
+        0.09375,
+        0.125,
+        0.09375,
+        0.09375,
+        0.0625,
+        0.0625,
+        0.03125
+      ],
+      "time_mean_error": 0.0703125,
+      "inference_s": 0.00014762498904019594,
+      "paired_vs_nominal": {
+        "difference": 0.03125,
+        "ci95": [
+          -0.12758299014538277,
+          0.18343510046636374
+        ],
+        "worse": 1,
+        "better": 0,
+        "exact_mcnemar_p": 1.0,
+        "interval": "Bonferroni simultaneous marginal Clopper-Pearson discordance intervals",
+        "holm_p": 1.0
+      },
+      "diagnostics": {},
+      "prediction_file": "predictions/nominal__logistic_jump__s0.npz"
+    },
+    {
+      "scenario": "nominal",
+      "method": "learned_markov",
+      "seed": 0,
+      "trials": 32,
+      "rounds": 12,
+      "errors": 0,
+      "P_L": 0.0,
+      "ci95": [
+        0.0,
+        0.1071791982550706
+      ],
+      "curve": [
+        0.03125,
+        0.0,
+        0.0,
+        0.0,
+        0.03125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "time_mean_error": 0.005208333333333333,
+      "inference_s": 0.005069751001428813,
+      "paired_vs_nominal": {
+        "difference": 0.0,
+        "ci95": [
+          -0.12797599984079652,
+          0.12797599984079652
+        ],
+        "worse": 0,
+        "better": 0,
+        "exact_mcnemar_p": 1.0,
+        "interval": "Bonferroni simultaneous marginal Clopper-Pearson discordance intervals",
+        "holm_p": 1.0
+      },
+      "diagnostics": {
+        "log_likelihood": -15.792869500806635,
+        "numerical_resets": 0,
+        "shared_expert_extraction_s": 0.0040561670321039855,
+        "aggregation_s": 0.0010135839693248272,
+        "end_to_end_inference_s": 0.005069751001428813
+      },
+      "prediction_file": "predictions/nominal__learned_markov__s0.npz"
+    },
+    {
+      "scenario": "nominal",
+      "method": "discounted_likelihood",
+      "seed": 0,
+      "trials": 32,
+      "rounds": 12,
+      "errors": 0,
+      "P_L": 0.0,
+      "ci95": [
+        0.0,
+        0.1071791982550706
+      ],
+      "curve": [
+        0.03125,
+        0.0,
+        0.0,
+        0.0,
+        0.03125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "time_mean_error": 0.005208333333333333,
+      "inference_s": 0.004873958008829504,
+      "paired_vs_nominal": {
+        "difference": 0.0,
+        "ci95": [
+          -0.12797599984079652,
+          0.12797599984079652
+        ],
+        "worse": 0,
+        "better": 0,
+        "exact_mcnemar_p": 1.0,
+        "interval": "Bonferroni simultaneous marginal Clopper-Pearson discordance intervals",
+        "holm_p": 1.0
+      },
+      "diagnostics": {
+        "log_likelihood": -16.309329264158126,
+        "numerical_resets": 0,
+        "shared_expert_extraction_s": 0.0040561670321039855,
+        "aggregation_s": 0.0008177909767255187,
+        "end_to_end_inference_s": 0.004873958008829504
+      },
+      "prediction_file": "predictions/nominal__discounted_likelihood__s0.npz"
+    },
+    {
+      "scenario": "nominal",
+      "method": "change_point",
+      "seed": 0,
+      "trials": 32,
+      "rounds": 12,
+      "errors": 0,
+      "P_L": 0.0,
+      "ci95": [
+        0.0,
+        0.1071791982550706
+      ],
+      "curve": [
+        0.03125,
+        0.0,
+        0.0,
+        0.0,
+        0.03125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "time_mean_error": 0.005208333333333333,
+      "inference_s": 0.0049631670117378235,
+      "paired_vs_nominal": {
+        "difference": 0.0,
+        "ci95": [
+          -0.12797599984079652,
+          0.12797599984079652
+        ],
+        "worse": 0,
+        "better": 0,
+        "exact_mcnemar_p": 1.0,
+        "interval": "Bonferroni simultaneous marginal Clopper-Pearson discordance intervals",
+        "holm_p": 1.0
+      },
+      "diagnostics": {
+        "log_likelihood": -12.544034100775376,
+        "parameter_weight_resets": 0,
+        "episodes_with_alarm": 0,
+        "physical_state_resets": 0,
+        "numerical_resets": 0,
+        "shared_expert_extraction_s": 0.0040561670321039855,
+        "aggregation_s": 0.0009069999796338379,
+        "end_to_end_inference_s": 0.0049631670117378235
+      },
+      "prediction_file": "predictions/nominal__change_point__s0.npz"
+    },
+    {
+      "scenario": "nominal",
+      "method": "model_average",
+      "seed": -1,
+      "trials": 32,
+      "rounds": 12,
+      "errors": 0,
+      "P_L": 0.0,
+      "ci95": [
+        0.0,
+        0.1071791982550706
+      ],
+      "curve": [
+        0.03125,
+        0.0,
+        0.0,
+        0.0,
+        0.03125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "time_mean_error": 0.005208333333333333,
+      "inference_s": 0.0040916260331869125,
+      "paired_vs_nominal": {
+        "difference": 0.0,
+        "ci95": [
+          -0.12797599984079652,
+          0.12797599984079652
+        ],
+        "worse": 0,
+        "better": 0,
+        "exact_mcnemar_p": 1.0,
+        "interval": "Bonferroni simultaneous marginal Clopper-Pearson discordance intervals",
+        "holm_p": 1.0
+      },
+      "diagnostics": {
+        "shared_expert_extraction_s": 0.0040561670321039855,
+        "aggregation_s": 3.545900108292699e-05,
+        "end_to_end_inference_s": 0.0040916260331869125
+      },
+      "prediction_file": "predictions/nominal__model_average__s-1.npz"
+    },
+    {
+      "scenario": "nominal",
+      "method": "gaussian_sum",
+      "seed": -1,
+      "trials": 32,
+      "rounds": 12,
+      "errors": 0,
+      "P_L": 0.0,
+      "ci95": [
+        0.0,
+        0.1071791982550706
+      ],
+      "curve": [
+        0.03125,
+        0.0,
+        0.0,
+        0.0,
+        0.03125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "time_mean_error": 0.005208333333333333,
+      "inference_s": 0.003985583025496453,
+      "paired_vs_nominal": {
+        "difference": 0.0,
+        "ci95": [
+          -0.12797599984079652,
+          0.12797599984079652
+        ],
+        "worse": 0,
+        "better": 0,
+        "exact_mcnemar_p": 1.0,
+        "interval": "Bonferroni simultaneous marginal Clopper-Pearson discordance intervals",
+        "holm_p": 1.0
+      },
+      "diagnostics": {
+        "rounds": 12,
+        "trials": 32,
+        "max_single_update_discarded_mass": 2.936994454858191e-11,
+        "mean_discarded_mass_by_round": [
+          9.851946088633174e-18,
+          9.243644083606578e-18,
+          4.586074604451197e-17,
+          2.086556134936283e-14,
+          9.479643165573383e-14,
+          7.688742952234835e-13,
+          2.4311493878118295e-13,
+          9.938492353291616e-13,
+          1.0717982951536524e-12,
+          2.385241409657104e-13,
+          8.647254233281084e-13,
+          1.6982007873031894e-12
+        ],
+        "mean_lift_boundary_mass_by_round": [
+          3.2767049581696985e-13,
+          1.6051450086442165e-32,
+          4.139454450676655e-34,
+          8.08691801349959e-37,
+          1.08224980934189e-36,
+          2.4773953958415183e-29,
+          4.0538829578423304e-32,
+          3.3410670311912645e-38,
+          2.0317506289077702e-38,
+          1.8971277952333493e-36,
+          1.8938946709650138e-34,
+          1.5786338769000784e-36
+        ],
+        "components_by_round": [
+          5,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        "log_evidence_sum": 6.621925833994332,
+        "approximation": "finite-lift Gaussian beam; per-step discarded mass is not a global error bound",
+        "resets": 0
+      },
+      "prediction_file": "predictions/nominal__gaussian_sum__s-1.npz"
+    },
+    {
+      "scenario": "nominal",
+      "method": "gaussian_sum_robust",
+      "seed": -1,
+      "trials": 32,
+      "rounds": 12,
+      "errors": 0,
+      "P_L": 0.0,
+      "ci95": [
+        0.0,
+        0.1071791982550706
+      ],
+      "curve": [
+        0.03125,
+        0.0,
+        0.0,
+        0.0,
+        0.03125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "time_mean_error": 0.005208333333333333,
+      "inference_s": 0.006532041996251792,
+      "paired_vs_nominal": {
+        "difference": 0.0,
+        "ci95": [
+          -0.12797599984079652,
+          0.12797599984079652
+        ],
+        "worse": 0,
+        "better": 0,
+        "exact_mcnemar_p": 1.0,
+        "interval": "Bonferroni simultaneous marginal Clopper-Pearson discordance intervals",
+        "holm_p": 1.0
+      },
+      "diagnostics": {
+        "rounds": 12,
+        "trials": 32,
+        "max_single_update_discarded_mass": 0.0667084781936843,
+        "mean_discarded_mass_by_round": [
+          7.37257477290143e-18,
+          4.5572306962486235e-05,
+          0.0006897566339797753,
+          0.0011404326755335562,
+          0.0033719221861116372,
+          0.00834901447404918,
+          0.009139694520062506,
+          0.009433978101028766,
+          0.01021938553304634,
+          0.014682213166823515,
+          0.024971484143934693,
+          0.022397695501592423
+        ],
+        "mean_lift_boundary_mass_by_round": [
+          7.58960107202156e-09,
+          2.5572444744301894e-08,
+          5.54507256491288e-10,
+          1.9678237406074233e-11,
+          2.037496604121319e-11,
+          3.564412956967102e-10,
+          2.9264492127337645e-10,
+          2.39304237631607e-10,
+          4.063067851619902e-11,
+          8.744857961649924e-11,
+          3.4183966435424805e-11,
+          2.391074681747192e-11
+        ],
+        "components_by_round": [
+          10,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        "log_evidence_sum": 1.4378824095730778,
+        "approximation": "finite-lift Gaussian beam; per-step discarded mass is not a global error bound",
+        "resets": 0
+      },
+      "prediction_file": "predictions/nominal__gaussian_sum_robust__s-1.npz"
+    },
+    {
+      "scenario": "nominal",
+      "method": "particle",
+      "seed": 0,
+      "trials": 32,
+      "rounds": 12,
+      "errors": 0,
+      "P_L": 0.0,
+      "ci95": [
+        0.0,
+        0.1071791982550706
+      ],
+      "curve": [
+        0.03125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "time_mean_error": 0.0026041666666666665,
+      "inference_s": 0.007763749978039414,
+      "paired_vs_nominal": {
+        "difference": 0.0,
+        "ci95": [
+          -0.12797599984079652,
+          0.12797599984079652
+        ],
+        "worse": 0,
+        "better": 0,
+        "exact_mcnemar_p": 1.0,
+        "interval": "Bonferroni simultaneous marginal Clopper-Pearson discordance intervals",
+        "holm_p": 1.0
+      },
+      "diagnostics": {
+        "min_ess": 1.6516904395594532,
+        "resampling_events": 325,
+        "particles": 128,
+        "invalid_normalizations": 0,
+        "rare_parity_extinction_possible": true
+      },
+      "prediction_file": "predictions/nominal__particle__s0.npz"
+    },
+    {
+      "scenario": "nominal",
+      "method": "schedule_oracle",
+      "seed": -1,
+      "trials": 32,
+      "rounds": 12,
+      "errors": 0,
+      "P_L": 0.0,
+      "ci95": [
+        0.0,
+        0.1071791982550706
+      ],
+      "curve": [
+        0.03125,
+        0.0,
+        0.0,
+        0.0,
+        0.03125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "time_mean_error": 0.005208333333333333,
+      "inference_s": 0.007659499999135733,
+      "paired_vs_nominal": {
+        "difference": 0.0,
+        "ci95": [
+          -0.12797599984079652,
+          0.12797599984079652
+        ],
+        "worse": 0,
+        "better": 0,
+        "exact_mcnemar_p": 1.0,
+        "interval": "Bonferroni simultaneous marginal Clopper-Pearson discordance intervals",
+        "holm_p": 1.0
+      },
+      "diagnostics": {
+        "resets": 0,
+        "n_x": 32,
+        "privileged_schedule": true
+      },
+      "prediction_file": "predictions/nominal__schedule_oracle__s-1.npz"
+    },
+    {
+      "scenario": "sigma_step",
+      "method": "nearest_lattice",
+      "seed": -1,
+      "trials": 32,
+      "rounds": 12,
+      "errors": 7,
+      "P_L": 0.21875,
+      "ci95": [
+        0.11023836252604186,
+        0.3875499364924353
+      ],
+      "curve": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.03125,
+        0.0625,
+        0.15625,
+        0.25,
+        0.25,
+        0.1875,
+        0.28125,
+        0.21875
+      ],
+      "time_mean_error": 0.11979166666666667,
+      "inference_s": 0.0,
+      "paired_vs_nominal": {
+        "difference": 0.15625,
+        "ci95": [
+          -0.12168676942272476,
+          0.3890001141859467
+        ],
+        "worse": 6,
+        "better": 1,
+        "exact_mcnemar_p": 0.125,
+        "interval": "Bonferroni simultaneous marginal Clopper-Pearson discordance intervals",
+        "holm_p": 1.0
+      },
+      "diagnostics": {},
+      "prediction_file": "predictions/sigma_step__nearest_lattice__s-1.npz"
+    },
+    {
+      "scenario": "sigma_step",
+      "method": "nominal_bayes",
+      "seed": -1,
+      "trials": 32,
+      "rounds": 12,
+      "errors": 2,
+      "P_L": 0.0625,
+      "ci95": [
+        0.017310567031640967,
+        0.2014712314415458
+      ],
+      "curve": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.03125,
+        0.0,
+        0.03125,
+        0.0,
+        0.0625,
+        0.0625
+      ],
+      "time_mean_error": 0.015625,
+      "inference_s": 0.0013969999854452908,
+      "paired_vs_nominal": {
+        "difference": 0.0,
+        "ci95": [
+          -0.12797599984079652,
+          0.12797599984079652
+        ],
+        "worse": 0,
+        "better": 0,
+        "exact_mcnemar_p": 1.0,
+        "interval": "Bonferroni simultaneous marginal Clopper-Pearson discordance intervals",
+        "holm_p": 1.0
+      },
+      "diagnostics": {
+        "shared_six_expert_extraction_s": 0.003717042040079832,
+        "n_x": 32,
+        "standalone_extraction_s": 0.0013969999854452908,
+        "bank_vs_solo_max_probability_difference": 0.00016868487000465393
+      },
+      "prediction_file": "predictions/sigma_step__nominal_bayes__s-1.npz"
+    },
+    {
+      "scenario": "sigma_step",
+      "method": "logistic_parity",
+      "seed": 0,
+      "trials": 32,
+      "rounds": 12,
+      "errors": 8,
+      "P_L": 0.25,
+      "ci95": [
+        0.1325240091850904,
+        0.4210655899424448
+      ],
+      "curve": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.03125,
+        0.09375,
+        0.125,
+        0.125,
+        0.15625,
+        0.25,
+        0.21875,
+        0.25
+      ],
+      "time_mean_error": 0.10416666666666667,
+      "inference_s": 0.00017916696378961205,
+      "paired_vs_nominal": {
+        "difference": 0.1875,
+        "ci95": [
+          -0.10260593400175656,
+          0.4244791958974083
+        ],
+        "worse": 7,
+        "better": 1,
+        "exact_mcnemar_p": 0.0703125,
+        "interval": "Bonferroni simultaneous marginal Clopper-Pearson discordance intervals",
+        "holm_p": 1.0
+      },
+      "diagnostics": {},
+      "prediction_file": "predictions/sigma_step__logistic_parity__s0.npz"
+    },
+    {
+      "scenario": "sigma_step",
+      "method": "logistic_jump",
+      "seed": 0,
+      "trials": 32,
+      "rounds": 12,
+      "errors": 4,
+      "P_L": 0.125,
+      "ci95": [
+        0.04970134387480073,
+        0.2806830548165022
+      ],
+      "curve": [
+        0.0,
+        0.0,
+        0.0,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.09375,
+        0.125,
+        0.125,
+        0.125,
+        0.15625,
+        0.125
+      ],
+      "time_mean_error": 0.0703125,
+      "inference_s": 0.0001833340502344072,
+      "paired_vs_nominal": {
+        "difference": 0.0625,
+        "ci95": [
+          -0.16825209504018446,
+          0.2734238928058293
+        ],
+        "worse": 3,
+        "better": 1,
+        "exact_mcnemar_p": 0.625,
+        "interval": "Bonferroni simultaneous marginal Clopper-Pearson discordance intervals",
+        "holm_p": 1.0
+      },
+      "diagnostics": {},
+      "prediction_file": "predictions/sigma_step__logistic_jump__s0.npz"
+    },
+    {
+      "scenario": "sigma_step",
+      "method": "learned_markov",
+      "seed": 0,
+      "trials": 32,
+      "rounds": 12,
+      "errors": 1,
+      "P_L": 0.03125,
+      "ci95": [
+        0.005537860164003122,
+        0.15744263820012558
+      ],
+      "curve": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.03125,
+        0.0,
+        0.03125,
+        0.0,
+        0.0625,
+        0.03125
+      ],
+      "time_mean_error": 0.013020833333333334,
+      "inference_s": 0.004725292033981532,
+      "paired_vs_nominal": {
+        "difference": -0.03125,
+        "ci95": [
+          -0.18343510046636374,
+          0.12758299014538277
+        ],
+        "worse": 0,
+        "better": 1,
+        "exact_mcnemar_p": 1.0,
+        "interval": "Bonferroni simultaneous marginal Clopper-Pearson discordance intervals",
+        "holm_p": 1.0
+      },
+      "diagnostics": {
+        "log_likelihood": -56.90729230517742,
+        "numerical_resets": 0,
+        "shared_expert_extraction_s": 0.003717042040079832,
+        "aggregation_s": 0.0010082499939016998,
+        "end_to_end_inference_s": 0.004725292033981532
+      },
+      "prediction_file": "predictions/sigma_step__learned_markov__s0.npz"
+    },
+    {
+      "scenario": "sigma_step",
+      "method": "discounted_likelihood",
+      "seed": 0,
+      "trials": 32,
+      "rounds": 12,
+      "errors": 1,
+      "P_L": 0.03125,
+      "ci95": [
+        0.005537860164003122,
+        0.15744263820012558
+      ],
+      "curve": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.0625,
+        0.0,
+        0.0625,
+        0.03125
+      ],
+      "time_mean_error": 0.020833333333333332,
+      "inference_s": 0.004568584030494094,
+      "paired_vs_nominal": {
+        "difference": -0.03125,
+        "ci95": [
+          -0.18343510046636374,
+          0.12758299014538277
+        ],
+        "worse": 0,
+        "better": 1,
+        "exact_mcnemar_p": 1.0,
+        "interval": "Bonferroni simultaneous marginal Clopper-Pearson discordance intervals",
+        "holm_p": 1.0
+      },
+      "diagnostics": {
+        "log_likelihood": -69.32442817497042,
+        "numerical_resets": 0,
+        "shared_expert_extraction_s": 0.003717042040079832,
+        "aggregation_s": 0.0008515419904142618,
+        "end_to_end_inference_s": 0.004568584030494094
+      },
+      "prediction_file": "predictions/sigma_step__discounted_likelihood__s0.npz"
+    },
+    {
+      "scenario": "sigma_step",
+      "method": "change_point",
+      "seed": 0,
+      "trials": 32,
+      "rounds": 12,
+      "errors": 1,
+      "P_L": 0.03125,
+      "ci95": [
+        0.005537860164003122,
+        0.15744263820012558
+      ],
+      "curve": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.0,
+        0.03125,
+        0.03125
+      ],
+      "time_mean_error": 0.015625,
+      "inference_s": 0.00457862502662465,
+      "paired_vs_nominal": {
+        "difference": -0.03125,
+        "ci95": [
+          -0.18343510046636374,
+          0.12758299014538277
+        ],
+        "worse": 0,
+        "better": 1,
+        "exact_mcnemar_p": 1.0,
+        "interval": "Bonferroni simultaneous marginal Clopper-Pearson discordance intervals",
+        "holm_p": 1.0
+      },
+      "diagnostics": {
+        "log_likelihood": -71.00617964305536,
+        "parameter_weight_resets": 2,
+        "episodes_with_alarm": 2,
+        "physical_state_resets": 0,
+        "numerical_resets": 0,
+        "shared_expert_extraction_s": 0.003717042040079832,
+        "aggregation_s": 0.0008615829865448177,
+        "end_to_end_inference_s": 0.00457862502662465
+      },
+      "prediction_file": "predictions/sigma_step__change_point__s0.npz"
+    },
+    {
+      "scenario": "sigma_step",
+      "method": "model_average",
+      "seed": -1,
+      "trials": 32,
+      "rounds": 12,
+      "errors": 1,
+      "P_L": 0.03125,
+      "ci95": [
+        0.005537860164003122,
+        0.15744263820012558
+      ],
+      "curve": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.0,
+        0.03125,
+        0.03125
+      ],
+      "time_mean_error": 0.015625,
+      "inference_s": 0.0037544170045293868,
+      "paired_vs_nominal": {
+        "difference": -0.03125,
+        "ci95": [
+          -0.18343510046636374,
+          0.12758299014538277
+        ],
+        "worse": 0,
+        "better": 1,
+        "exact_mcnemar_p": 1.0,
+        "interval": "Bonferroni simultaneous marginal Clopper-Pearson discordance intervals",
+        "holm_p": 1.0
+      },
+      "diagnostics": {
+        "shared_expert_extraction_s": 0.003717042040079832,
+        "aggregation_s": 3.737496444955468e-05,
+        "end_to_end_inference_s": 0.0037544170045293868
+      },
+      "prediction_file": "predictions/sigma_step__model_average__s-1.npz"
+    },
+    {
+      "scenario": "sigma_step",
+      "method": "gaussian_sum",
+      "seed": -1,
+      "trials": 32,
+      "rounds": 12,
+      "errors": 2,
+      "P_L": 0.0625,
+      "ci95": [
+        0.017310567031640967,
+        0.2014712314415458
+      ],
+      "curve": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.03125,
+        0.0,
+        0.03125,
+        0.0,
+        0.0625,
+        0.0625
+      ],
+      "time_mean_error": 0.015625,
+      "inference_s": 0.004038208979181945,
+      "paired_vs_nominal": {
+        "difference": 0.0,
+        "ci95": [
+          -0.12797599984079652,
+          0.12797599984079652
+        ],
+        "worse": 0,
+        "better": 0,
+        "exact_mcnemar_p": 1.0,
+        "interval": "Bonferroni simultaneous marginal Clopper-Pearson discordance intervals",
+        "holm_p": 1.0
+      },
+      "diagnostics": {
+        "rounds": 12,
+        "trials": 32,
+        "max_single_update_discarded_mass": 5.980432813844929e-10,
+        "mean_discarded_mass_by_round": [
+          1.493530844246145e-18,
+          7.82899318257349e-18,
+          6.096118620701861e-17,
+          1.305926597365638e-13,
+          5.262260797757559e-13,
+          1.429789664687417e-13,
+          2.9564397708406985e-13,
+          8.233983991955709e-13,
+          1.1492375629798602e-11,
+          3.855787499741052e-11,
+          1.9275126017630606e-11,
+          1.2586668973090816e-11
+        ],
+        "mean_lift_boundary_mass_by_round": [
+          4.724815022198495e-17,
+          5.542504305258617e-34,
+          3.065927867619931e-34,
+          2.1441121995892707e-35,
+          2.1218208365201283e-36,
+          1.503337941311984e-29,
+          2.1533571300666123e-33,
+          9.183644337156106e-29,
+          3.519168929514176e-29,
+          1.0747477171867096e-31,
+          2.7157579126284226e-31,
+          5.21889999727407e-32
+        ],
+        "components_by_round": [
+          5,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        "log_evidence_sum": -71.12090821430266,
+        "approximation": "finite-lift Gaussian beam; per-step discarded mass is not a global error bound",
+        "resets": 0
+      },
+      "prediction_file": "predictions/sigma_step__gaussian_sum__s-1.npz"
+    },
+    {
+      "scenario": "sigma_step",
+      "method": "gaussian_sum_robust",
+      "seed": -1,
+      "trials": 32,
+      "rounds": 12,
+      "errors": 4,
+      "P_L": 0.125,
+      "ci95": [
+        0.04970134387480073,
+        0.2806830548165022
+      ],
+      "curve": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.03125,
+        0.03125,
+        0.09375,
+        0.0625,
+        0.09375,
+        0.125
+      ],
+      "time_mean_error": 0.036458333333333336,
+      "inference_s": 0.006157541996799409,
+      "paired_vs_nominal": {
+        "difference": 0.0625,
+        "ci95": [
+          -0.12268440019650441,
+          0.23070759127263119
+        ],
+        "worse": 2,
+        "better": 0,
+        "exact_mcnemar_p": 0.5,
+        "interval": "Bonferroni simultaneous marginal Clopper-Pearson discordance intervals",
+        "holm_p": 1.0
+      },
+      "diagnostics": {
+        "rounds": 12,
+        "trials": 32,
+        "max_single_update_discarded_mass": 0.10133258060673887,
+        "mean_discarded_mass_by_round": [
+          3.0357660829594124e-18,
+          1.2296238094161949e-05,
+          0.00018271459259153606,
+          0.000407832964245932,
+          0.004411859866386397,
+          0.0071793552870554325,
+          0.009825267549920476,
+          0.017356527966858423,
+          0.025201157934158974,
+          0.01766280682601682,
+          0.030271792663193624,
+          0.02771671532145327
+        ],
+        "mean_lift_boundary_mass_by_round": [
+          3.916452973485366e-11,
+          4.089807869325716e-09,
+          5.417991577212932e-11,
+          6.998468380382245e-12,
+          3.8464330031618554e-10,
+          5.609270495166771e-10,
+          5.51869365319454e-10,
+          1.5975223390276618e-09,
+          2.023802697965893e-09,
+          1.0060127212596993e-09,
+          3.4850053906214e-10,
+          7.842209453133757e-10
+        ],
+        "components_by_round": [
+          10,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        "log_evidence_sum": -63.79598724465682,
+        "approximation": "finite-lift Gaussian beam; per-step discarded mass is not a global error bound",
+        "resets": 0
+      },
+      "prediction_file": "predictions/sigma_step__gaussian_sum_robust__s-1.npz"
+    },
+    {
+      "scenario": "sigma_step",
+      "method": "particle",
+      "seed": 0,
+      "trials": 32,
+      "rounds": 12,
+      "errors": 2,
+      "P_L": 0.0625,
+      "ci95": [
+        0.017310567031640967,
+        0.2014712314415458
+      ],
+      "curve": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.03125,
+        0.0,
+        0.03125,
+        0.0,
+        0.0625,
+        0.0625
+      ],
+      "time_mean_error": 0.015625,
+      "inference_s": 0.01250566600356251,
+      "paired_vs_nominal": {
+        "difference": 0.0,
+        "ci95": [
+          -0.12797599984079652,
+          0.12797599984079652
+        ],
+        "worse": 0,
+        "better": 0,
+        "exact_mcnemar_p": 1.0,
+        "interval": "Bonferroni simultaneous marginal Clopper-Pearson discordance intervals",
+        "holm_p": 1.0
+      },
+      "diagnostics": {
+        "min_ess": 1.0471103193045181,
+        "resampling_events": 323,
+        "particles": 128,
+        "invalid_normalizations": 0,
+        "rare_parity_extinction_possible": true
+      },
+      "prediction_file": "predictions/sigma_step__particle__s0.npz"
+    },
+    {
+      "scenario": "sigma_step",
+      "method": "schedule_oracle",
+      "seed": -1,
+      "trials": 32,
+      "rounds": 12,
+      "errors": 2,
+      "P_L": 0.0625,
+      "ci95": [
+        0.017310567031640967,
+        0.2014712314415458
+      ],
+      "curve": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.03125,
+        0.0625
+      ],
+      "time_mean_error": 0.0078125,
+      "inference_s": 0.004241792019456625,
+      "paired_vs_nominal": {
+        "difference": 0.0,
+        "ci95": [
+          -0.12797599984079652,
+          0.12797599984079652
+        ],
+        "worse": 0,
+        "better": 0,
+        "exact_mcnemar_p": 1.0,
+        "interval": "Bonferroni simultaneous marginal Clopper-Pearson discordance intervals",
+        "holm_p": 1.0
+      },
+      "diagnostics": {
+        "resets": 0,
+        "n_x": 32,
+        "privileged_schedule": true
+      },
+      "prediction_file": "predictions/sigma_step__schedule_oracle__s-1.npz"
+    }
+  ],
+  "failures": [
+    {
+      "scenario": "nominal",
+      "method": "joint_imm",
+      "error": "AttributeError(\"'str' object has no attribute 'type'\")"
+    },
+    {
+      "scenario": "sigma_step",
+      "method": "joint_imm",
+      "error": "AttributeError(\"'str' object has no attribute 'type'\")"
+    }
+  ],
+  "elapsed_s": 0.32873108302010223,
+  "finished_at": "2026-11-28T12:19:30.885118+00:00",
+  "registered_comparisons": 26,
+  "sampling_intervals": "pointwise 95%; seed spread separate",
+  "claims": "bounded exploratory scalar Gaussian-displacement study"
+}

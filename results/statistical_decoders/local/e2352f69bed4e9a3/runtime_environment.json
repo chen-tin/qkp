@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/Users/christopherbabayan/programs/QUANTUM/qkp/experiments/statistical_benchmark.py",
+    "--run",
+    "results/statistical_decoders/local/e2352f69bed4e9a3"
+  ],
+  "threadpools": [],
+  "started_at": "2026-11-28T12:20:29.999334+00:00",
+  "environment": {
+    "QKP_FUSED": "0",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  }
+}

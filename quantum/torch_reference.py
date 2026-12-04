@@ -1,7 +1,8 @@
 """PyTorch port of the finite-ancilla trajectory pipeline in reference_runner.py.
 
-Status: implemented, NOT yet validated against the CPU runner, QuTiP mesolve,
-the noise-free limit or Fock-cutoff convergence. See docs/open_system_gpu.md.
+Status: bounded CPU port/channel checks passed on 30 November 2026; noisy
+cutoff convergence is inconclusive and CUDA is unvalidated. This remains a
+lumped-backend port. See docs/open_system_gpu.md for evidence and scope.
 
 Design contract (kept so equivalence tests can be added without changes):
 - Kets are a (Fock levels, trajectories) tensor on a chosen device.

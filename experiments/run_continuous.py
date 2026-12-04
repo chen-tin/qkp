@@ -30,7 +30,7 @@ import numpy as np
 
 from experiments.common import (
     ROOT, common_horizon, eps_fit, eval_split, get_mode, is_complete, log, make_rng, out_dir,
-    paired_pl, save_npz, sidecar_path, torch_device,
+    paired_pl, save_json, save_npz, sidecar_path, torch_device,
 )
 from simulator import closed_loop as cl
 from simulator.noise import L, NoiseModel
@@ -142,7 +142,9 @@ def analyze():
                              horizon=h, pl_h=float(rec[:, h - 1].mean()),
                              diff_vs_bayes_parity=diff, diff_se=se, trials=rec.shape[0]))
     path = out_dir() / "E15_summary.json"
-    path.write_text(json.dumps(rows, indent=1))
+    # save_json writes the provenance sidecar (mode, git, config digest); a bare
+    # write_text left the 2026-11-15 E15 summary without one.
+    save_json(path, dict(exp="E15", code=CODE_HASH, sizes=SIZES[get_mode()]), rows)
     log(f"E15: wrote {path} ({len(rows)} rows)")
     return rows
 

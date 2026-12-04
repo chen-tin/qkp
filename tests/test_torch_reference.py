@@ -1,8 +1,8 @@
 """Interface checks for the torch open-system backend.
 
-These are NOT numerical validation: torch-vs-CPU equivalence, QuTiP mesolve
-channel checks, the noise-free limit and cutoff convergence are still to do
-(docs/open_system_gpu.md).
+These are NOT numerical validation. Separate numerical checks and their
+remaining coverage limits are recorded in docs/open_system_gpu.md and run by
+experiments/validate_torch_reference.py.
 """
 import numpy as np
 import pytest

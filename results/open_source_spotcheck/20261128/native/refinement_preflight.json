@@ -1,0 +1,6 @@
+{
+  "status": "corrected_preflight",
+  "error": "direct script path excluded repository from sys.path",
+  "fix": "explicit cwd import path before repository imports",
+  "scientific_launches_before_fix": 0
+}

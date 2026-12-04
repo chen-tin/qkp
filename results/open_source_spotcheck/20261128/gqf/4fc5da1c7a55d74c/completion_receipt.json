@@ -1,0 +1,21 @@
+{
+  "status": "verified",
+  "sealed_files_verified": 68,
+  "sealed_hash_mismatches": [],
+  "raw_metric_replay_mismatches": [],
+  "active_source_mismatches": [],
+  "deterministic_rows_replayed": 36,
+  "mc_ensembles_replayed": 12,
+  "mc_trajectories_total": 196608,
+  "zero_standard_error_observables": 18,
+  "zero_se_note": "18 symmetry-fixed observables have zero sampled variance; finite interval width0 does not establish global state/channel certainty. Registered2e-5 deterministic floor applies to decisions.",
+  "results_sha256": "2ea37585b3fae0904cdb18e71b8e81ea70121d510d5ee69b65537aeee21ead87",
+  "artifact_manifest_sha256": "d5f998c775309a9bb770d0a6d1ebc386cb280c8470677f1647712f0fa649ea66",
+  "import_and_execution_log_created_at": "2026-11-28T21:04:43.725298+00:00",
+  "numerical_wall_s_excluding_imports": 4.9261773329926655,
+  "scientific_scope": "shared idle cavity photon-loss component; not full GKP/sBs protocol",
+  "mc_density_replay_max_abs_difference": 0.0,
+  "readback_python_numpy": "Python3.11,NumPy1.26.4",
+  "cross_environment_initial_receipt": "completion_receipt_cross_environment_initial.json",
+  "cross_environment_note": "Initial diagnostic readback used main Python3.13/NumPy2 and flagged differences up to2.084e-13 against an overly strict1e-14 diagnostic threshold. That initial receipt status was premature. Repeating with frozen scientific Python3.11/NumPy1.26.4 environment reproduces all12MC density matrices bitwise. Original results, raw data and scientific thresholds unchanged."
+}

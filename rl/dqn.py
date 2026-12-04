@@ -108,6 +108,7 @@ def train(env, steps=20_000, gamma=0.9, lr=1e-3, batch_size=1024, buffer=200_000
     obs = env.reset()
     history, losses, rewards = [], [], []
     t0 = time.time()
+    agent.steps_done, agent.stop_reason = 0, "max_steps"
     for step in range(steps):
         eps = max(eps_end, eps_start - (eps_start - eps_end) * step / eps_decay_steps)
         a = agent.act(obs, eps, rng)
@@ -133,7 +134,10 @@ def train(env, steps=20_000, gamma=0.9, lr=1e-3, batch_size=1024, buffer=200_000
             history.append(dict(step=step, eps=eps,
                                 loss=float(np.mean(losses[-log_every:])) if losses else None,
                                 reward=float(np.mean(rewards[-log_every:]))))
+        agent.steps_done = step + 1
         if time_cap_s and time.time() - t0 > time_cap_s:
+            if step + 1 < steps:
+                agent.stop_reason = "time_cap"
             break
     agent.losses = losses
     return agent, history

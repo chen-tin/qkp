@@ -1,0 +1,437 @@
+{
+  "status": "complete",
+  "phase": "core",
+  "seconds": 0.8694772910093889,
+  "process_peak_rss_bytes": 374980608,
+  "max_sampled_rss_bytes": 366985216,
+  "interruption_reason": null,
+  "summary": {
+    "channel_checks": 18,
+    "channel_pass": true,
+    "port_checks": 18,
+    "port_pass": true,
+    "complex64_diagnostics": [
+      {
+        "max_fidelity_error": 2.996513144781776e-06,
+        "max_report_error": 1.055089496659889e-06,
+        "max_aligned_ket_error": 7.931273297654587e-06,
+        "stage_gates": {
+          "coverage": "every_recorded_primitive_stage",
+          "stage_checks_complete": true,
+          "valid_by_cycle": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "valid_through_cycle": -1,
+          "pass": false,
+          "instrument_pass": true,
+          "max_edge": 0.2773730456829071,
+          "max_mean_edge": 0.08164463192224503,
+          "max_norm_error": 4.76837158203125e-07,
+          "thresholds": {
+            "mean_edge": 0.0001,
+            "individual_edge": 0.01,
+            "norm": 1e-07,
+            "energy_limit": 1000.0,
+            "energy_jump": 1000.0
+          },
+          "continuous_gate_bound": false
+        },
+        "deviation_pass": true
+      },
+      {
+        "max_fidelity_error": 2.8041506638376568e-06,
+        "max_report_error": 8.79249792973269e-07,
+        "max_aligned_ket_error": 8.093665149227321e-06,
+        "stage_gates": {
+          "coverage": "every_recorded_primitive_stage",
+          "stage_checks_complete": true,
+          "valid_by_cycle": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "valid_through_cycle": -1,
+          "pass": false,
+          "instrument_pass": true,
+          "max_edge": 0.37476715445518494,
+          "max_mean_edge": 0.07436615973711014,
+          "max_norm_error": 5.364418029785156e-07,
+          "thresholds": {
+            "mean_edge": 0.0001,
+            "individual_edge": 0.01,
+            "norm": 1e-07,
+            "energy_limit": 1000.0,
+            "energy_jump": 1000.0
+          },
+          "continuous_gate_bound": false
+        },
+        "deviation_pass": true
+      },
+      {
+        "max_fidelity_error": 4.110201609286435e-06,
+        "max_report_error": 1.2475420589908026e-06,
+        "max_aligned_ket_error": 1.5584130118442027e-05,
+        "stage_gates": {
+          "coverage": "every_recorded_primitive_stage",
+          "stage_checks_complete": true,
+          "valid_by_cycle": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "valid_through_cycle": -1,
+          "pass": false,
+          "instrument_pass": true,
+          "max_edge": 0.39395859837532043,
+          "max_mean_edge": 0.07790067791938782,
+          "max_norm_error": 4.76837158203125e-07,
+          "thresholds": {
+            "mean_edge": 0.0001,
+            "individual_edge": 0.01,
+            "norm": 1e-07,
+            "energy_limit": 1000.0,
+            "energy_jump": 1000.0
+          },
+          "continuous_gate_bound": false
+        },
+        "deviation_pass": true
+      },
+      {
+        "max_fidelity_error": 8.678632549830034e-06,
+        "max_report_error": 1.3398219174121095e-06,
+        "max_aligned_ket_error": 1.0702026343293263e-05,
+        "stage_gates": {
+          "coverage": "every_recorded_primitive_stage",
+          "stage_checks_complete": true,
+          "valid_by_cycle": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "valid_through_cycle": -1,
+          "pass": false,
+          "instrument_pass": true,
+          "max_edge": 0.2969161868095398,
+          "max_mean_edge": 0.08641195297241211,
+          "max_norm_error": 7.748603820800781e-07,
+          "thresholds": {
+            "mean_edge": 0.0001,
+            "individual_edge": 0.01,
+            "norm": 1e-07,
+            "energy_limit": 1000.0,
+            "energy_jump": 1000.0
+          },
+          "continuous_gate_bound": false
+        },
+        "deviation_pass": true
+      },
+      {
+        "max_fidelity_error": 2.960269632312773e-06,
+        "max_report_error": 1.2749156823588237e-06,
+        "max_aligned_ket_error": 8.443861763755325e-06,
+        "stage_gates": {
+          "coverage": "every_recorded_primitive_stage",
+          "stage_checks_complete": true,
+          "valid_by_cycle": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "valid_through_cycle": -1,
+          "pass": false,
+          "instrument_pass": true,
+          "max_edge": 0.3929668068885803,
+          "max_mean_edge": 0.08672407269477844,
+          "max_norm_error": 5.960464477539062e-07,
+          "thresholds": {
+            "mean_edge": 0.0001,
+            "individual_edge": 0.01,
+            "norm": 1e-07,
+            "energy_limit": 1000.0,
+            "energy_jump": 1000.0
+          },
+          "continuous_gate_bound": false
+        },
+        "deviation_pass": true
+      },
+      {
+        "max_fidelity_error": 1.6655739065729591e-06,
+        "max_report_error": 7.870917855257176e-07,
+        "max_aligned_ket_error": 6.331589577409836e-06,
+        "stage_gates": {
+          "coverage": "every_recorded_primitive_stage",
+          "stage_checks_complete": true,
+          "valid_by_cycle": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "valid_through_cycle": -1,
+          "pass": false,
+          "instrument_pass": true,
+          "max_edge": 0.4004746973514557,
+          "max_mean_edge": 0.09146556258201599,
+          "max_norm_error": 8.344650268554688e-07,
+          "thresholds": {
+            "mean_edge": 0.0001,
+            "individual_edge": 0.01,
+            "norm": 1e-07,
+            "energy_limit": 1000.0,
+            "energy_jump": 1000.0
+          },
+          "continuous_gate_bound": false
+        },
+        "deviation_pass": true
+      },
+      {
+        "max_fidelity_error": 2.660212905014614e-06,
+        "max_report_error": 8.452036901474003e-07,
+        "max_aligned_ket_error": 1.1583044189982488e-05,
+        "stage_gates": {
+          "coverage": "every_recorded_primitive_stage",
+          "stage_checks_complete": true,
+          "valid_by_cycle": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "valid_through_cycle": -1,
+          "pass": false,
+          "instrument_pass": true,
+          "max_edge": 0.35642269253730774,
+          "max_mean_edge": 0.08435925841331482,
+          "max_norm_error": 5.960464477539062e-07,
+          "thresholds": {
+            "mean_edge": 0.0001,
+            "individual_edge": 0.01,
+            "norm": 1e-07,
+            "energy_limit": 1000.0,
+            "energy_jump": 1000.0
+          },
+          "continuous_gate_bound": false
+        },
+        "deviation_pass": true
+      },
+      {
+        "max_fidelity_error": 2.270418448691025e-06,
+        "max_report_error": 1.1678725186925476e-06,
+        "max_aligned_ket_error": 1.1449339715726244e-05,
+        "stage_gates": {
+          "coverage": "every_recorded_primitive_stage",
+          "stage_checks_complete": true,
+          "valid_by_cycle": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "valid_through_cycle": -1,
+          "pass": false,
+          "instrument_pass": true,
+          "max_edge": 0.7226215600967407,
+          "max_mean_edge": 0.11521752923727036,
+          "max_norm_error": 8.940696716308594e-07,
+          "thresholds": {
+            "mean_edge": 0.0001,
+            "individual_edge": 0.01,
+            "norm": 1e-07,
+            "energy_limit": 1000.0,
+            "energy_jump": 1000.0
+          },
+          "continuous_gate_bound": false
+        },
+        "deviation_pass": true
+      },
+      {
+        "max_fidelity_error": 4.079786217747738e-06,
+        "max_report_error": 1.2778659126411185e-06,
+        "max_aligned_ket_error": 1.1541047375760294e-05,
+        "stage_gates": {
+          "coverage": "every_recorded_primitive_stage",
+          "stage_checks_complete": true,
+          "valid_by_cycle": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "valid_through_cycle": -1,
+          "pass": false,
+          "instrument_pass": true,
+          "max_edge": 0.6611195802688599,
+          "max_mean_edge": 0.11344815045595169,
+          "max_norm_error": 6.556510925292969e-07,
+          "thresholds": {
+            "mean_edge": 0.0001,
+            "individual_edge": 0.01,
+            "norm": 1e-07,
+            "energy_limit": 1000.0,
+            "energy_jump": 1000.0
+          },
+          "continuous_gate_bound": false
+        },
+        "deviation_pass": true
+      },
+      {
+        "max_fidelity_error": 5.774499910682351e-06,
+        "max_report_error": 6.724683956349509e-07,
+        "max_aligned_ket_error": 1.097559358263965e-05,
+        "stage_gates": {
+          "coverage": "every_recorded_primitive_stage",
+          "stage_checks_complete": true,
+          "valid_by_cycle": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "valid_through_cycle": -1,
+          "pass": false,
+          "instrument_pass": true,
+          "max_edge": 0.6573582291603088,
+          "max_mean_edge": 0.0921647921204567,
+          "max_norm_error": 5.960464477539062e-07,
+          "thresholds": {
+            "mean_edge": 0.0001,
+            "individual_edge": 0.01,
+            "norm": 1e-07,
+            "energy_limit": 1000.0,
+            "energy_jump": 1000.0
+          },
+          "continuous_gate_bound": false
+        },
+        "deviation_pass": true
+      },
+      {
+        "max_fidelity_error": 2.249447153324091e-06,
+        "max_report_error": 1.18818687866451e-06,
+        "max_aligned_ket_error": 1.337102806324588e-05,
+        "stage_gates": {
+          "coverage": "every_recorded_primitive_stage",
+          "stage_checks_complete": true,
+          "valid_by_cycle": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "valid_through_cycle": -1,
+          "pass": false,
+          "instrument_pass": true,
+          "max_edge": 0.256285160779953,
+          "max_mean_edge": 0.07744386047124863,
+          "max_norm_error": 6.556510925292969e-07,
+          "thresholds": {
+            "mean_edge": 0.0001,
+            "individual_edge": 0.01,
+            "norm": 1e-07,
+            "energy_limit": 1000.0,
+            "energy_jump": 1000.0
+          },
+          "continuous_gate_bound": false
+        },
+        "deviation_pass": true
+      },
+      {
+        "max_fidelity_error": 3.2930940415676346e-06,
+        "max_report_error": 1.0062994277859616e-06,
+        "max_aligned_ket_error": 1.1724109238926764e-05,
+        "stage_gates": {
+          "coverage": "every_recorded_primitive_stage",
+          "stage_checks_complete": true,
+          "valid_by_cycle": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "valid_through_cycle": -1,
+          "pass": false,
+          "instrument_pass": true,
+          "max_edge": 0.41007548570632935,
+          "max_mean_edge": 0.09133311361074448,
+          "max_norm_error": 6.556510925292969e-07,
+          "thresholds": {
+            "mean_edge": 0.0001,
+            "individual_edge": 0.01,
+            "norm": 1e-07,
+            "energy_limit": 1000.0,
+            "energy_jump": 1000.0
+          },
+          "continuous_gate_bound": false
+        },
+        "deviation_pass": true
+      },
+      {
+        "max_fidelity_error": 4.981678655369137e-06,
+        "max_report_error": 7.8219195920326e-07,
+        "max_aligned_ket_error": 1.1369321745355558e-05,
+        "stage_gates": {
+          "coverage": "every_recorded_primitive_stage",
+          "stage_checks_complete": true,
+          "valid_by_cycle": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "valid_through_cycle": -1,
+          "pass": false,
+          "instrument_pass": true,
+          "max_edge": 0.6383585333824158,
+          "max_mean_edge": 0.12013807892799377,
+          "max_norm_error": 7.152557373046875e-07,
+          "thresholds": {
+            "mean_edge": 0.0001,
+            "individual_edge": 0.01,
+            "norm": 1e-07,
+            "energy_limit": 1000.0,
+            "energy_jump": 1000.0
+          },
+          "continuous_gate_bound": false
+        },
+        "deviation_pass": true
+      },
+      {
+        "max_fidelity_error": 3.8104702524410783e-06,
+        "max_report_error": 1.1004649671519928e-06,
+        "max_aligned_ket_error": 1.434969272667438e-05,
+        "stage_gates": {
+          "coverage": "every_recorded_primitive_stage",
+          "stage_checks_complete": true,
+          "valid_by_cycle": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "valid_through_cycle": -1,
+          "pass": false,
+          "instrument_pass": true,
+          "max_edge": 0.731086254119873,
+          "max_mean_edge": 0.0713835135102272,
+          "max_norm_error": 7.152557373046875e-07,
+          "thresholds": {
+            "mean_edge": 0.0001,
+            "individual_edge": 0.01,
+            "norm": 1e-07,
+            "energy_limit": 1000.0,
+            "energy_jump": 1000.0
+          },
+          "continuous_gate_bound": false
+        },
+        "deviation_pass": true
+      }
+    ]
+  },
+  "scope": "CPU lumped-backend validation only; no CUDA or hardware certificate"
+}

@@ -1,0 +1,24 @@
+{
+  "study": "external_open_system_spotcheck",
+  "created_at": "2026-11-28T21:01:45.633570+00:00",
+  "status": "implementing_and_installing",
+  "authorization": "User requested parallel open-system engine vs open-source spot checks",
+  "workstreams": [
+    "strawberryfields",
+    "gqf",
+    "native"
+  ],
+  "protocol_path": "docs/open_source_simulator_spotcheck_2026-11-28.md",
+  "protocol_sha256": "a3e43177f1cfe6f537fe94ec6a04726107e8f8ec45161104281022cf7549a7a2",
+  "bounds": {
+    "scientific_wall_s_per_workstream": 600,
+    "device": "local CPU",
+    "cloud": false
+  },
+  "registration": "Exact immutable scientific configs and launch identities supplied by each workstream before launch",
+  "scope": "component verification, not full protocol/paper or hardware validation",
+  "environment": {
+    "coordinator_python": "3.13.13 | packaged by conda-forge | (main, Apr  8 2026, 02:29:07) [Clang 19.1.7 ]",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  }
+}

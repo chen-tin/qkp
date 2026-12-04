@@ -1,0 +1,26 @@
+{
+  "config": {
+    "seed": 0,
+    "window": 8,
+    "target": "parity",
+    "l2": 0.001,
+    "max_train_rows": 2000,
+    "max_iter": 120,
+    "prediction_chunk": 32768
+  },
+  "fit": {
+    "converged": true,
+    "iterations": 71,
+    "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "training_rows_available": 1152,
+    "training_rows_used": 1152,
+    "sampled_positive_count": 138,
+    "n_features": 71,
+    "objective": 0.2333456900816633,
+    "feature_version": "causal-circular-lags-interactions-prefix-v1",
+    "jump_composition_independence_approximation": false
+  },
+  "fit_s": 0.003779291990213096,
+  "validation_P_L": 0.09375,
+  "validation_used_for_selection": false
+}
