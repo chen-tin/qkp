@@ -1596,6 +1596,17 @@ Parameters with no citation are listed in the protocol.
   - precondition enforcement.
 - Smoke run: N=96, 4 conditions × 4 decoders, scratch only, not evidence. Complete in 59 s, 0 crashes. All 16 cells fail the stage gates, as expected at N=96, and are reported as excluded.
 
+**Single-GPU concurrency (same day):**
+- [experiments/gpu_pool.py](experiments/gpu_pool.py) runs cells as threads in one process. The threads share one TorchOscillator, so one host and one device copy of the operators. Each thread has its own CUDA stream, and `CUBLAS_WORKSPACE_CONFIG` is set for deterministic reductions.
+- `--workers K` is available in the grid and calibration runners.
+- Opt-in `--fast`, i.e. `simulate(..., skip_zero_displacement=True)`: skips the two basis changes of an all-zero displacement, which is 4 of about 15 dense FP64 products per round.
+- Checks: `tests/test_gpu_pool.py`, 4 passed.
+  - CUDA cells are bit-identical with 1 and 4 workers (12 cells, all decoders).
+  - The fast path leaves corrections identical and fidelity within 1e-12.
+  - With nonzero displacement, the fast path is bit-identical.
+- The default path is still bit-identical to c369568 (138/138 arrays).
+- Motivation: with one N=5120 process the GPU already shows about 99% utilization (FP64-bound, about 0.23 TFLOP/s effective), and host RAM (11 GB) allows only one 5 GB setup alongside another. Throughput gain from workers is **not yet measured**: the benchmark waits for an idle GPU.
+
 **Next step:** launch after P1 and P2 report.
 
 ### YYYY-MM-DD — Descriptive work item

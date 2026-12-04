@@ -33,6 +33,7 @@ import numpy as np
 import torch
 
 from experiments.cutoff_convergence_replay import finite, save, sha
+from experiments.gpu_pool import run_parallel
 from experiments.open_system_decoders import bayes_parameters, decoder_factory
 from experiments.qutip_reference import CHECKPOINT
 from quantum import torch_reference as tr
@@ -260,14 +261,15 @@ def load_preconditions(path):
     return {**pre, "sha256": {k: sha(p) for k, p in files.items()}}
 
 
-def make_config(smoke, stark_factor):
+def make_config(smoke, stark_factor, workers=1, fast=False):
     conds = conditions(stark_factor)
     if smoke:
         conds = {k: conds[k] for k in ("sivak", "campagne_ibarcq", "sweep_disp_drift", "sweep_misassign_0")}
     return {"protocol": PROTOCOL, "smoke": smoke, "delta": .30, "logical_bins": 192,
             "cutoff": 96 if smoke else 5120, "per_state": 3 if smoke else 64, "rounds": 3 if smoke else 24,
             "seed": 261205001, "bootstrap": 200 if smoke else 5000, "decoders": list(DECODERS),
-            "conditions": conds, "threads": 2, "max_seconds": 4 * 3600, "max_sampled_rss_bytes": 9 * 1024 ** 3}
+            "conditions": conds, "workers": workers, "threads": min(16, 2 * workers),
+            "skip_zero_displacement": fast, "max_seconds": 4 * 3600, "max_sampled_rss_bytes": 9 * 1024 ** 3}
 
 
 def run_cell(tosc, cond, dec, config):
@@ -279,7 +281,8 @@ def run_cell(tosc, cond, dec, config):
                                config["delta"])
     factory, _ = decoder_factory(dec, params, matched)
     return tr.simulate(tosc, ContinuousAncilla(sm), params, factory, config["per_state"], config["rounds"],
-                       config["seed"], physics=Physics(**ph))
+                       config["seed"], physics=Physics(**ph),
+                       skip_zero_displacement=config.get("skip_zero_displacement", False))
 
 
 def grid(out, config):
@@ -288,32 +291,40 @@ def grid(out, config):
     tosc = tr.TorchOscillator(osc, "cuda")
     print(json.dumps({"setup_seconds": time.monotonic() - tick}), flush=True)
     fids, valid, runs = {}, {}, []
-    for name, cond in config["conditions"].items():
-        for dec in config["decoders"]:
-            tick = time.monotonic()
-            row = {"condition": name, "decoder": dec}
-            try:
-                raw = run_cell(tosc, cond, dec, config)
-                gates = stage_gates(raw, Gates())
-                keep = {k: raw[k] for k in ("fidelity", "edge", "energy", "corrections", "syndromes")}
-                for k in ("ancilla_flip_kicks", "misassign_angles"):
-                    if k in raw:
-                        keep[k] = raw[k]
-                np.savez_compressed(out / f"{name}__{dec}.npz", **keep)
-                fids[(name, dec)] = raw["fidelity"]
-                valid[(name, dec)] = bool(gates["pass"])
-                row.update(ok=True, gates_pass=bool(gates["pass"]), max_edge=float(raw["max_edge_weight"]),
-                           max_norm_error=float(raw["max_norm_error"]),
-                           final_mean_fidelity=float(raw["fidelity"][:, -1].mean()))
-            except KeyboardInterrupt:
-                raise
-            except Exception:
-                valid[(name, dec)] = False
-                row.update(ok=False, error=traceback.format_exc())
-            row["seconds"] = time.monotonic() - tick
-            runs.append(row)
-            print(json.dumps({k: v for k, v in row.items() if k != "error"}), flush=True)
-            save(out / "runs.json", runs)
+    tasks = [(name, dec) for name in config["conditions"] for dec in config["decoders"]]
+    started = {}
+
+    def work(task):
+        started[task] = time.monotonic()
+        return run_cell(tosc, config["conditions"][task[0]], task[1], config)
+
+    def done(i, task, raw):
+        name, dec = task
+        row = {"index": i, "condition": name, "decoder": dec}
+        if isinstance(raw, Exception):
+            valid[task] = False
+            row.update(ok=False, error="".join(traceback.format_exception(raw)))
+        else:
+            gates = stage_gates(raw, Gates())
+            keep = {k: raw[k] for k in ("fidelity", "edge", "energy", "corrections", "syndromes")}
+            for k in ("ancilla_flip_kicks", "misassign_angles"):
+                if k in raw:
+                    keep[k] = raw[k]
+            np.savez_compressed(out / f"{name}__{dec}.npz", **keep)
+            fids[task] = raw["fidelity"]
+            valid[task] = bool(gates["pass"])
+            row.update(ok=True, gates_pass=bool(gates["pass"]), max_edge=float(raw["max_edge_weight"]),
+                       max_norm_error=float(raw["max_norm_error"]),
+                       final_mean_fidelity=float(raw["fidelity"][:, -1].mean()))
+        row["seconds"] = time.monotonic() - started[task]
+        runs.append(row)
+        print(json.dumps({k: v for k, v in row.items() if k != "error"}), flush=True)
+        save(out / "runs.json", sorted(runs, key=lambda r: r["index"]))
+
+    tick = time.monotonic()
+    run_parallel(work, tasks, config["workers"], on_result=done)
+    print(json.dumps({"cells_wall_seconds": time.monotonic() - tick, "workers": config["workers"]}), flush=True)
+    runs.sort(key=lambda r: r["index"])
     summary = analyse(fids, valid, config)
     save(out / "summary.json", summary)
     (out / "report.md").write_text(report(summary, config))
@@ -327,6 +338,8 @@ def main():
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--smoke", action="store_true", help="tiny code-path check; never evidence")
     ap.add_argument("--preconditions", type=Path, help="required for a full run (see module docstring)")
+    ap.add_argument("--workers", type=int, default=1, help="concurrent cells on the one GPU (threads, shared operators)")
+    ap.add_argument("--fast", action="store_true", help="skip basis changes for exactly-zero displacements (rounding-level change)")
     args = ap.parse_args()
     if not torch.cuda.is_available():
         ap.error("CUDA is required")
@@ -335,7 +348,7 @@ def main():
     pre = load_preconditions(args.preconditions) if args.preconditions else None
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
-    config = make_config(args.smoke, pre.get("stark_factor") if pre else None)
+    config = make_config(args.smoke, pre.get("stark_factor") if pre else None, args.workers, args.fast)
     freeze(out, config, pre)
     save(out / "status.json", {"status": "running", "pid": os.getpid()})
     print("RUN " + str(out), flush=True)
