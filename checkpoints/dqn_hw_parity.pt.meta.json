@@ -1,0 +1,26 @@
+{
+  "mode": "full",
+  "digest": "deabf096731a",
+  "git": "4152d25",
+  "config": {
+    "kind": "dqn",
+    "point": "hw",
+    "actions": "parity",
+    "env": {
+      "window": 8,
+      "rounds": 200,
+      "batch": 512,
+      "seed": 0,
+      "sigma_q": 0.12761667726519713,
+      "sigma_m": 0.18610765434507917,
+      "rho": 0.9,
+      "reward": "dense",
+      "n_fine": 1
+    },
+    "gamma": 0.9,
+    "steps": 60000,
+    "batch_size": 4096
+  },
+  "written": "2026-11-23 02:52:26",
+  "train_seconds": 1421.2165524959564
+}

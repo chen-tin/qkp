@@ -1,0 +1,30 @@
+{
+  "mode": "full",
+  "digest": "2e6e78daea10",
+  "git": "4152d25",
+  "config": {
+    "name": "lstm_matched_sq0.26_s1",
+    "dataset": "matched_sq0.26",
+    "seed": 1,
+    "spec": {
+      "kind": "fixed",
+      "sigma_q": 0.46083800123543417,
+      "sigma_m": 0.0886226925452758,
+      "rho": 0.9
+    },
+    "n_train": 200000,
+    "n_val": 20000,
+    "hidden": 128,
+    "layers": 2,
+    "batch": 2048,
+    "max_epochs": 40,
+    "patience": 5,
+    "lr": 0.002,
+    "wd": 0.0001,
+    "time_cap": 1800.0
+  },
+  "written": "2026-11-16 11:51:53",
+  "chosen_head": "full",
+  "stop_reason": "max_epochs",
+  "train_seconds": 682.8222947120667
+}
