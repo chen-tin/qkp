@@ -1610,6 +1610,25 @@ Parameters with no citation are listed in the protocol.
 
 **Next step:** launch after P1 and P2 report.
 
+### 2026-12-04 — Cutoff weight amendment (P1 met) and jump calibration (P2 undefined); grid not launched
+
+**Question / purpose / status:** Settle P1 and P2 of the hardware-anchored grid. Status: P1 **met under a post-result amendment**; P2 **completed but undefined**; grid **not launched**.
+
+**P1.** The owner approved the [weight-test amendment](docs/cutoff_weight_amendment_2026-12-04.md), registered after study_v2's result was seen. Under it, N6144 − N5120 gives 56/56 equivalent and all 32 P1 cells pass ([amended decisions](results/cutoff_convergence_replay/20261203/study_v2_amended/decisions.json)). With the tolerance at 0 the script reproduces all 112 registered statuses.
+
+**Worker benchmark** (8 cells, N=5120; not committed, scratch only): with the fast path off, 1/2/4/8 workers give 435/438/434/418 cells/h; with it on, 535/537/535/502. The GPU is FP64-bound, so threads add nothing; the zero-displacement fast path adds about 23%. The calibration ran with 2 workers and the fast path.
+
+**P2, calibration** [`results/transmon_jump_calibration/20261204/v1`](results/transmon_jump_calibration/20261204/v1/report.md): 18/18 runs, all numerical gates pass. The registered analysis crashed after the runs: a non-finite decay rate (string from `finite`) reached the slope fit. Fixed so that non-finite ratios give the verdict "undefined", and re-ran the registered analysis on the saved arrays only (`--analyse-only`; nothing re-simulated). `runs.json` was rebuilt from the logged per-run rows.
+
+**Outcome: "undefined" for all three decoders.**
+- At the Sivak anchor the model decays at about 0.08–0.14 per cycle in the first 8 cycles (nearest), 0.15 for Bayes and 0.23–0.30 for the LSTM at cycle 24 where defined. Sivak's hardware rates are 4.5e-3 (X, Z) and 7.2e-3 (Y) per cycle: the model is 20–30× faster.
+- By cycle 24, 2F−1 is near 0 or negative, so the registered γ estimator is undefined on most axis/setting pairs. Bootstrap SEs of Δγ are about 0.06 per cycle, above the largest predicted flip effect (about 0.02 at p = 0.02).
+- So the calibration cannot say whether flips explain Sivak's sensitivity. No "explains" or "shortfall" decision is made.
+
+**Consequence for the grid:** P2 is not met. The grid estimates γ̄ the same way (24 cycles, same anchors), so most cells would saturate and the run would not answer its registered questions. Not launched; needs a decision. Options: (a) diagnose why the anchor model decays 20–30× faster than hardware before any further runs; (b) register a new estimator or fewer cycles (for example γ fitted over cycles 1–6) for both calibration and grid.
+
+**Checks executed:** `tests/test_transmon_jumps.py`, `test_hardware_grid.py`, `test_cutoff_replay_amendment.py`: 26 passed in 10.18 s.
+
 ### 2026-12-04 — Noisy cutoff convergence by record replay: study complete, registered P1 outcome not met
 
 **Question / purpose / status:** Run the study phase registered on 3 December. Status: **completed**. Under the registered rule the outcome is **not all equivalent**, so the hardware grid's precondition P1 is not met as registered.
