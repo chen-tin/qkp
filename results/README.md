@@ -1,5 +1,7 @@
 # Results index
 
+For a consolidated view (figures, CSV tables, catalog) see [overview/](../overview/README.md).
+
 Each study writes to `results/<study>/<date or profile>/<run>/`, usually with a `manifest.json` (configuration and hashes), `runs.json` or `status.json`, a `summary.json`, and a `report.md`. Raw trajectory arrays (`*.npz`, `*.npy`), resume checkpoints and logs are excluded from Git (see [.gitignore](../.gitignore)). Their hashes stay in the manifests, and production raw data is archived separately.
 
 Run directories are immutable evidence: they are not renamed or edited after the fact. Corrections are recorded in [RESEARCH_NOTES.md](../RESEARCH_NOTES.md) and in amendment documents. The protocol for each study is listed in [docs/README.md](../docs/README.md).

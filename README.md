@@ -2,7 +2,7 @@
 
 Research code for Gottesman–Kitaev–Preskill (GKP) error correction: classical displacement-noise models, nearest-lattice and Bayesian decoders, learned sequence decoders, and finite-energy oscillator references checked against QuTiP.
 
-Start with [RESEARCH_NOTES.md](RESEARCH_NOTES.md) for the current evidence, corrections, methods, and unresolved questions. Historical baseline results are in [RESULTS.md](RESULTS.md). The project directory is named `qkp`; the quantum code is GKP.
+For results and figures at a glance, see [overview/](overview/README.md). Start with [RESEARCH_NOTES.md](RESEARCH_NOTES.md) for the current evidence, corrections, methods, and unresolved questions. Historical baseline results are in [RESULTS.md](RESULTS.md). The project directory is named `qkp`; the quantum code is GKP.
 
 ## Current evidence
 
@@ -25,6 +25,7 @@ The EC2 snapshot was captured on **20 November 2026 at 19:42 UTC**. It is a hist
 
 | Path | Contents |
 | --- | --- |
+| [overview/](overview/README.md) | **results and visualizations in one place**: gallery, consolidated CSV tables, catalog of every figure |
 | [RESEARCH_NOTES.md](RESEARCH_NOTES.md) | canonical dated research notebook (rules in [AGENTS.md](AGENTS.md)) |
 | [docs/](docs/README.md) | protocols, amendments, results reports and audits, indexed by topic |
 | [results/](results/README.md) | immutable run directories, indexed by study |
