@@ -22,6 +22,7 @@ Question: how do syndrome-history decoders fail under correlated displacement no
 | Finite-energy decoder reference | Bounded two-cycle comparison saved; validity depends on point/controller; later eight-cycle intervention covers nearest-lattice at nominal noise only | [reference](docs/qutip_reference.md), [follow-ups](docs/qutip_reference_next_stage.md) |
 | Open-system QuTiP availability | Rechecked28November: explicit finite-duration SUM gates use mcsolve with data/ancilla loss/dephasing; default scalable backend remains lumped.24November two-cycle GKP numerical controls completed; lumped/explicit logical-fidelity equivalence remains inconclusive | [Explicit gate](quantum/finite_gate.py), [runner/backend settings](quantum/quality.py), [bounded accuracy evidence](docs/local_finite_gate_accuracy_2026-11-24.md) |
 | Torch open-system backend and decoder grid | 30 November bounded CPU validation complete: 18/18 channel and 18/18 port checks pass; 12/12 large-cutoff numerical gates pass; only no-added-noise cutoff equivalence passes, five noisy/controller comparisons inconclusive. 3 December CUDA equivalence: 30/30 registered checks pass (max difference 3.1e-12). 1 December 8-cycle CUDA grid (cd461e42e8cdf5a8) summarized 3 December as provisional only: 16/56 cells converge across cutoffs, none under dephasing or stress loss; no decoder finding. complex64 norm gate fails | [Validation report](results/torch_open_system_validation/20261130/review_v1/report.md), [completion/integrity receipt](results/torch_open_system_validation/20261130/completion_receipt.json), [backend limits](docs/open_system_gpu.md), [CUDA protocol](docs/torch_cuda_equivalence_2026-12-03.md) |
+| Noisy cutoff convergence by record replay | 4 December: study complete (study_v1 interrupted by host hang, superseded). N6144−N5120: 6 equivalent, 50 support violations from mean weights ≈1−1e-12 with tiny SE; fidelity differences ≤7.6e-8. Registered outcome not all-equivalent; grid P1 not met as registered, amendment pending | [protocol](docs/cutoff_convergence_replay_2026-12-03.md), [decisions](results/cutoff_convergence_replay/20261203/study_v2/decisions.json) |
 | External open-system validation targets |28November parallel spot checks complete: SF24GKPprobe+2Gaussian dissipative cases, GQF36deterministic/20refinement/12MCensembles, and native10refined-reference jobs+5cutoffcomparisons pass scoped final checks. Original cutoff, adapter, coarsepositivity and resource failures retained. No full-protocol/hardware certificate | [Combined report](results/open_source_spotcheck/20261128/coordination/report.md), [completion/seal receipt](results/open_source_spotcheck/20261128/coordination/completion_receipt.json), [native disposition](results/open_source_spotcheck/20261128/native/report.md), dated outcomes below |
 | Explicit QuTiP versus local measurement | Complete within finite-operator, single-extraction scope | [results](docs/qutip_engine_benchmark_results.md) |
 | Smooth-resource/sampler decision | Complete; adopted for new reference runs; nominal eight-cycle checks pass at 4,096/5,120 levels | [decision](docs/smooth_ancilla_results.md), [HTML review](results/smooth_ancilla_experiment/main/06c34206dd1a1b00/review/index.html) |
@@ -1497,6 +1498,33 @@ So the earlier "inconclusive" outcomes reflect low precision, not demonstrated t
 - Smoke runs of both phases, in a scratch directory and not evidence.
 
 **Next step:** Launch `OMP_NUM_THREADS=2 python -m experiments.cutoff_convergence_replay --phase study --out results/cutoff_convergence_replay/20261203/study_v1`. That is 56 cells × 3 cutoffs, estimated at about 1 hour on the local GPU, with a 3-hour guard. Then append the outcome here.
+
+### 2026-12-04 — Noisy cutoff convergence by record replay: study complete, registered P1 outcome not met
+
+**Question / purpose / status:** Run the study phase registered on 3 December. Status: **completed**. Under the registered rule the outcome is **not all equivalent**, so the hardware grid's precondition P1 is not met as registered.
+
+**Runs:**
+- [`study_v1`](results/cutoff_convergence_replay/20261203/study_v1/interruption.json): **interrupted**. After a host sleep (WSL clock skew), the process spun in user space for more than 1.5 h on `loss-off_deph-stress_low_disp-ar1_stress_bayes_matched` at N=5120. It had finished 29 reference cells, at 20–37 s each. It was stopped by hand and kept as is, and is superseded by study_v2. No cell was dropped or selected.
+- [`study_v2`](results/cutoff_convergence_replay/20261203/study_v2/result.json): **complete**. 56 cells × 3 cutoffs, unchanged protocol and seeds, 8,580 s, peak RSS 6.4 GB. [Per-cell decisions](results/cutoff_convergence_replay/20261203/study_v2/decisions.json), [observations](results/cutoff_convergence_replay/20261203/study_v2/observations.json). Raw npz arrays are kept locally and not committed (.gitignore).
+
+**Registered primary outcome (N6144 − N5120):**
+
+| Status | Cells |
+| --- | --- |
+| Equivalent | 6 |
+| Support violation | 50 |
+| Gate failure | 0 |
+
+**Secondary (N4096 − N5120, descriptive only):** 25 equivalent, 30 support violations, 1 gate failure (`loss-off_deph-stress_low_disp-ar1_stress_bayes_matched` at N4096; its N6144 comparison passes its gates and is equivalent).
+
+**What drives the support violations (post hoc reading, not a registered result):**
+- Mean fidelity differences are tiny. N6144 − N5120: largest |mean difference| 7.6e-8, and every simultaneous interval endpoint is within 3.9e-7 of zero. N4096 − N5120: largest 1.1e-5. The ±0.01 margin is never approached.
+- The flags come from the mean-weight test. Mean weights are 1 minus order 1e-12, but the standard error is order 1e-13 to 1e-12, so |z| reaches 25 (N6144) and 37 (N4096), against a critical value of 4.12. Effective sample size stays at the full 384.
+- The registered test compares against exactly 1 with no practical tolerance, so it detects deviations at the level of truncation or rounding. This is a design gap in the protocol. It is not evidence of truncation bias in fidelity.
+
+**Consequence:** The protocol says no result is tuned, rerun or dropped, and that an inconclusive outcome needs a new registered plan. P1 of the hardware-grid protocol (every cell with loss ≤ .0163 and dephasing ≤ .001 equivalent) is therefore **not met as registered**. Any use of N=5120 for the grid needs a dated amendment, written after this result and labelled as such, or a new registered plan. Pending the user's decision.
+
+**Checks executed:** decision counts above were recomputed directly from `decisions.json`. No tests were rerun for this entry.
 
 ### YYYY-MM-DD — Descriptive work item
 
