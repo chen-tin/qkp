@@ -1677,6 +1677,23 @@ Parameters with no citation are listed in the protocol.
 
 **Next step:** diagnose the 13–36× gap at the Sivak anchor before treating any rate as hardware-like.
 
+### 2026-12-04 — Sivak-anchor gap diagnosed: dephasing amplified by unbounded photon-number growth
+
+**Question / status:** Why does model decay at the Sivak anchor run at 17× the hardware rate? Status: **exploratory, completed**. [Write-up](docs/sivak_gap_diagnosis_2026-12-04.md), [data](results/sivak_gap_ablation/20261204/v1/ablation.json), script `experiments/sivak_gap_ablation.py`.
+
+**Run:** 19 ablation cells of the `sivak` anchor (nearest lattice, cutoff 5120, 64 per state, 8 cycles, grid seed).
+
+**Result:**
+- Removing dephasing lowers γ(c4) from 0.094 to 0.018. Removing loss, jumps or timing each changes γ by less than 10%.
+- n̄ grows from 5 to about 36 (cycle 4) and about 65 (cycle 8) in every valid cell, so dephasing at hardware rate acts on 7–13× the hardware photon number.
+- Passive cooling (η 0.98–0.80) raises γ monotonically.
+- With σm = 0.01 L the energy diverges past the cutoff, so those cells are invalid.
+- With no cavity noise the floor is still 1.5–2.2× hardware.
+
+**Reading:** The model lacks finite-energy envelope stabilization. The gap is a missing mechanism, not a parameter error.
+
+**Next step:** Add and register an envelope-preserving correction step, then re-run this ablation and the anchors.
+
 ### YYYY-MM-DD — Descriptive work item
 
 **Question / purpose:**
