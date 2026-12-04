@@ -29,6 +29,7 @@ from quantum.continuous_ancilla import ContinuousAncilla
 from quantum.qutip_reference import Ancilla, L
 from quantum.quality import Physics, Gates
 from quantum.reference_noise import sample_noise
+from quantum.transmon_jumps import JumpStreams
 from simulator.sim import wrap
 
 REAL = {torch.complex128: torch.float64, torch.complex64: torch.float32}
@@ -285,6 +286,9 @@ def simulate(osc, ancilla, params, decoder, per_state, rounds, seed, physics=Non
     psi, axes, signs = initial_kets(tosc, per_state)
     b = psi.shape[1]
     rand = randomness or HostRandomness(params, b, rounds, seed, noise_extension)
+    jumps = JumpStreams(seed, physical)
+    flip_on, misassign_on = bool(physical.ancilla_flip_probability), bool(physical.misassign_probability)
+    flip_kicks, misassign_angles = np.zeros((2, b, rounds)), np.zeros((2, b, rounds))
     widths = rand.schedule.get("sigma_m")
     if callable(decoder):
         decq, decp = decoder(b), decoder(b)
@@ -383,6 +387,14 @@ def simulate(osc, ancilla, params, decoder, per_state, rounds, seed, physics=Non
             s = wrap(reported/physical.coupling)
             outcomes[a, :, t], records[a, :, t], log_density[a, :, t] = y, reported, lp
             log(axis+"_measurement")
+            if flip_on:
+                # Transmon decay during the Big ECD: kick along the conjugate quadrature.
+                kick = jumps.flip_kicks(b, physical.ancilla_flip_length*L)
+                psi = tosc.correct(psi, put(-kick), "p" if axis == "q" else "q")
+                conjugate = z if axis == "q" else x
+                conjugate += kick
+                flip_kicks[a, :, t] = kick
+                log(axis+"_ancilla_flip")
             dissipate(axis+"_gate_after", lumped)
             dissipate(axis+"_feedback_delay", physical.feedback_delay)
             # The decoder sees only the wrapped reported syndrome.
@@ -392,6 +404,11 @@ def simulate(osc, ancilla, params, decoder, per_state, rounds, seed, physics=Non
             if physical.control_rotation:
                 psi = psi*torch.exp(-1j*physical.control_rotation*tosc.number[:, None]).to(psi.dtype)
             log(axis+"_control_rotation")
+            if misassign_on:
+                theta = jumps.misassign_angles(b)
+                psi = psi*torch.exp(-1j*tosc.number[:, None]*put(theta)[None, :]).to(psi.dtype)
+                misassign_angles[a, :, t] = theta
+                log(axis+"_misassignment")
             syndromes[a, :, t], corrections[a, :, t] = s, c
         dissipate("explicit_cooling", 0., cooling=True)
         if not stage_names:
@@ -400,7 +417,7 @@ def simulate(osc, ancilla, params, decoder, per_state, rounds, seed, physics=Non
             raise RuntimeError("Inconsistent stage sequence")
         all_e.append(np.stack(cycle_e, 1));all_edge.append(np.stack(cycle_edge, 1));all_norm.append(np.stack(cycle_norm, 1))
     residual = max([getattr(r.resource, "max_quantile_residual", 0.) for r in [base_resource, *resources.values()]])
-    return {"fidelity": fidelity, "energy": energy, "edge": edge, "syndromes": syndromes,
+    out = {"fidelity": fidelity, "energy": energy, "edge": edge, "syndromes": syndromes,
             "corrections": corrections, "outcomes": outcomes, "reported_outcomes": records,
             "log_outcome_density": log_density, "dq": rand.dq, "dp": rand.dp,
             "state_ids": np.repeat(np.arange(6), per_state),
@@ -411,3 +428,8 @@ def simulate(osc, ancilla, params, decoder, per_state, rounds, seed, physics=Non
             "environment_loss_counts": np.array(private_loss), "loss_log_probability": np.array(loss_logp),
             "replayed": replay is not None, "schema": 2,
             "backend": f"torch:{tosc.device.type}:{str(tosc.dtype).split('.')[-1]}"}
+    if flip_on:
+        out["ancilla_flip_kicks"] = flip_kicks
+    if misassign_on:
+        out["misassign_angles"] = misassign_angles
+    return out
