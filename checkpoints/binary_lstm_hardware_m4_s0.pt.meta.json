@@ -1,0 +1,35 @@
+{
+  "mode": "full",
+  "digest": "cc2b69400b99",
+  "git": "4152d25",
+  "config": {
+    "name": "binary_lstm_hardware_m4_s0",
+    "scale": "hardware",
+    "m": 4,
+    "seed": 0,
+    "box": {
+      "sigma_q": [
+        0.0886226925452758,
+        0.1772453850905516
+      ],
+      "sigma_m": [
+        0.14179630807244128,
+        0.23041900061771708
+      ]
+    },
+    "n_train": 200000,
+    "n_val": 20000,
+    "hidden": 128,
+    "layers": 2,
+    "n_bins": 48,
+    "batch": 2048,
+    "max_epochs": 40,
+    "patience": 5,
+    "lr": 0.002,
+    "rounds": 50,
+    "behaviour": "sBs delta~U(0.05,0.2)L + N(0,0.03L) jitter"
+  },
+  "written": "2026-11-23 01:07:34",
+  "train_seconds": 1875.470589876175,
+  "best_val": 5.310627460479736
+}

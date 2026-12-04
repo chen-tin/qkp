@@ -13,9 +13,32 @@ Start with [RESEARCH_NOTES.md](RESEARCH_NOTES.md) for the current evidence, corr
 | Published-result reproductions | Partial and mismatched targets remain explicit; [reproduction status](docs/published_reproductions.md) |
 | Other architectures | Eleven paper-specific workspaces with reproduction infrastructure; [catalog and readiness](misc%20methods/README.md) |
 | Local instrument versus explicit QuTiP | Completed within the stated finite-operator, single-extraction scope; [method and results](docs/qutip_engine_benchmark_results.md) |
+| Open-system GPU backend | Torch/CUDA trajectory backend matches the CPU reference (30/30 CUDA equivalence checks); [validation](docs/torch_cuda_equivalence_2026-12-03.md) |
+| Noisy Fock-cutoff convergence | 56/56 cells equivalent at 6144 vs 5120 levels under a post-result weight amendment; [protocol](docs/cutoff_convergence_replay_2026-12-03.md), [amendment](docs/cutoff_weight_amendment_2026-12-04.md) |
+| Hardware-anchored decoder grid | 23 conditions × 4 decoders, 92/92 cells pass numerical gates; no decoder beats nearest lattice, LSTM worse in 19/23 (Holm, 69 tests); [results report with figures](docs/results_report_2026-12-04.md) |
+| Model vs hardware gap | Model decay is 17× hardware at the Sivak anchor: dephasing acting on unbounded photon-number growth (no finite-energy envelope stabilization); [diagnosis](docs/sivak_gap_diagnosis_2026-12-04.md) |
 | Simulation-quality production suite | Interrupted; EC2 stopped after23November recovery. Numerical2/2 and noise14/14 pass registered sample checks; physics16/20 archived and refined; four supplemental configurations are now fully observed/refined locally under new source/environment identities, with a passive4096stage failure retained; broader suites unrun. [Current audit/repair record](RESEARCH_NOTES.md), [repair evidence](results/simulator_accuracy_actions/20261123/summary.json) |
 
 The EC2 snapshot was captured on **20 November 2026 at 19:42 UTC**. It is a historical checkpoint. The23November audit identifies four inconclusive physics cutoff comparisons; all eight small-basis finite-gate controls remain numerically invalid. The missing16th physics raw job has been recovered to S3. Local source repairs pass121 directed/reference checks; they have not been deployed to EC2. The24November local work passes263software tests, completes full4096/5120finite-grid instrument checks and all targeted runs, and resolves the four original cutoff comparisons with a separately registered direct-CDF coupling study. Physical approximation and finite-cutoff limits remain explicit in the [local completion record](docs/simulator_accuracy_local_20261124.md). Broader coverage remains incomplete. Passing the numerical baseline does not establish hardware accuracy.
+
+## Repository map
+
+| Path | Contents |
+| --- | --- |
+| [RESEARCH_NOTES.md](RESEARCH_NOTES.md) | canonical dated research notebook (rules in [AGENTS.md](AGENTS.md)) |
+| [docs/](docs/README.md) | protocols, amendments, results reports and audits, indexed by topic |
+| [results/](results/README.md) | immutable run directories, indexed by study |
+| `quantum/` | finite-energy oscillator models, QuTiP references, Torch/CUDA open-system backend, jump channels |
+| `simulator/` | classical displacement-noise GKP simulator (stationary, nonstationary, switching, closed loop) |
+| `decoders/` | nearest-lattice, Bayesian, statistical (adaptive, mixture, particle, regression) and learned (LSTM/GRU, binary LSTM) decoders |
+| `training/`, `rl/` | decoder training scripts; DQN closed-loop controller |
+| `experiments/` | entry points for every study (`python -m experiments.<name>`) |
+| `tests/` | pytest suite |
+| `checkpoints/` | trained decoder checkpoints with `.meta.json` provenance |
+| `reproductions/`, `misc methods/` | published-paper reproductions and paper-specific workspaces |
+| `writeup/` | LaTeX report, HTML walkthrough and metrics dashboard |
+| `figures/` | top-level summary figures |
+| `ops/` | EC2 launch and run scripts |
 
 ## Setup and checks
 

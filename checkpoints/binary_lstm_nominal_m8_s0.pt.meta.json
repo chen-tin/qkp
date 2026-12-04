@@ -1,0 +1,35 @@
+{
+  "mode": "full",
+  "digest": "4a3c8f363e3c",
+  "git": "4152d25",
+  "config": {
+    "name": "binary_lstm_nominal_m8_s0",
+    "scale": "nominal",
+    "m": 8,
+    "seed": 0,
+    "box": {
+      "sigma_q": [
+        0.24814353912677226,
+        0.46083800123543417
+      ],
+      "sigma_m": [
+        0.05317361552716547,
+        0.12407176956338613
+      ]
+    },
+    "n_train": 200000,
+    "n_val": 20000,
+    "hidden": 128,
+    "layers": 2,
+    "n_bins": 48,
+    "batch": 2048,
+    "max_epochs": 40,
+    "patience": 5,
+    "lr": 0.002,
+    "rounds": 50,
+    "behaviour": "sBs delta~U(0.05,0.2)L + N(0,0.03L) jitter"
+  },
+  "written": "2026-11-23 00:05:52",
+  "train_seconds": 1818.947762966156,
+  "best_val": 5.86785888671875
+}

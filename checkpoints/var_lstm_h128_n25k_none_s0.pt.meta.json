@@ -1,0 +1,35 @@
+{
+  "mode": "full",
+  "digest": "3a51dfa7cf9a",
+  "git": "4152d25",
+  "config": {
+    "name": "var_lstm_h128_n25k_none_s0",
+    "arch": "lstm",
+    "arch_kwargs": {
+      "hidden": 128,
+      "layers": 2
+    },
+    "dataset": "nominal",
+    "spec": {
+      "kind": "fixed",
+      "sigma_q": 0.3544907701811032,
+      "sigma_m": 0.0886226925452758,
+      "rho": 0.9
+    },
+    "curriculum": "none",
+    "seed": 0,
+    "n_train": 25000,
+    "n_val": 20000,
+    "batch": 2048,
+    "max_epochs": 40,
+    "patience": 5,
+    "lr": 0.002,
+    "wd": 0.0001,
+    "time_cap": 1800.0
+  },
+  "written": "2026-11-16 13:33:50",
+  "chosen_head": "full",
+  "stop_reason": "max_epochs",
+  "train_seconds": 252.29256629943848,
+  "n_params": 200837
+}

@@ -1,0 +1,35 @@
+{
+  "mode": "full",
+  "digest": "87f975156d6c",
+  "git": "4152d25",
+  "config": {
+    "name": "var_gru_h148_n200k_none_s1",
+    "arch": "gru",
+    "arch_kwargs": {
+      "hidden": 148,
+      "layers": 2
+    },
+    "dataset": "nominal",
+    "spec": {
+      "kind": "fixed",
+      "sigma_q": 0.3544907701811032,
+      "sigma_m": 0.0886226925452758,
+      "rho": 0.9
+    },
+    "curriculum": "none",
+    "seed": 1,
+    "n_train": 200000,
+    "n_val": 20000,
+    "batch": 2048,
+    "max_epochs": 40,
+    "patience": 5,
+    "lr": 0.002,
+    "wd": 0.0001,
+    "time_cap": 1800.0
+  },
+  "written": "2026-11-16 15:42:48",
+  "chosen_head": "full",
+  "stop_reason": "early_stop",
+  "train_seconds": 694.8869569301605,
+  "n_params": 200989
+}

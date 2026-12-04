@@ -1694,6 +1694,21 @@ Parameters with no citation are listed in the protocol.
 
 **Next step:** Add and register an envelope-preserving correction step, then re-run this ablation and the anchors.
 
+### 2026-12-04 — Repository organization and missing E12–E15 checkpoints
+
+**Purpose / status:** make the repository navigable after the stacked merge into main (9ca29bc), and publish trained models that existed only locally. Status: **completed**. No experiment was run.
+
+**Changes:**
+- New indexes: [docs/README.md](docs/README.md) groups the documents by topic, and [results/README.md](results/README.md) maps each result folder to its protocol.
+- README: a repository map, plus current-evidence rows for the December studies.
+- No files were moved or renamed. Frozen protocols, manifests and this notebook link to existing paths.
+- Added 42 checkpoints with their `.meta.json` provenance (84 files, about 60 MB). They were untracked in the local `experiment/decoder-comparison` worktree, written 9–23 November: binary LSTM (E14), DQN (E15), extra LSTM seeds (hw, matched, switching) and the E13 variant models. Each `.meta.json` records its training configuration.
+- Committed and pushed; no tests were run.
+
+**Limitations:**
+- `results/cutoff_convergence_replay/20261203/study_v1/status.json` still reads "running". That run was interrupted and superseded by `study_v2` (see the 2026-12-04 cutoff entry). The file is left unedited as frozen evidence, and the index notes it.
+- The local rerun logs in that worktree are excluded by `.gitignore` (`results/**/*.log`) and were not committed.
+
 ### YYYY-MM-DD — Descriptive work item
 
 **Question / purpose:**

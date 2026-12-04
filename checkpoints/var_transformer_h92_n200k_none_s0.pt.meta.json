@@ -1,0 +1,36 @@
+{
+  "mode": "full",
+  "digest": "907dae169af0",
+  "git": "4152d25",
+  "config": {
+    "name": "var_transformer_h92_n200k_none_s0",
+    "arch": "transformer",
+    "arch_kwargs": {
+      "hidden": 92,
+      "layers": 2,
+      "heads": 4
+    },
+    "dataset": "nominal",
+    "spec": {
+      "kind": "fixed",
+      "sigma_q": 0.3544907701811032,
+      "sigma_m": 0.0886226925452758,
+      "rho": 0.9
+    },
+    "curriculum": "none",
+    "seed": 0,
+    "n_train": 200000,
+    "n_val": 20000,
+    "batch": 2048,
+    "max_epochs": 40,
+    "patience": 5,
+    "lr": 0.002,
+    "wd": 0.0001,
+    "time_cap": 1800.0
+  },
+  "written": "2026-11-19 02:17:59",
+  "chosen_head": "k1",
+  "stop_reason": "time_cap",
+  "train_seconds": 202123.34572958946,
+  "n_params": 206545
+}

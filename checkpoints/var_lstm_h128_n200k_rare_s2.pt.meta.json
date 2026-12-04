@@ -1,0 +1,35 @@
+{
+  "mode": "full",
+  "digest": "7f62993fce56",
+  "git": "4152d25",
+  "config": {
+    "name": "var_lstm_h128_n200k_rare_s2",
+    "arch": "lstm",
+    "arch_kwargs": {
+      "hidden": 128,
+      "layers": 2
+    },
+    "dataset": "nominal",
+    "spec": {
+      "kind": "fixed",
+      "sigma_q": 0.3544907701811032,
+      "sigma_m": 0.0886226925452758,
+      "rho": 0.9
+    },
+    "curriculum": "rare",
+    "seed": 2,
+    "n_train": 200000,
+    "n_val": 20000,
+    "batch": 2048,
+    "max_epochs": 40,
+    "patience": 5,
+    "lr": 0.002,
+    "wd": 0.0001,
+    "time_cap": 1800.0
+  },
+  "written": "2026-11-16 14:55:11",
+  "chosen_head": "full",
+  "stop_reason": "early_stop",
+  "train_seconds": 575.4540224075317,
+  "n_params": 200837
+}
