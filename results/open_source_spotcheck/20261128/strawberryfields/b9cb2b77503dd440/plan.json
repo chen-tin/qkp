@@ -1,0 +1,197 @@
+{
+  "run_id": "b9cb2b77503dd440",
+  "created_at": "2026-11-28T21:05:29.171604+00:00",
+  "config": {
+    "scope": "bounded one-extraction and Gaussian dissipative gate spot checks",
+    "physical": {
+      "hbar_ours": 1.0,
+      "hbar_sf": 2.0,
+      "scale_sf_coordinates": 1.4142135623730951,
+      "sum_coupling": 0.5,
+      "gkp_delta": 0.5,
+      "gkp_epsilon": 0.25,
+      "ancilla_sigma": 0.5,
+      "ancilla_epsilon": 0.5493061443340549,
+      "homodyne_outcomes": [
+        0.0,
+        0.3,
+        0.8
+      ],
+      "axes": [
+        "q",
+        "p"
+      ],
+      "classical_displacement_noise": null,
+      "detector_noise": 0.0,
+      "dephasing_rate": 0.0,
+      "ancilla_dephasing_rate": 0.0,
+      "feedback": "none; pre-feedback instrument"
+    },
+    "gkp": {
+      "cutoffs": [
+        48,
+        72
+      ],
+      "sf_amplitude_cutoffs": [
+        1e-08,
+        1e-10
+      ],
+      "marginal_radius": 8.0,
+      "marginal_points": 401,
+      "coherent_probes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          0.0,
+          0.5
+        ],
+        [
+          0.4,
+          0.3
+        ]
+      ]
+    },
+    "dissipative": {
+      "data_coherent": [
+        0.35,
+        0.2
+      ],
+      "ancilla": "vacuum override of FiniteGate.ancilla",
+      "gate_duration": 0.4,
+      "data_loss_rate": 0.2,
+      "ancilla_loss_rate": 0.2,
+      "integrated_loss": 0.08,
+      "cutoffs": [
+        24,
+        36
+      ],
+      "trajectories": 1024,
+      "seeds": [
+        65112810,
+        65112811
+      ],
+      "homodyne_outcome": 0.3,
+      "axis": "q",
+      "collapse_convention": "sqrt(rate*gate_duration)*a on normalized solver time[0,1]"
+    },
+    "gates": {
+      "max_gkp_marginal_absolute_error": 0.0002,
+      "max_gkp_window_tv": 0.0002,
+      "max_gkp_coherent_overlap_error": 0.0002,
+      "max_gkp_density_relative_error": 0.001,
+      "max_boundary_mass": 0.0001,
+      "max_ensemble_norm_error": 1e-08,
+      "deterministic_refinement": 0.0002,
+      "gaussian_moment_absolute_floor": 5e-05,
+      "gaussian_moment_sigma": 4.0,
+      "gaussian_density_trace_distance": 0.04
+    },
+    "resources": {
+      "device": "CPU",
+      "math_threads": 1,
+      "wall_budget_s": 600,
+      "peak_memory_intent": "under2GiB; no certified RSS bound"
+    },
+    "uncertainty": "Deterministic refinement has no MC CI; noisy ensemble observable means use path-level SE/delta-method ratio SE. Four-SE checks are per tested observable, not a whole-channel certificate.",
+    "sources": {
+      "paper": "https://arxiv.org/abs/2103.05530",
+      "package": "StrawberryFields==0.23.0",
+      "implementation": "actual installed bosonic backend",
+      "framework_independence": "SF Gaussian functions in phase space versus our finite-Fock QuTiP evolution; common physical specifications, no shared evolution code"
+    }
+  },
+  "source_sha256": {
+    "experiments/spotcheck_strawberryfields.py": "d972b6ba88c9187bd97d2a48d512f16112ba9cbca5f08b34c2b2b65521b20625",
+    "quantum/finite_gate.py": "ab22c73754afcde84fd341798551300faf58b659d31560e85530b71f3cdc2444",
+    "quantum/quality.py": "7620dd543356ef14fe93f2c805bc308aa727a1e25e0cc000110c849709c6546e",
+    "quantum/measurement_benchmark.py": "d2d9ddcf51fdbfc3994e4dd497ea30330fb5699e506407a247881e19ddda76c0",
+    "quantum/qutip_reference.py": "c01d7112d3a47f1e68970ed374b25811d4f28463dfbf56983b6bc38e24545de5"
+  },
+  "external_sha256": {
+    "/Users/christopherbabayan/programs/QUANTUM/qkp/results/open_source_spotcheck/20261128/strawberryfields/.venv/lib/python3.11/site-packages/strawberryfields/backends/bosonicbackend/backend.py": "657a9ea1860aa7409dc1d9a8b92d154fecd2e01688eff872fd0b0a2b0f7ea33a",
+    "/Users/christopherbabayan/programs/QUANTUM/qkp/results/open_source_spotcheck/20261128/strawberryfields/.venv/lib/python3.11/site-packages/strawberryfields/backends/bosonicbackend/bosoniccircuit.py": "5537cbd5e820f7e11ed40cb3a5e6d8e21b6940439f236d7a664b22703b33c44b",
+    "/Users/christopherbabayan/programs/QUANTUM/qkp/results/open_source_spotcheck/20261128/strawberryfields/.venv/lib/python3.11/site-packages/strawberryfields/backends/states.py": "ff7db5873616243044f8f8a31e2c2e6b017cedb17180c99268670cfba2a3fc98"
+  },
+  "environment": {
+    "python": "3.11.15 (main, Jun 11 2026, 04:04:09) [Clang 22.1.3 ]",
+    "executable": "/Users/christopherbabayan/programs/QUANTUM/qkp/results/open_source_spotcheck/20261128/strawberryfields/.venv/bin/python",
+    "platform": "macOS-27.2-arm64-arm-64bit",
+    "packages": {
+      "lark-parser": "0.12.0",
+      "termcolor": "3.3.0",
+      "kiwisolver": "1.5.1",
+      "StrawberryFields": "0.23.0",
+      "scipy": "1.13.1",
+      "toml": "0.10.2",
+      "zipp": "3.23.0",
+      "Pygments": "2.21.0",
+      "pydantic_core": "2.50.5",
+      "requests": "2.34.2",
+      "pydantic": "2.14.4",
+      "quantum-blackbird": "0.5.0",
+      "qutip": "5.3.1",
+      "pydantic-settings": "2.16.3",
+      "networkx": "3.6.1",
+      "locket": "1.0.0",
+      "fonttools": "4.69.1",
+      "contourpy": "1.3.3",
+      "fire": "0.7.1",
+      "cloudpickle": "3.1.3",
+      "lazy-importer": "0.1.0",
+      "xanadu-cloud-client": "0.3.2",
+      "click": "8.5.1",
+      "iniconfig": "2.3.1",
+      "numpy": "1.26.4",
+      "toolz": "1.2.0",
+      "appdirs": "1.4.4",
+      "packaging": "26.0",
+      "pillow": "13.0.0",
+      "sympy": "1.14.0",
+      "importlib_metadata": "8.7.1",
+      "pluggy": "1.7.0",
+      "typing-inspection": "0.4.5",
+      "numba": "0.68.1",
+      "urllib3": "2.8.0",
+      "setuptools": "80.10.2",
+      "mpmath": "1.3.0",
+      "quantum-xir": "0.2.2",
+      "fsspec": "2026.9.0",
+      "matplotlib": "3.11.2",
+      "python-dotenv": "1.2.4",
+      "certifi": "2026.11.20",
+      "llvmlite": "0.50.0",
+      "partd": "1.4.2",
+      "charset-normalizer": "3.5.3",
+      "pytest": "9.2.0",
+      "cycler": "0.12.1",
+      "annotated-types": "0.8.0",
+      "tzdata": "2026.6",
+      "typing_extensions": "4.16.0",
+      "python-dateutil": "4.0.0",
+      "antlr4-python3-runtime": "4.9.2",
+      "pyparsing": "3.3.3",
+      "PyYAML": "6.0.4",
+      "idna": "3.20",
+      "dask": "2026.11.0",
+      "thewalrus": "0.21.0",
+      "tomli": "2.4.0",
+      "more-itertools": "10.8.0",
+      "jaraco.text": "4.0.0",
+      "platformdirs": "4.4.0",
+      "wheel": "0.46.3",
+      "autocommand": "2.2.2",
+      "backports.tarfile": "1.2.0",
+      "jaraco.functools": "4.4.0",
+      "jaraco.context": "6.1.0"
+    },
+    "device": "CPU",
+    "math_threads": 1
+  },
+  "reproduce": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/christopherbabayan/programs/QUANTUM/qkp/results/open_source_spotcheck/20261128/strawberryfields/.venv/bin/python -m experiments.spotcheck_strawberryfields run /Users/christopherbabayan/programs/QUANTUM/qkp/results/open_source_spotcheck/20261128/strawberryfields/b9cb2b77503dd440"
+}

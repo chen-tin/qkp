@@ -1,0 +1,2212 @@
+[
+  {
+    "name": "A_N48_off",
+    "part": "A",
+    "cutoff": 48,
+    "case": {
+      "name": "off",
+      "params": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "physics": {
+        "cycle_time": 1.0,
+        "gate_duration": 0.0,
+        "feedback_delay": 0.0,
+        "loss_rate": 0.0,
+        "dephasing_rate": 0.0,
+        "detector_efficiency": 1.0,
+        "detector_std": 0.0,
+        "coupling": 1.0,
+        "feedback_gain": 1.0,
+        "control_rotation": 0.0,
+        "cooling_transmissivity": 1.0,
+        "displacement_provenance": "independent",
+        "gate_backend": "lumped",
+        "gate_ancilla_cutoff": 512,
+        "ancilla_loss_rate": 0.0,
+        "ancilla_dephasing_rate": 0.0,
+        "homodyne_radius": 60.0,
+        "homodyne_dy": 0.01,
+        "max_joint_dimension": 2000000,
+        "max_gate_scratch_mb": 512.0,
+        "idle_time": 1.0,
+        "detector_variance": 0.0,
+        "duration_model": "symmetric_lumped_noise_around_instantaneous_instrument",
+        "cooling_model": "explicit_passive_loss_not_GKP_stabilization"
+      },
+      "decoder": "nearest",
+      "seed": 261130100,
+      "resource": "smooth",
+      "extension": null
+    },
+    "errors": {
+      "fidelity": 7.216449660063518e-16,
+      "energy": 2.842170943040401e-14,
+      "edge": 1.942890293094024e-16,
+      "syndromes": 0.0,
+      "corrections": 0.0,
+      "outcomes": 0.0,
+      "reported_outcomes": 0.0,
+      "log_outcome_density": 3.1086244689504383e-15,
+      "dq": 0.0,
+      "dp": 0.0,
+      "state_ids": 0.0,
+      "stage_energy": 4.263256414560601e-14,
+      "stage_edge": 3.0531133177191805e-16,
+      "stage_norm_error": 1.1102230246251565e-15,
+      "environment_loss_counts": 0.0
+    },
+    "max_array_error": 4.263256414560601e-14,
+    "max_aligned_ket_error": 2.0457111345314443e-15,
+    "loss_counts_identical": true,
+    "pass": true,
+    "first_divergence": null,
+    "diagnostic_cuda_vs_torch_cpu": {
+      "errors": {
+        "fidelity": 9.992007221626409e-16,
+        "energy": 2.842170943040401e-14,
+        "edge": 2.7755575615628914e-16,
+        "syndromes": 0.0,
+        "corrections": 0.0,
+        "outcomes": 0.0,
+        "reported_outcomes": 0.0,
+        "log_outcome_density": 3.552713678800501e-15,
+        "dq": 0.0,
+        "dp": 0.0,
+        "state_ids": 0.0,
+        "stage_energy": 4.263256414560601e-14,
+        "stage_edge": 3.3306690738754696e-16,
+        "stage_norm_error": 1.1102230246251565e-15,
+        "environment_loss_counts": 0.0
+      },
+      "max_array_error": 4.263256414560601e-14,
+      "max_aligned_ket_error": 3.272069974902179e-15,
+      "loss_counts_identical": true,
+      "pass": true,
+      "first_divergence": null
+    },
+    "cuda_backend": "torch:cuda:complex128",
+    "cuda_stage_gates": {
+      "coverage": "every_recorded_primitive_stage",
+      "stage_checks_complete": true,
+      "valid_by_cycle": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid_through_cycle": 0,
+      "pass": false,
+      "instrument_pass": true,
+      "max_edge": 0.27737359945150836,
+      "max_mean_edge": 0.08164463254287053,
+      "max_norm_error": 6.217248937900877e-15,
+      "thresholds": {
+        "mean_edge": 0.0001,
+        "individual_edge": 0.01,
+        "norm": 1e-07,
+        "energy_limit": 1000.0,
+        "energy_jump": 1000.0
+      },
+      "continuous_gate_bound": false
+    },
+    "cuda": {
+      "seconds": 2.164628023005207,
+      "peak_cuda_bytes": 8742400
+    },
+    "torch_cpu": {
+      "seconds": 0.026015909999841824
+    },
+    "seconds": 2.6575977639877237
+  },
+  {
+    "name": "A_N48_loss",
+    "part": "A",
+    "cutoff": 48,
+    "case": {
+      "name": "loss",
+      "params": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "physics": {
+        "cycle_time": 1.0,
+        "gate_duration": 0.0,
+        "feedback_delay": 0.0,
+        "loss_rate": 0.1,
+        "dephasing_rate": 0.0,
+        "detector_efficiency": 1.0,
+        "detector_std": 0.0,
+        "coupling": 1.0,
+        "feedback_gain": 1.0,
+        "control_rotation": 0.0,
+        "cooling_transmissivity": 1.0,
+        "displacement_provenance": "independent",
+        "gate_backend": "lumped",
+        "gate_ancilla_cutoff": 512,
+        "ancilla_loss_rate": 0.0,
+        "ancilla_dephasing_rate": 0.0,
+        "homodyne_radius": 60.0,
+        "homodyne_dy": 0.01,
+        "max_joint_dimension": 2000000,
+        "max_gate_scratch_mb": 512.0,
+        "idle_time": 1.0,
+        "detector_variance": 0.0,
+        "duration_model": "symmetric_lumped_noise_around_instantaneous_instrument",
+        "cooling_model": "explicit_passive_loss_not_GKP_stabilization"
+      },
+      "decoder": "nearest",
+      "seed": 261130101,
+      "resource": "smooth",
+      "extension": null
+    },
+    "errors": {
+      "fidelity": 3.885780586188048e-15,
+      "energy": 7.460698725481052e-14,
+      "edge": 1.762479051592436e-15,
+      "syndromes": 0.0,
+      "corrections": 0.0,
+      "outcomes": 0.0,
+      "reported_outcomes": 0.0,
+      "log_outcome_density": 1.3322676295501878e-14,
+      "dq": 0.0,
+      "dp": 0.0,
+      "state_ids": 0.0,
+      "stage_energy": 7.460698725481052e-14,
+      "stage_edge": 1.762479051592436e-15,
+      "stage_norm_error": 1.3322676295501878e-15,
+      "environment_loss_counts": 0.0
+    },
+    "max_array_error": 7.460698725481052e-14,
+    "max_aligned_ket_error": 1.3931198950538218e-14,
+    "loss_counts_identical": true,
+    "pass": true,
+    "first_divergence": null,
+    "diagnostic_cuda_vs_torch_cpu": {
+      "errors": {
+        "fidelity": 3.885780586188048e-15,
+        "energy": 6.039613253960852e-14,
+        "edge": 6.106226635438361e-16,
+        "syndromes": 0.0,
+        "corrections": 0.0,
+        "outcomes": 0.0,
+        "reported_outcomes": 0.0,
+        "log_outcome_density": 1.4210854715202004e-14,
+        "dq": 0.0,
+        "dp": 0.0,
+        "state_ids": 0.0,
+        "stage_energy": 1.7053025658242404e-13,
+        "stage_edge": 2.9976021664879227e-15,
+        "stage_norm_error": 1.3322676295501878e-15,
+        "environment_loss_counts": 0.0
+      },
+      "max_array_error": 1.7053025658242404e-13,
+      "max_aligned_ket_error": 1.1585396931853796e-14,
+      "loss_counts_identical": true,
+      "pass": true,
+      "first_divergence": null
+    },
+    "cuda_backend": "torch:cuda:complex128",
+    "cuda_stage_gates": {
+      "coverage": "every_recorded_primitive_stage",
+      "stage_checks_complete": true,
+      "valid_by_cycle": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid_through_cycle": 0,
+      "pass": false,
+      "instrument_pass": true,
+      "max_edge": 0.3747671553770963,
+      "max_mean_edge": 0.0743661947750725,
+      "max_norm_error": 9.769962616701378e-15,
+      "thresholds": {
+        "mean_edge": 0.0001,
+        "individual_edge": 0.01,
+        "norm": 1e-07,
+        "energy_limit": 1000.0,
+        "energy_jump": 1000.0
+      },
+      "continuous_gate_bound": false
+    },
+    "cuda": {
+      "seconds": 1.1003101490059635,
+      "peak_cuda_bytes": 8761344
+    },
+    "torch_cpu": {
+      "seconds": 0.01582663200679235
+    },
+    "seconds": 1.1579551970062312
+  },
+  {
+    "name": "A_N48_dephasing",
+    "part": "A",
+    "cutoff": 48,
+    "case": {
+      "name": "dephasing",
+      "params": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "physics": {
+        "cycle_time": 1.0,
+        "gate_duration": 0.0,
+        "feedback_delay": 0.0,
+        "loss_rate": 0.0,
+        "dephasing_rate": 0.01,
+        "detector_efficiency": 1.0,
+        "detector_std": 0.0,
+        "coupling": 1.0,
+        "feedback_gain": 1.0,
+        "control_rotation": 0.0,
+        "cooling_transmissivity": 1.0,
+        "displacement_provenance": "independent",
+        "gate_backend": "lumped",
+        "gate_ancilla_cutoff": 512,
+        "ancilla_loss_rate": 0.0,
+        "ancilla_dephasing_rate": 0.0,
+        "homodyne_radius": 60.0,
+        "homodyne_dy": 0.01,
+        "max_joint_dimension": 2000000,
+        "max_gate_scratch_mb": 512.0,
+        "idle_time": 1.0,
+        "detector_variance": 0.0,
+        "duration_model": "symmetric_lumped_noise_around_instantaneous_instrument",
+        "cooling_model": "explicit_passive_loss_not_GKP_stabilization"
+      },
+      "decoder": "nearest",
+      "seed": 261130102,
+      "resource": "smooth",
+      "extension": null
+    },
+    "errors": {
+      "fidelity": 9.992007221626409e-16,
+      "energy": 2.4868995751603507e-14,
+      "edge": 2.220446049250313e-16,
+      "syndromes": 0.0,
+      "corrections": 0.0,
+      "outcomes": 0.0,
+      "reported_outcomes": 0.0,
+      "log_outcome_density": 2.220446049250313e-15,
+      "dq": 0.0,
+      "dp": 0.0,
+      "state_ids": 0.0,
+      "stage_energy": 2.842170943040401e-14,
+      "stage_edge": 3.3306690738754696e-16,
+      "stage_norm_error": 1.1102230246251565e-15,
+      "environment_loss_counts": 0.0
+    },
+    "max_array_error": 2.842170943040401e-14,
+    "max_aligned_ket_error": 2.2143713319993406e-15,
+    "loss_counts_identical": true,
+    "pass": true,
+    "first_divergence": null,
+    "diagnostic_cuda_vs_torch_cpu": {
+      "errors": {
+        "fidelity": 9.992007221626409e-16,
+        "energy": 2.842170943040401e-14,
+        "edge": 2.0816681711721685e-16,
+        "syndromes": 0.0,
+        "corrections": 0.0,
+        "outcomes": 0.0,
+        "reported_outcomes": 0.0,
+        "log_outcome_density": 3.552713678800501e-15,
+        "dq": 0.0,
+        "dp": 0.0,
+        "state_ids": 0.0,
+        "stage_energy": 3.197442310920451e-14,
+        "stage_edge": 2.3592239273284576e-16,
+        "stage_norm_error": 8.881784197001252e-16,
+        "environment_loss_counts": 0.0
+      },
+      "max_array_error": 3.197442310920451e-14,
+      "max_aligned_ket_error": 1.887227912444758e-15,
+      "loss_counts_identical": true,
+      "pass": true,
+      "first_divergence": null
+    },
+    "cuda_backend": "torch:cuda:complex128",
+    "cuda_stage_gates": {
+      "coverage": "every_recorded_primitive_stage",
+      "stage_checks_complete": true,
+      "valid_by_cycle": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid_through_cycle": 0,
+      "pass": false,
+      "instrument_pass": true,
+      "max_edge": 0.3939580962603817,
+      "max_mean_edge": 0.07790064370995989,
+      "max_norm_error": 9.103828801926284e-15,
+      "thresholds": {
+        "mean_edge": 0.0001,
+        "individual_edge": 0.01,
+        "norm": 1e-07,
+        "energy_limit": 1000.0,
+        "energy_jump": 1000.0
+      },
+      "continuous_gate_bound": false
+    },
+    "cuda": {
+      "seconds": 0.9477711420040578,
+      "peak_cuda_bytes": 8742400
+    },
+    "torch_cpu": {
+      "seconds": 0.02430138499767054
+    },
+    "seconds": 1.0278169100056402
+  },
+  {
+    "name": "A_N48_combined",
+    "part": "A",
+    "cutoff": 48,
+    "case": {
+      "name": "combined",
+      "params": [
+        0.05,
+        0.05,
+        0.9
+      ],
+      "physics": {
+        "cycle_time": 1.0,
+        "gate_duration": 0.0,
+        "feedback_delay": 0.0,
+        "loss_rate": 0.1,
+        "dephasing_rate": 0.01,
+        "detector_efficiency": 1.0,
+        "detector_std": 0.0,
+        "coupling": 1.0,
+        "feedback_gain": 1.0,
+        "control_rotation": 0.0,
+        "cooling_transmissivity": 1.0,
+        "displacement_provenance": "independent",
+        "gate_backend": "lumped",
+        "gate_ancilla_cutoff": 512,
+        "ancilla_loss_rate": 0.0,
+        "ancilla_dephasing_rate": 0.0,
+        "homodyne_radius": 60.0,
+        "homodyne_dy": 0.01,
+        "max_joint_dimension": 2000000,
+        "max_gate_scratch_mb": 512.0,
+        "idle_time": 1.0,
+        "detector_variance": 0.0,
+        "duration_model": "symmetric_lumped_noise_around_instantaneous_instrument",
+        "cooling_model": "explicit_passive_loss_not_GKP_stabilization"
+      },
+      "decoder": "nearest",
+      "seed": 261130103,
+      "resource": "smooth",
+      "extension": null
+    },
+    "errors": {
+      "fidelity": 6.328271240363392e-15,
+      "energy": 1.3145040611561853e-13,
+      "edge": 7.771561172376096e-16,
+      "syndromes": 0.0,
+      "corrections": 0.0,
+      "outcomes": 0.0,
+      "reported_outcomes": 0.0,
+      "log_outcome_density": 1.2434497875801753e-14,
+      "dq": 0.0,
+      "dp": 0.0,
+      "state_ids": 0.0,
+      "stage_energy": 1.4921397450962104e-13,
+      "stage_edge": 1.4988010832439613e-15,
+      "stage_norm_error": 1.1102230246251565e-15,
+      "environment_loss_counts": 0.0
+    },
+    "max_array_error": 1.4921397450962104e-13,
+    "max_aligned_ket_error": 1.893071752680957e-14,
+    "loss_counts_identical": true,
+    "pass": true,
+    "first_divergence": null,
+    "diagnostic_cuda_vs_torch_cpu": {
+      "errors": {
+        "fidelity": 8.215650382226158e-15,
+        "energy": 1.4566126083082054e-13,
+        "edge": 6.106226635438361e-16,
+        "syndromes": 0.0,
+        "corrections": 0.0,
+        "outcomes": 0.0,
+        "reported_outcomes": 0.0,
+        "log_outcome_density": 1.3322676295501878e-14,
+        "dq": 0.0,
+        "dp": 0.0,
+        "state_ids": 0.0,
+        "stage_energy": 1.6342482922482304e-13,
+        "stage_edge": 1.9290125052862095e-15,
+        "stage_norm_error": 1.1102230246251565e-15,
+        "environment_loss_counts": 0.0
+      },
+      "max_array_error": 1.6342482922482304e-13,
+      "max_aligned_ket_error": 1.7396021399576862e-14,
+      "loss_counts_identical": true,
+      "pass": true,
+      "first_divergence": null
+    },
+    "cuda_backend": "torch:cuda:complex128",
+    "cuda_stage_gates": {
+      "coverage": "every_recorded_primitive_stage",
+      "stage_checks_complete": true,
+      "valid_by_cycle": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid_through_cycle": 0,
+      "pass": false,
+      "instrument_pass": true,
+      "max_edge": 0.2969166452276412,
+      "max_mean_edge": 0.08641196117268107,
+      "max_norm_error": 8.659739592076221e-15,
+      "thresholds": {
+        "mean_edge": 0.0001,
+        "individual_edge": 0.01,
+        "norm": 1e-07,
+        "energy_limit": 1000.0,
+        "energy_jump": 1000.0
+      },
+      "continuous_gate_bound": false
+    },
+    "cuda": {
+      "seconds": 1.0101023280003574,
+      "peak_cuda_bytes": 8761344
+    },
+    "torch_cpu": {
+      "seconds": 0.023372650000965223
+    },
+    "seconds": 1.0597413670038804
+  },
+  {
+    "name": "A_N48_bayes",
+    "part": "A",
+    "cutoff": 48,
+    "case": {
+      "name": "bayes",
+      "params": [
+        0.05,
+        0.05,
+        0.9
+      ],
+      "physics": {
+        "cycle_time": 1.0,
+        "gate_duration": 0.0,
+        "feedback_delay": 0.0,
+        "loss_rate": 0.1,
+        "dephasing_rate": 0.01,
+        "detector_efficiency": 1.0,
+        "detector_std": 0.0,
+        "coupling": 1.0,
+        "feedback_gain": 1.0,
+        "control_rotation": 0.0,
+        "cooling_transmissivity": 1.0,
+        "displacement_provenance": "independent",
+        "gate_backend": "lumped",
+        "gate_ancilla_cutoff": 512,
+        "ancilla_loss_rate": 0.0,
+        "ancilla_dephasing_rate": 0.0,
+        "homodyne_radius": 60.0,
+        "homodyne_dy": 0.01,
+        "max_joint_dimension": 2000000,
+        "max_gate_scratch_mb": 512.0,
+        "idle_time": 1.0,
+        "detector_variance": 0.0,
+        "duration_model": "symmetric_lumped_noise_around_instantaneous_instrument",
+        "cooling_model": "explicit_passive_loss_not_GKP_stabilization"
+      },
+      "decoder": "bayes_gaussian",
+      "seed": 261130104,
+      "resource": "smooth",
+      "extension": null
+    },
+    "errors": {
+      "fidelity": 3.6637359812630166e-15,
+      "energy": 6.039613253960852e-14,
+      "edge": 8.881784197001252e-16,
+      "syndromes": 0.0,
+      "corrections": 0.0,
+      "outcomes": 0.0,
+      "reported_outcomes": 0.0,
+      "log_outcome_density": 1.1546319456101628e-14,
+      "dq": 0.0,
+      "dp": 0.0,
+      "state_ids": 0.0,
+      "stage_energy": 9.592326932761353e-14,
+      "stage_edge": 1.096345236817342e-15,
+      "stage_norm_error": 1.1102230246251565e-15,
+      "environment_loss_counts": 0.0
+    },
+    "max_array_error": 9.592326932761353e-14,
+    "max_aligned_ket_error": 7.945026212739242e-15,
+    "loss_counts_identical": true,
+    "pass": true,
+    "first_divergence": null,
+    "diagnostic_cuda_vs_torch_cpu": {
+      "errors": {
+        "fidelity": 2.7200464103316335e-15,
+        "energy": 3.552713678800501e-14,
+        "edge": 7.216449660063518e-16,
+        "syndromes": 0.0,
+        "corrections": 0.0,
+        "outcomes": 0.0,
+        "reported_outcomes": 0.0,
+        "log_outcome_density": 7.993605777301127e-15,
+        "dq": 0.0,
+        "dp": 0.0,
+        "state_ids": 0.0,
+        "stage_energy": 6.039613253960852e-14,
+        "stage_edge": 1.0547118733938987e-15,
+        "stage_norm_error": 1.3322676295501878e-15,
+        "environment_loss_counts": 0.0
+      },
+      "max_array_error": 6.039613253960852e-14,
+      "max_aligned_ket_error": 7.519506767725209e-15,
+      "loss_counts_identical": true,
+      "pass": true,
+      "first_divergence": null
+    },
+    "cuda_backend": "torch:cuda:complex128",
+    "cuda_stage_gates": {
+      "coverage": "every_recorded_primitive_stage",
+      "stage_checks_complete": true,
+      "valid_by_cycle": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid_through_cycle": 0,
+      "pass": false,
+      "instrument_pass": true,
+      "max_edge": 0.3929669136956032,
+      "max_mean_edge": 0.08672412156389442,
+      "max_norm_error": 9.325873406851315e-15,
+      "thresholds": {
+        "mean_edge": 0.0001,
+        "individual_edge": 0.01,
+        "norm": 1e-07,
+        "energy_limit": 1000.0,
+        "energy_jump": 1000.0
+      },
+      "continuous_gate_bound": false
+    },
+    "cuda": {
+      "seconds": 0.9421290870086523,
+      "peak_cuda_bytes": 8761344
+    },
+    "torch_cpu": {
+      "seconds": 0.034613929004990496
+    },
+    "seconds": 1.0405813840043265
+  },
+  {
+    "name": "A_N48_lstm",
+    "part": "A",
+    "cutoff": 48,
+    "case": {
+      "name": "lstm",
+      "params": [
+        0.05,
+        0.05,
+        0.9
+      ],
+      "physics": {
+        "cycle_time": 1.0,
+        "gate_duration": 0.0,
+        "feedback_delay": 0.0,
+        "loss_rate": 0.1,
+        "dephasing_rate": 0.01,
+        "detector_efficiency": 1.0,
+        "detector_std": 0.0,
+        "coupling": 1.0,
+        "feedback_gain": 1.0,
+        "control_rotation": 0.0,
+        "cooling_transmissivity": 1.0,
+        "displacement_provenance": "independent",
+        "gate_backend": "lumped",
+        "gate_ancilla_cutoff": 512,
+        "ancilla_loss_rate": 0.0,
+        "ancilla_dephasing_rate": 0.0,
+        "homodyne_radius": 60.0,
+        "homodyne_dy": 0.01,
+        "max_joint_dimension": 2000000,
+        "max_gate_scratch_mb": 512.0,
+        "idle_time": 1.0,
+        "detector_variance": 0.0,
+        "duration_model": "symmetric_lumped_noise_around_instantaneous_instrument",
+        "cooling_model": "explicit_passive_loss_not_GKP_stabilization"
+      },
+      "decoder": "lstm_256x3_s0",
+      "seed": 261130105,
+      "resource": "smooth",
+      "extension": null
+    },
+    "errors": {
+      "fidelity": 2.1094237467877974e-15,
+      "energy": 5.684341886080802e-14,
+      "edge": 5.412337245047638e-16,
+      "syndromes": 0.0,
+      "corrections": 0.0,
+      "outcomes": 0.0,
+      "reported_outcomes": 0.0,
+      "log_outcome_density": 9.769962616701378e-15,
+      "dq": 0.0,
+      "dp": 0.0,
+      "state_ids": 0.0,
+      "stage_energy": 7.460698725481052e-14,
+      "stage_edge": 1.8596235662471372e-15,
+      "stage_norm_error": 1.2212453270876722e-15,
+      "environment_loss_counts": 0.0
+    },
+    "max_array_error": 7.460698725481052e-14,
+    "max_aligned_ket_error": 9.652897342468597e-15,
+    "loss_counts_identical": true,
+    "pass": true,
+    "first_divergence": null,
+    "diagnostic_cuda_vs_torch_cpu": {
+      "errors": {
+        "fidelity": 2.886579864025407e-15,
+        "energy": 5.3290705182007514e-14,
+        "edge": 8.326672684688674e-16,
+        "syndromes": 0.0,
+        "corrections": 0.0,
+        "outcomes": 0.0,
+        "reported_outcomes": 0.0,
+        "log_outcome_density": 1.1102230246251565e-14,
+        "dq": 0.0,
+        "dp": 0.0,
+        "state_ids": 0.0,
+        "stage_energy": 8.171241461241152e-14,
+        "stage_edge": 2.3869795029440866e-15,
+        "stage_norm_error": 1.1102230246251565e-15,
+        "environment_loss_counts": 0.0
+      },
+      "max_array_error": 8.171241461241152e-14,
+      "max_aligned_ket_error": 7.587060720245433e-15,
+      "loss_counts_identical": true,
+      "pass": true,
+      "first_divergence": null
+    },
+    "cuda_backend": "torch:cuda:complex128",
+    "cuda_stage_gates": {
+      "coverage": "every_recorded_primitive_stage",
+      "stage_checks_complete": true,
+      "valid_by_cycle": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid_through_cycle": 0,
+      "pass": false,
+      "instrument_pass": true,
+      "max_edge": 0.4004746570937264,
+      "max_mean_edge": 0.09146556229100898,
+      "max_norm_error": 8.992806499463768e-15,
+      "thresholds": {
+        "mean_edge": 0.0001,
+        "individual_edge": 0.01,
+        "norm": 1e-07,
+        "energy_limit": 1000.0,
+        "energy_jump": 1000.0
+      },
+      "continuous_gate_bound": false
+    },
+    "cuda": {
+      "seconds": 0.7119031990005169,
+      "peak_cuda_bytes": 8761344
+    },
+    "torch_cpu": {
+      "seconds": 0.07023954000032973
+    },
+    "seconds": 0.8701964639913058
+  },
+  {
+    "name": "A_N48_all_switches",
+    "part": "A",
+    "cutoff": 48,
+    "case": {
+      "name": "all_switches",
+      "params": [
+        0.05,
+        0.05,
+        0.9
+      ],
+      "decoder": "nearest",
+      "physics": {
+        "cycle_time": 1.0,
+        "gate_duration": 0.1,
+        "feedback_delay": 0.05,
+        "loss_rate": 0.1,
+        "dephasing_rate": 0.01,
+        "detector_efficiency": 0.9,
+        "detector_std": 0.03,
+        "coupling": 0.8,
+        "feedback_gain": 0.95,
+        "control_rotation": 0.02,
+        "cooling_transmissivity": 0.97,
+        "displacement_provenance": "independent",
+        "gate_backend": "lumped",
+        "gate_ancilla_cutoff": 512,
+        "ancilla_loss_rate": 0.0,
+        "ancilla_dephasing_rate": 0.0,
+        "homodyne_radius": 60.0,
+        "homodyne_dy": 0.01,
+        "max_joint_dimension": 2000000,
+        "max_gate_scratch_mb": 512.0,
+        "idle_time": 0.7000000000000001,
+        "detector_variance": 0.05645555555555554,
+        "duration_model": "symmetric_lumped_noise_around_instantaneous_instrument",
+        "cooling_model": "explicit_passive_loss_not_GKP_stabilization"
+      },
+      "seed": 261130106,
+      "resource": "smooth",
+      "extension": null
+    },
+    "errors": {
+      "fidelity": 7.438494264988549e-15,
+      "energy": 6.750155989720952e-14,
+      "edge": 3.3029134982598407e-15,
+      "syndromes": 0.0,
+      "corrections": 0.0,
+      "outcomes": 0.0,
+      "reported_outcomes": 0.0,
+      "log_outcome_density": 1.554312234475219e-14,
+      "dq": 0.0,
+      "dp": 0.0,
+      "state_ids": 0.0,
+      "stage_energy": 1.5631940186722204e-13,
+      "stage_edge": 3.7192471324942744e-15,
+      "stage_norm_error": 1.1102230246251565e-15,
+      "environment_loss_counts": 0.0
+    },
+    "max_array_error": 1.5631940186722204e-13,
+    "max_aligned_ket_error": 1.9987859099489186e-14,
+    "loss_counts_identical": true,
+    "pass": true,
+    "first_divergence": null,
+    "diagnostic_cuda_vs_torch_cpu": {
+      "errors": {
+        "fidelity": 4.3298697960381105e-15,
+        "energy": 1.6342482922482304e-13,
+        "edge": 9.2148511043888e-15,
+        "syndromes": 0.0,
+        "corrections": 0.0,
+        "outcomes": 0.0,
+        "reported_outcomes": 0.0,
+        "log_outcome_density": 3.552713678800501e-14,
+        "dq": 0.0,
+        "dp": 0.0,
+        "state_ids": 0.0,
+        "stage_energy": 1.6342482922482304e-13,
+        "stage_edge": 9.2148511043888e-15,
+        "stage_norm_error": 1.1102230246251565e-15,
+        "environment_loss_counts": 0.0
+      },
+      "max_array_error": 1.6342482922482304e-13,
+      "max_aligned_ket_error": 1.6622694523042662e-14,
+      "loss_counts_identical": true,
+      "pass": true,
+      "first_divergence": null
+    },
+    "cuda_backend": "torch:cuda:complex128",
+    "cuda_stage_gates": {
+      "coverage": "every_recorded_primitive_stage",
+      "stage_checks_complete": true,
+      "valid_by_cycle": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid_through_cycle": 0,
+      "pass": false,
+      "instrument_pass": true,
+      "max_edge": 0.3564229883429822,
+      "max_mean_edge": 0.08435931954611074,
+      "max_norm_error": 1.5654144647214707e-14,
+      "thresholds": {
+        "mean_edge": 0.0001,
+        "individual_edge": 0.01,
+        "norm": 1e-07,
+        "energy_limit": 1000.0,
+        "energy_jump": 1000.0
+      },
+      "continuous_gate_bound": false
+    },
+    "cuda": {
+      "seconds": 0.9627437710005324,
+      "peak_cuda_bytes": 8761344
+    },
+    "torch_cpu": {
+      "seconds": 0.03850186899944674
+    },
+    "seconds": 1.0400706329965033
+  },
+  {
+    "name": "A_N48_binned",
+    "part": "A",
+    "cutoff": 48,
+    "case": {
+      "name": "binned",
+      "params": [
+        0.05,
+        0.05,
+        0.9
+      ],
+      "physics": {
+        "cycle_time": 1.0,
+        "gate_duration": 0.0,
+        "feedback_delay": 0.0,
+        "loss_rate": 0.1,
+        "dephasing_rate": 0.0,
+        "detector_efficiency": 1.0,
+        "detector_std": 0.0,
+        "coupling": 1.0,
+        "feedback_gain": 1.0,
+        "control_rotation": 0.0,
+        "cooling_transmissivity": 1.0,
+        "displacement_provenance": "independent",
+        "gate_backend": "lumped",
+        "gate_ancilla_cutoff": 512,
+        "ancilla_loss_rate": 0.0,
+        "ancilla_dephasing_rate": 0.0,
+        "homodyne_radius": 60.0,
+        "homodyne_dy": 0.01,
+        "max_joint_dimension": 2000000,
+        "max_gate_scratch_mb": 512.0,
+        "idle_time": 1.0,
+        "detector_variance": 0.0,
+        "duration_model": "symmetric_lumped_noise_around_instantaneous_instrument",
+        "cooling_model": "explicit_passive_loss_not_GKP_stabilization"
+      },
+      "decoder": "nearest",
+      "resource": "binned",
+      "seed": 261130107,
+      "extension": null
+    },
+    "errors": {
+      "fidelity": 3.83026943495679e-15,
+      "energy": 6.750155989720952e-14,
+      "edge": 8.604228440844963e-16,
+      "syndromes": 0.0,
+      "corrections": 0.0,
+      "outcomes": 0.0,
+      "reported_outcomes": 0.0,
+      "log_outcome_density": 1.4654943925052066e-14,
+      "dq": 0.0,
+      "dp": 0.0,
+      "state_ids": 0.0,
+      "stage_energy": 1.1368683772161603e-13,
+      "stage_edge": 1.3877787807814457e-15,
+      "stage_norm_error": 9.992007221626409e-16,
+      "environment_loss_counts": 0.0
+    },
+    "max_array_error": 1.1368683772161603e-13,
+    "max_aligned_ket_error": 7.89387333080889e-15,
+    "loss_counts_identical": true,
+    "pass": true,
+    "first_divergence": null,
+    "diagnostic_cuda_vs_torch_cpu": {
+      "errors": {
+        "fidelity": 2.275957200481571e-15,
+        "energy": 4.263256414560601e-14,
+        "edge": 4.163336342344337e-16,
+        "syndromes": 0.0,
+        "corrections": 0.0,
+        "outcomes": 0.0,
+        "reported_outcomes": 0.0,
+        "log_outcome_density": 6.661338147750939e-15,
+        "dq": 0.0,
+        "dp": 0.0,
+        "state_ids": 0.0,
+        "stage_energy": 4.973799150320701e-14,
+        "stage_edge": 1.3322676295501878e-15,
+        "stage_norm_error": 1.1102230246251565e-15,
+        "environment_loss_counts": 0.0
+      },
+      "max_array_error": 4.973799150320701e-14,
+      "max_aligned_ket_error": 9.426281442117835e-15,
+      "loss_counts_identical": true,
+      "pass": true,
+      "first_divergence": null
+    },
+    "cuda_backend": "torch:cuda:complex128",
+    "cuda_stage_gates": {
+      "coverage": "every_recorded_primitive_stage",
+      "stage_checks_complete": true,
+      "valid_by_cycle": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid_through_cycle": 0,
+      "pass": false,
+      "instrument_pass": true,
+      "max_edge": 0.3448234440168407,
+      "max_mean_edge": 0.06563660016867377,
+      "max_norm_error": 8.881784197001252e-15,
+      "thresholds": {
+        "mean_edge": 0.0001,
+        "individual_edge": 0.01,
+        "norm": 1e-07,
+        "energy_limit": 1000.0,
+        "energy_jump": 1000.0
+      },
+      "continuous_gate_bound": false
+    },
+    "cuda": {
+      "seconds": 0.5858999170013703,
+      "peak_cuda_bytes": 9101824
+    },
+    "torch_cpu": {
+      "seconds": 0.04920295400370378
+    },
+    "seconds": 0.6811117219913285
+  },
+  {
+    "name": "A_N48_width_schedule",
+    "part": "A",
+    "cutoff": 48,
+    "case": {
+      "name": "width_schedule",
+      "params": [
+        0.05,
+        0.05,
+        0.9
+      ],
+      "physics": {
+        "cycle_time": 1.0,
+        "gate_duration": 0.0,
+        "feedback_delay": 0.0,
+        "loss_rate": 0.0,
+        "dephasing_rate": 0.01,
+        "detector_efficiency": 1.0,
+        "detector_std": 0.0,
+        "coupling": 1.0,
+        "feedback_gain": 1.0,
+        "control_rotation": 0.0,
+        "cooling_transmissivity": 1.0,
+        "displacement_provenance": "independent",
+        "gate_backend": "lumped",
+        "gate_ancilla_cutoff": 512,
+        "ancilla_loss_rate": 0.0,
+        "ancilla_dephasing_rate": 0.0,
+        "homodyne_radius": 60.0,
+        "homodyne_dy": 0.01,
+        "max_joint_dimension": 2000000,
+        "max_gate_scratch_mb": 512.0,
+        "idle_time": 1.0,
+        "detector_variance": 0.0,
+        "duration_model": "symmetric_lumped_noise_around_instantaneous_instrument",
+        "cooling_model": "explicit_passive_loss_not_GKP_stabilization"
+      },
+      "decoder": "nearest",
+      "extension": {
+        "schedule": {
+          "family": "ramp",
+          "target": "sigma_m",
+          "start": 0.04,
+          "end": 0.08
+        }
+      },
+      "seed": 261130108,
+      "resource": "smooth"
+    },
+    "errors": {
+      "fidelity": 8.881784197001252e-16,
+      "energy": 3.552713678800501e-14,
+      "edge": 2.220446049250313e-16,
+      "syndromes": 0.0,
+      "corrections": 0.0,
+      "outcomes": 0.0,
+      "reported_outcomes": 0.0,
+      "log_outcome_density": 3.552713678800501e-15,
+      "dq": 0.0,
+      "dp": 0.0,
+      "state_ids": 0.0,
+      "stage_energy": 3.552713678800501e-14,
+      "stage_edge": 3.885780586188048e-16,
+      "stage_norm_error": 9.992007221626409e-16,
+      "environment_loss_counts": 0.0
+    },
+    "max_array_error": 3.552713678800501e-14,
+    "max_aligned_ket_error": 2.291397677468798e-15,
+    "loss_counts_identical": true,
+    "pass": true,
+    "first_divergence": null,
+    "diagnostic_cuda_vs_torch_cpu": {
+      "errors": {
+        "fidelity": 6.661338147750939e-16,
+        "energy": 3.552713678800501e-14,
+        "edge": 1.942890293094024e-16,
+        "syndromes": 0.0,
+        "corrections": 0.0,
+        "outcomes": 0.0,
+        "reported_outcomes": 0.0,
+        "log_outcome_density": 4.440892098500626e-15,
+        "dq": 0.0,
+        "dp": 0.0,
+        "state_ids": 0.0,
+        "stage_energy": 3.552713678800501e-14,
+        "stage_edge": 3.3306690738754696e-16,
+        "stage_norm_error": 9.992007221626409e-16,
+        "environment_loss_counts": 0.0
+      },
+      "max_array_error": 3.552713678800501e-14,
+      "max_aligned_ket_error": 1.9744054775532892e-15,
+      "loss_counts_identical": true,
+      "pass": true,
+      "first_divergence": null
+    },
+    "cuda_backend": "torch:cuda:complex128",
+    "cuda_stage_gates": {
+      "coverage": "every_recorded_primitive_stage",
+      "stage_checks_complete": true,
+      "valid_by_cycle": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid_through_cycle": 0,
+      "pass": false,
+      "instrument_pass": true,
+      "max_edge": 0.42371711234700626,
+      "max_mean_edge": 0.09679271661517286,
+      "max_norm_error": 1.021405182655144e-14,
+      "thresholds": {
+        "mean_edge": 0.0001,
+        "individual_edge": 0.01,
+        "norm": 1e-07,
+        "energy_limit": 1000.0,
+        "energy_jump": 1000.0
+      },
+      "continuous_gate_bound": false
+    },
+    "cuda": {
+      "seconds": 0.6181521119870013,
+      "peak_cuda_bytes": 8780800
+    },
+    "torch_cpu": {
+      "seconds": 0.013545215988415293
+    },
+    "seconds": 0.6704321289871586
+  },
+  {
+    "name": "A_N96_off",
+    "part": "A",
+    "cutoff": 96,
+    "case": {
+      "name": "off",
+      "params": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "physics": {
+        "cycle_time": 1.0,
+        "gate_duration": 0.0,
+        "feedback_delay": 0.0,
+        "loss_rate": 0.0,
+        "dephasing_rate": 0.0,
+        "detector_efficiency": 1.0,
+        "detector_std": 0.0,
+        "coupling": 1.0,
+        "feedback_gain": 1.0,
+        "control_rotation": 0.0,
+        "cooling_transmissivity": 1.0,
+        "displacement_provenance": "independent",
+        "gate_backend": "lumped",
+        "gate_ancilla_cutoff": 512,
+        "ancilla_loss_rate": 0.0,
+        "ancilla_dephasing_rate": 0.0,
+        "homodyne_radius": 60.0,
+        "homodyne_dy": 0.01,
+        "max_joint_dimension": 2000000,
+        "max_gate_scratch_mb": 512.0,
+        "idle_time": 1.0,
+        "detector_variance": 0.0,
+        "duration_model": "symmetric_lumped_noise_around_instantaneous_instrument",
+        "cooling_model": "explicit_passive_loss_not_GKP_stabilization"
+      },
+      "decoder": "nearest",
+      "seed": 261130100,
+      "resource": "smooth",
+      "extension": null
+    },
+    "errors": {
+      "fidelity": 1.887379141862766e-15,
+      "energy": 5.684341886080802e-14,
+      "edge": 4.440892098500626e-16,
+      "syndromes": 0.0,
+      "corrections": 0.0,
+      "outcomes": 0.0,
+      "reported_outcomes": 0.0,
+      "log_outcome_density": 4.440892098500626e-15,
+      "dq": 0.0,
+      "dp": 0.0,
+      "state_ids": 0.0,
+      "stage_energy": 8.526512829121202e-14,
+      "stage_edge": 5.551115123125783e-16,
+      "stage_norm_error": 1.5543122344752192e-15,
+      "environment_loss_counts": 0.0
+    },
+    "max_array_error": 8.526512829121202e-14,
+    "max_aligned_ket_error": 3.2987565450301864e-15,
+    "loss_counts_identical": true,
+    "pass": true,
+    "first_divergence": null,
+    "diagnostic_cuda_vs_torch_cpu": {
+      "errors": {
+        "fidelity": 9.992007221626409e-16,
+        "energy": 6.394884621840902e-14,
+        "edge": 3.3306690738754696e-16,
+        "syndromes": 0.0,
+        "corrections": 0.0,
+        "outcomes": 0.0,
+        "reported_outcomes": 0.0,
+        "log_outcome_density": 4.440892098500626e-15,
+        "dq": 0.0,
+        "dp": 0.0,
+        "state_ids": 0.0,
+        "stage_energy": 8.526512829121202e-14,
+        "stage_edge": 5.551115123125783e-16,
+        "stage_norm_error": 1.3322676295501878e-15,
+        "environment_loss_counts": 0.0
+      },
+      "max_array_error": 8.526512829121202e-14,
+      "max_aligned_ket_error": 3.602706022223083e-15,
+      "loss_counts_identical": true,
+      "pass": true,
+      "first_divergence": null
+    },
+    "cuda_backend": "torch:cuda:complex128",
+    "cuda_stage_gates": {
+      "coverage": "every_recorded_primitive_stage",
+      "stage_checks_complete": true,
+      "valid_by_cycle": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid_through_cycle": 0,
+      "pass": false,
+      "instrument_pass": true,
+      "max_edge": 0.7226217435081259,
+      "max_mean_edge": 0.11521750633435611,
+      "max_norm_error": 2.1538326677728037e-14,
+      "thresholds": {
+        "mean_edge": 0.0001,
+        "individual_edge": 0.01,
+        "norm": 1e-07,
+        "energy_limit": 1000.0,
+        "energy_jump": 1000.0
+      },
+      "continuous_gate_bound": false
+    },
+    "cuda": {
+      "seconds": 0.6113930160063319,
+      "peak_cuda_bytes": 9142784
+    },
+    "torch_cpu": {
+      "seconds": 0.0164855779876234
+    },
+    "seconds": 0.6552342050126754
+  },
+  {
+    "name": "A_N96_loss",
+    "part": "A",
+    "cutoff": 96,
+    "case": {
+      "name": "loss",
+      "params": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "physics": {
+        "cycle_time": 1.0,
+        "gate_duration": 0.0,
+        "feedback_delay": 0.0,
+        "loss_rate": 0.1,
+        "dephasing_rate": 0.0,
+        "detector_efficiency": 1.0,
+        "detector_std": 0.0,
+        "coupling": 1.0,
+        "feedback_gain": 1.0,
+        "control_rotation": 0.0,
+        "cooling_transmissivity": 1.0,
+        "displacement_provenance": "independent",
+        "gate_backend": "lumped",
+        "gate_ancilla_cutoff": 512,
+        "ancilla_loss_rate": 0.0,
+        "ancilla_dephasing_rate": 0.0,
+        "homodyne_radius": 60.0,
+        "homodyne_dy": 0.01,
+        "max_joint_dimension": 2000000,
+        "max_gate_scratch_mb": 512.0,
+        "idle_time": 1.0,
+        "detector_variance": 0.0,
+        "duration_model": "symmetric_lumped_noise_around_instantaneous_instrument",
+        "cooling_model": "explicit_passive_loss_not_GKP_stabilization"
+      },
+      "decoder": "nearest",
+      "seed": 261130101,
+      "resource": "smooth",
+      "extension": null
+    },
+    "errors": {
+      "fidelity": 7.66053886991358e-15,
+      "energy": 2.984279490192421e-13,
+      "edge": 3.219646771412954e-15,
+      "syndromes": 0.0,
+      "corrections": 0.0,
+      "outcomes": 0.0,
+      "reported_outcomes": 0.0,
+      "log_outcome_density": 1.9539925233402755e-14,
+      "dq": 0.0,
+      "dp": 0.0,
+      "state_ids": 0.0,
+      "stage_energy": 3.126388037344441e-13,
+      "stage_edge": 3.552713678800501e-15,
+      "stage_norm_error": 1.7763568394002505e-15,
+      "environment_loss_counts": 0.0
+    },
+    "max_array_error": 3.126388037344441e-13,
+    "max_aligned_ket_error": 2.585419978032335e-14,
+    "loss_counts_identical": true,
+    "pass": true,
+    "first_divergence": null,
+    "diagnostic_cuda_vs_torch_cpu": {
+      "errors": {
+        "fidelity": 2.4313884239290928e-14,
+        "energy": 5.684341886080801e-13,
+        "edge": 2.7200464103316335e-15,
+        "syndromes": 0.0,
+        "corrections": 0.0,
+        "outcomes": 0.0,
+        "reported_outcomes": 0.0,
+        "log_outcome_density": 1.9984014443252818e-14,
+        "dq": 0.0,
+        "dp": 0.0,
+        "state_ids": 0.0,
+        "stage_energy": 5.968558980384842e-13,
+        "stage_edge": 1.63202784619898e-14,
+        "stage_norm_error": 1.7763568394002505e-15,
+        "environment_loss_counts": 0.0
+      },
+      "max_array_error": 5.968558980384842e-13,
+      "max_aligned_ket_error": 4.7365802774681884e-14,
+      "loss_counts_identical": true,
+      "pass": true,
+      "first_divergence": null
+    },
+    "cuda_backend": "torch:cuda:complex128",
+    "cuda_stage_gates": {
+      "coverage": "every_recorded_primitive_stage",
+      "stage_checks_complete": true,
+      "valid_by_cycle": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid_through_cycle": 0,
+      "pass": false,
+      "instrument_pass": true,
+      "max_edge": 0.6611198758919168,
+      "max_mean_edge": 0.11344822745466672,
+      "max_norm_error": 4.085620730620576e-14,
+      "thresholds": {
+        "mean_edge": 0.0001,
+        "individual_edge": 0.01,
+        "norm": 1e-07,
+        "energy_limit": 1000.0,
+        "energy_jump": 1000.0
+      },
+      "continuous_gate_bound": false
+    },
+    "cuda": {
+      "seconds": 0.6814131990104215,
+      "peak_cuda_bytes": 9181184
+    },
+    "torch_cpu": {
+      "seconds": 0.023992578993784264
+    },
+    "seconds": 0.7443718970025657
+  },
+  {
+    "name": "A_N96_dephasing",
+    "part": "A",
+    "cutoff": 96,
+    "case": {
+      "name": "dephasing",
+      "params": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "physics": {
+        "cycle_time": 1.0,
+        "gate_duration": 0.0,
+        "feedback_delay": 0.0,
+        "loss_rate": 0.0,
+        "dephasing_rate": 0.01,
+        "detector_efficiency": 1.0,
+        "detector_std": 0.0,
+        "coupling": 1.0,
+        "feedback_gain": 1.0,
+        "control_rotation": 0.0,
+        "cooling_transmissivity": 1.0,
+        "displacement_provenance": "independent",
+        "gate_backend": "lumped",
+        "gate_ancilla_cutoff": 512,
+        "ancilla_loss_rate": 0.0,
+        "ancilla_dephasing_rate": 0.0,
+        "homodyne_radius": 60.0,
+        "homodyne_dy": 0.01,
+        "max_joint_dimension": 2000000,
+        "max_gate_scratch_mb": 512.0,
+        "idle_time": 1.0,
+        "detector_variance": 0.0,
+        "duration_model": "symmetric_lumped_noise_around_instantaneous_instrument",
+        "cooling_model": "explicit_passive_loss_not_GKP_stabilization"
+      },
+      "decoder": "nearest",
+      "seed": 261130102,
+      "resource": "smooth",
+      "extension": null
+    },
+    "errors": {
+      "fidelity": 1.7208456881689926e-15,
+      "energy": 7.105427357601002e-14,
+      "edge": 2.0816681711721685e-16,
+      "syndromes": 0.0,
+      "corrections": 0.0,
+      "outcomes": 0.0,
+      "reported_outcomes": 0.0,
+      "log_outcome_density": 3.552713678800501e-15,
+      "dq": 0.0,
+      "dp": 0.0,
+      "state_ids": 0.0,
+      "stage_energy": 7.105427357601002e-14,
+      "stage_edge": 6.106226635438361e-16,
+      "stage_norm_error": 1.5543122344752192e-15,
+      "environment_loss_counts": 0.0
+    },
+    "max_array_error": 7.105427357601002e-14,
+    "max_aligned_ket_error": 4.006404596948144e-15,
+    "loss_counts_identical": true,
+    "pass": true,
+    "first_divergence": null,
+    "diagnostic_cuda_vs_torch_cpu": {
+      "errors": {
+        "fidelity": 1.2212453270876722e-15,
+        "energy": 6.394884621840902e-14,
+        "edge": 1.942890293094024e-16,
+        "syndromes": 0.0,
+        "corrections": 0.0,
+        "outcomes": 0.0,
+        "reported_outcomes": 0.0,
+        "log_outcome_density": 3.1086244689504383e-15,
+        "dq": 0.0,
+        "dp": 0.0,
+        "state_ids": 0.0,
+        "stage_energy": 8.526512829121202e-14,
+        "stage_edge": 3.885780586188048e-16,
+        "stage_norm_error": 1.5543122344752192e-15,
+        "environment_loss_counts": 0.0
+      },
+      "max_array_error": 8.526512829121202e-14,
+      "max_aligned_ket_error": 3.0110258479442193e-15,
+      "loss_counts_identical": true,
+      "pass": true,
+      "first_divergence": null
+    },
+    "cuda_backend": "torch:cuda:complex128",
+    "cuda_stage_gates": {
+      "coverage": "every_recorded_primitive_stage",
+      "stage_checks_complete": true,
+      "valid_by_cycle": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid_through_cycle": 0,
+      "pass": false,
+      "instrument_pass": true,
+      "max_edge": 0.6573584439705018,
+      "max_mean_edge": 0.09216475802337872,
+      "max_norm_error": 1.6209256159527285e-14,
+      "thresholds": {
+        "mean_edge": 0.0001,
+        "individual_edge": 0.01,
+        "norm": 1e-07,
+        "energy_limit": 1000.0,
+        "energy_jump": 1000.0
+      },
+      "continuous_gate_bound": false
+    },
+    "cuda": {
+      "seconds": 0.6747506810061168,
+      "peak_cuda_bytes": 9142784
+    },
+    "torch_cpu": {
+      "seconds": 0.0207504629943287
+    },
+    "seconds": 0.7324968229950173
+  },
+  {
+    "name": "A_N96_combined",
+    "part": "A",
+    "cutoff": 96,
+    "case": {
+      "name": "combined",
+      "params": [
+        0.05,
+        0.05,
+        0.9
+      ],
+      "physics": {
+        "cycle_time": 1.0,
+        "gate_duration": 0.0,
+        "feedback_delay": 0.0,
+        "loss_rate": 0.1,
+        "dephasing_rate": 0.01,
+        "detector_efficiency": 1.0,
+        "detector_std": 0.0,
+        "coupling": 1.0,
+        "feedback_gain": 1.0,
+        "control_rotation": 0.0,
+        "cooling_transmissivity": 1.0,
+        "displacement_provenance": "independent",
+        "gate_backend": "lumped",
+        "gate_ancilla_cutoff": 512,
+        "ancilla_loss_rate": 0.0,
+        "ancilla_dephasing_rate": 0.0,
+        "homodyne_radius": 60.0,
+        "homodyne_dy": 0.01,
+        "max_joint_dimension": 2000000,
+        "max_gate_scratch_mb": 512.0,
+        "idle_time": 1.0,
+        "detector_variance": 0.0,
+        "duration_model": "symmetric_lumped_noise_around_instantaneous_instrument",
+        "cooling_model": "explicit_passive_loss_not_GKP_stabilization"
+      },
+      "decoder": "nearest",
+      "seed": 261130103,
+      "resource": "smooth",
+      "extension": null
+    },
+    "errors": {
+      "fidelity": 6.050715484207103e-15,
+      "energy": 1.9895196601282805e-13,
+      "edge": 1.2906342661267445e-15,
+      "syndromes": 0.0,
+      "corrections": 0.0,
+      "outcomes": 0.0,
+      "reported_outcomes": 0.0,
+      "log_outcome_density": 1.554312234475219e-14,
+      "dq": 0.0,
+      "dp": 0.0,
+      "state_ids": 0.0,
+      "stage_energy": 2.1316282072803006e-13,
+      "stage_edge": 3.760880495917718e-15,
+      "stage_norm_error": 1.6653345369377348e-15,
+      "environment_loss_counts": 0.0
+    },
+    "max_array_error": 2.1316282072803006e-13,
+    "max_aligned_ket_error": 2.9023674541838636e-14,
+    "loss_counts_identical": true,
+    "pass": true,
+    "first_divergence": null,
+    "diagnostic_cuda_vs_torch_cpu": {
+      "errors": {
+        "fidelity": 5.551115123125783e-15,
+        "energy": 3.055333763768431e-13,
+        "edge": 1.2212453270876722e-15,
+        "syndromes": 0.0,
+        "corrections": 0.0,
+        "outcomes": 0.0,
+        "reported_outcomes": 0.0,
+        "log_outcome_density": 3.730349362740526e-14,
+        "dq": 0.0,
+        "dp": 0.0,
+        "state_ids": 0.0,
+        "stage_energy": 3.694822225952521e-13,
+        "stage_edge": 2.609024107869118e-15,
+        "stage_norm_error": 1.9984014443252818e-15,
+        "environment_loss_counts": 0.0
+      },
+      "max_array_error": 3.694822225952521e-13,
+      "max_aligned_ket_error": 3.916693088570091e-14,
+      "loss_counts_identical": true,
+      "pass": true,
+      "first_divergence": null
+    },
+    "cuda_backend": "torch:cuda:complex128",
+    "cuda_stage_gates": {
+      "coverage": "every_recorded_primitive_stage",
+      "stage_checks_complete": true,
+      "valid_by_cycle": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid_through_cycle": 0,
+      "pass": false,
+      "instrument_pass": true,
+      "max_edge": 0.2562852648725672,
+      "max_mean_edge": 0.07744388874793358,
+      "max_norm_error": 3.752553823233029e-14,
+      "thresholds": {
+        "mean_edge": 0.0001,
+        "individual_edge": 0.01,
+        "norm": 1e-07,
+        "energy_limit": 1000.0,
+        "energy_jump": 1000.0
+      },
+      "continuous_gate_bound": false
+    },
+    "cuda": {
+      "seconds": 0.6304159050050657,
+      "peak_cuda_bytes": 9181184
+    },
+    "torch_cpu": {
+      "seconds": 0.02025503700133413
+    },
+    "seconds": 0.6899605739890831
+  },
+  {
+    "name": "A_N96_bayes",
+    "part": "A",
+    "cutoff": 96,
+    "case": {
+      "name": "bayes",
+      "params": [
+        0.05,
+        0.05,
+        0.9
+      ],
+      "physics": {
+        "cycle_time": 1.0,
+        "gate_duration": 0.0,
+        "feedback_delay": 0.0,
+        "loss_rate": 0.1,
+        "dephasing_rate": 0.01,
+        "detector_efficiency": 1.0,
+        "detector_std": 0.0,
+        "coupling": 1.0,
+        "feedback_gain": 1.0,
+        "control_rotation": 0.0,
+        "cooling_transmissivity": 1.0,
+        "displacement_provenance": "independent",
+        "gate_backend": "lumped",
+        "gate_ancilla_cutoff": 512,
+        "ancilla_loss_rate": 0.0,
+        "ancilla_dephasing_rate": 0.0,
+        "homodyne_radius": 60.0,
+        "homodyne_dy": 0.01,
+        "max_joint_dimension": 2000000,
+        "max_gate_scratch_mb": 512.0,
+        "idle_time": 1.0,
+        "detector_variance": 0.0,
+        "duration_model": "symmetric_lumped_noise_around_instantaneous_instrument",
+        "cooling_model": "explicit_passive_loss_not_GKP_stabilization"
+      },
+      "decoder": "bayes_gaussian",
+      "seed": 261130104,
+      "resource": "smooth",
+      "extension": null
+    },
+    "errors": {
+      "fidelity": 1.0547118733938987e-14,
+      "energy": 1.7763568394002505e-13,
+      "edge": 1.1379786002407855e-15,
+      "syndromes": 0.0,
+      "corrections": 0.0,
+      "outcomes": 0.0,
+      "reported_outcomes": 0.0,
+      "log_outcome_density": 2.5757174171303632e-14,
+      "dq": 0.0,
+      "dp": 0.0,
+      "state_ids": 0.0,
+      "stage_energy": 2.7000623958883807e-13,
+      "stage_edge": 8.271161533457416e-15,
+      "stage_norm_error": 1.7763568394002505e-15,
+      "environment_loss_counts": 0.0
+    },
+    "max_array_error": 2.7000623958883807e-13,
+    "max_aligned_ket_error": 3.480107043729444e-14,
+    "loss_counts_identical": true,
+    "pass": true,
+    "first_divergence": null,
+    "diagnostic_cuda_vs_torch_cpu": {
+      "errors": {
+        "fidelity": 1.5987211554602254e-14,
+        "energy": 2.0605739337042905e-13,
+        "edge": 1.970645868709653e-15,
+        "syndromes": 0.0,
+        "corrections": 0.0,
+        "outcomes": 0.0,
+        "reported_outcomes": 0.0,
+        "log_outcome_density": 2.220446049250313e-14,
+        "dq": 0.0,
+        "dp": 0.0,
+        "state_ids": 0.0,
+        "stage_energy": 2.8421709430404007e-13,
+        "stage_edge": 1.149080830487037e-14,
+        "stage_norm_error": 1.3322676295501878e-15,
+        "environment_loss_counts": 0.0
+      },
+      "max_array_error": 2.8421709430404007e-13,
+      "max_aligned_ket_error": 3.652835970874484e-14,
+      "loss_counts_identical": true,
+      "pass": true,
+      "first_divergence": null
+    },
+    "cuda_backend": "torch:cuda:complex128",
+    "cuda_stage_gates": {
+      "coverage": "every_recorded_primitive_stage",
+      "stage_checks_complete": true,
+      "valid_by_cycle": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid_through_cycle": 0,
+      "pass": false,
+      "instrument_pass": true,
+      "max_edge": 0.4100749172948129,
+      "max_mean_edge": 0.09133310680071038,
+      "max_norm_error": 3.419486915845482e-14,
+      "thresholds": {
+        "mean_edge": 0.0001,
+        "individual_edge": 0.01,
+        "norm": 1e-07,
+        "energy_limit": 1000.0,
+        "energy_jump": 1000.0
+      },
+      "continuous_gate_bound": false
+    },
+    "cuda": {
+      "seconds": 0.6854461099865148,
+      "peak_cuda_bytes": 9181184
+    },
+    "torch_cpu": {
+      "seconds": 0.03664345100696664
+    },
+    "seconds": 0.7720241260103649
+  },
+  {
+    "name": "A_N96_lstm",
+    "part": "A",
+    "cutoff": 96,
+    "case": {
+      "name": "lstm",
+      "params": [
+        0.05,
+        0.05,
+        0.9
+      ],
+      "physics": {
+        "cycle_time": 1.0,
+        "gate_duration": 0.0,
+        "feedback_delay": 0.0,
+        "loss_rate": 0.1,
+        "dephasing_rate": 0.01,
+        "detector_efficiency": 1.0,
+        "detector_std": 0.0,
+        "coupling": 1.0,
+        "feedback_gain": 1.0,
+        "control_rotation": 0.0,
+        "cooling_transmissivity": 1.0,
+        "displacement_provenance": "independent",
+        "gate_backend": "lumped",
+        "gate_ancilla_cutoff": 512,
+        "ancilla_loss_rate": 0.0,
+        "ancilla_dephasing_rate": 0.0,
+        "homodyne_radius": 60.0,
+        "homodyne_dy": 0.01,
+        "max_joint_dimension": 2000000,
+        "max_gate_scratch_mb": 512.0,
+        "idle_time": 1.0,
+        "detector_variance": 0.0,
+        "duration_model": "symmetric_lumped_noise_around_instantaneous_instrument",
+        "cooling_model": "explicit_passive_loss_not_GKP_stabilization"
+      },
+      "decoder": "lstm_256x3_s0",
+      "seed": 261130105,
+      "resource": "smooth",
+      "extension": null
+    },
+    "errors": {
+      "fidelity": 9.825473767932635e-15,
+      "energy": 1.7053025658242404e-13,
+      "edge": 1.582067810090848e-15,
+      "syndromes": 0.0,
+      "corrections": 0.0,
+      "outcomes": 0.0,
+      "reported_outcomes": 0.0,
+      "log_outcome_density": 1.687538997430238e-14,
+      "dq": 0.0,
+      "dp": 0.0,
+      "state_ids": 0.0,
+      "stage_energy": 2.0605739337042905e-13,
+      "stage_edge": 3.885780586188048e-15,
+      "stage_norm_error": 2.4424906541753444e-15,
+      "environment_loss_counts": 0.0
+    },
+    "max_array_error": 2.0605739337042905e-13,
+    "max_aligned_ket_error": 2.2614961108182164e-14,
+    "loss_counts_identical": true,
+    "pass": true,
+    "first_divergence": null,
+    "diagnostic_cuda_vs_torch_cpu": {
+      "errors": {
+        "fidelity": 6.8833827526759706e-15,
+        "energy": 1.6342482922482304e-13,
+        "edge": 1.4710455076283324e-15,
+        "syndromes": 0.0,
+        "corrections": 0.0,
+        "outcomes": 0.0,
+        "reported_outcomes": 0.0,
+        "log_outcome_density": 4.085620730620576e-14,
+        "dq": 0.0,
+        "dp": 0.0,
+        "state_ids": 0.0,
+        "stage_energy": 2.7000623958883807e-13,
+        "stage_edge": 3.247402347028583e-15,
+        "stage_norm_error": 1.7763568394002505e-15,
+        "environment_loss_counts": 0.0
+      },
+      "max_array_error": 2.7000623958883807e-13,
+      "max_aligned_ket_error": 3.388171627822778e-14,
+      "loss_counts_identical": true,
+      "pass": true,
+      "first_divergence": null
+    },
+    "cuda_backend": "torch:cuda:complex128",
+    "cuda_stage_gates": {
+      "coverage": "every_recorded_primitive_stage",
+      "stage_checks_complete": true,
+      "valid_by_cycle": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid_through_cycle": 0,
+      "pass": false,
+      "instrument_pass": true,
+      "max_edge": 0.638358360337953,
+      "max_mean_edge": 0.1201381222213103,
+      "max_norm_error": 3.108624468950438e-14,
+      "thresholds": {
+        "mean_edge": 0.0001,
+        "individual_edge": 0.01,
+        "norm": 1e-07,
+        "energy_limit": 1000.0,
+        "energy_jump": 1000.0
+      },
+      "continuous_gate_bound": false
+    },
+    "cuda": {
+      "seconds": 0.6816734909953084,
+      "peak_cuda_bytes": 9181184
+    },
+    "torch_cpu": {
+      "seconds": 0.05186826499993913
+    },
+    "seconds": 0.8103943159949267
+  },
+  {
+    "name": "A_N96_all_switches",
+    "part": "A",
+    "cutoff": 96,
+    "case": {
+      "name": "all_switches",
+      "params": [
+        0.05,
+        0.05,
+        0.9
+      ],
+      "decoder": "nearest",
+      "physics": {
+        "cycle_time": 1.0,
+        "gate_duration": 0.1,
+        "feedback_delay": 0.05,
+        "loss_rate": 0.1,
+        "dephasing_rate": 0.01,
+        "detector_efficiency": 0.9,
+        "detector_std": 0.03,
+        "coupling": 0.8,
+        "feedback_gain": 0.95,
+        "control_rotation": 0.02,
+        "cooling_transmissivity": 0.97,
+        "displacement_provenance": "independent",
+        "gate_backend": "lumped",
+        "gate_ancilla_cutoff": 512,
+        "ancilla_loss_rate": 0.0,
+        "ancilla_dephasing_rate": 0.0,
+        "homodyne_radius": 60.0,
+        "homodyne_dy": 0.01,
+        "max_joint_dimension": 2000000,
+        "max_gate_scratch_mb": 512.0,
+        "idle_time": 0.7000000000000001,
+        "detector_variance": 0.05645555555555554,
+        "duration_model": "symmetric_lumped_noise_around_instantaneous_instrument",
+        "cooling_model": "explicit_passive_loss_not_GKP_stabilization"
+      },
+      "seed": 261130106,
+      "resource": "smooth",
+      "extension": null
+    },
+    "errors": {
+      "fidelity": 6.217248937900877e-15,
+      "energy": 3.126388037344441e-13,
+      "edge": 6.078471059822732e-15,
+      "syndromes": 0.0,
+      "corrections": 0.0,
+      "outcomes": 0.0,
+      "reported_outcomes": 0.0,
+      "log_outcome_density": 2.042810365310288e-14,
+      "dq": 0.0,
+      "dp": 0.0,
+      "state_ids": 0.0,
+      "stage_energy": 3.623767952376511e-13,
+      "stage_edge": 7.299716386910404e-15,
+      "stage_norm_error": 1.887379141862766e-15,
+      "environment_loss_counts": 0.0
+    },
+    "max_array_error": 3.623767952376511e-13,
+    "max_aligned_ket_error": 3.7907644765584865e-14,
+    "loss_counts_identical": true,
+    "pass": true,
+    "first_divergence": null,
+    "diagnostic_cuda_vs_torch_cpu": {
+      "errors": {
+        "fidelity": 7.105427357601002e-15,
+        "energy": 2.4868995751603507e-13,
+        "edge": 5.88418203051333e-15,
+        "syndromes": 0.0,
+        "corrections": 0.0,
+        "outcomes": 0.0,
+        "reported_outcomes": 0.0,
+        "log_outcome_density": 3.064215547965432e-14,
+        "dq": 0.0,
+        "dp": 0.0,
+        "state_ids": 0.0,
+        "stage_energy": 3.055333763768431e-13,
+        "stage_edge": 5.88418203051333e-15,
+        "stage_norm_error": 1.4432899320127035e-15,
+        "environment_loss_counts": 0.0
+      },
+      "max_array_error": 3.055333763768431e-13,
+      "max_aligned_ket_error": 4.3593910975840204e-14,
+      "loss_counts_identical": true,
+      "pass": true,
+      "first_divergence": null
+    },
+    "cuda_backend": "torch:cuda:complex128",
+    "cuda_stage_gates": {
+      "coverage": "every_recorded_primitive_stage",
+      "stage_checks_complete": true,
+      "valid_by_cycle": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid_through_cycle": 0,
+      "pass": false,
+      "instrument_pass": true,
+      "max_edge": 0.7310862766028737,
+      "max_mean_edge": 0.0713834713716934,
+      "max_norm_error": 3.4861002973229915e-14,
+      "thresholds": {
+        "mean_edge": 0.0001,
+        "individual_edge": 0.01,
+        "norm": 1e-07,
+        "energy_limit": 1000.0,
+        "energy_jump": 1000.0
+      },
+      "continuous_gate_bound": false
+    },
+    "cuda": {
+      "seconds": 0.9693302590021631,
+      "peak_cuda_bytes": 9181184
+    },
+    "torch_cpu": {
+      "seconds": 0.04500009000184946
+    },
+    "seconds": 1.0629730490036309
+  },
+  {
+    "name": "A_N96_binned",
+    "part": "A",
+    "cutoff": 96,
+    "case": {
+      "name": "binned",
+      "params": [
+        0.05,
+        0.05,
+        0.9
+      ],
+      "physics": {
+        "cycle_time": 1.0,
+        "gate_duration": 0.0,
+        "feedback_delay": 0.0,
+        "loss_rate": 0.1,
+        "dephasing_rate": 0.0,
+        "detector_efficiency": 1.0,
+        "detector_std": 0.0,
+        "coupling": 1.0,
+        "feedback_gain": 1.0,
+        "control_rotation": 0.0,
+        "cooling_transmissivity": 1.0,
+        "displacement_provenance": "independent",
+        "gate_backend": "lumped",
+        "gate_ancilla_cutoff": 512,
+        "ancilla_loss_rate": 0.0,
+        "ancilla_dephasing_rate": 0.0,
+        "homodyne_radius": 60.0,
+        "homodyne_dy": 0.01,
+        "max_joint_dimension": 2000000,
+        "max_gate_scratch_mb": 512.0,
+        "idle_time": 1.0,
+        "detector_variance": 0.0,
+        "duration_model": "symmetric_lumped_noise_around_instantaneous_instrument",
+        "cooling_model": "explicit_passive_loss_not_GKP_stabilization"
+      },
+      "decoder": "nearest",
+      "resource": "binned",
+      "seed": 261130107,
+      "extension": null
+    },
+    "errors": {
+      "fidelity": 1.4432899320127035e-14,
+      "energy": 2.1316282072803006e-13,
+      "edge": 1.7694179454963432e-15,
+      "syndromes": 0.0,
+      "corrections": 0.0,
+      "outcomes": 0.0,
+      "reported_outcomes": 0.0,
+      "log_outcome_density": 2.842170943040401e-14,
+      "dq": 0.0,
+      "dp": 0.0,
+      "state_ids": 0.0,
+      "stage_energy": 2.2737367544323206e-13,
+      "stage_edge": 4.3298697960381105e-15,
+      "stage_norm_error": 1.9984014443252818e-15,
+      "environment_loss_counts": 0.0
+    },
+    "max_array_error": 2.2737367544323206e-13,
+    "max_aligned_ket_error": 2.6073821707451428e-14,
+    "loss_counts_identical": true,
+    "pass": true,
+    "first_divergence": null,
+    "diagnostic_cuda_vs_torch_cpu": {
+      "errors": {
+        "fidelity": 1.1213252548714081e-14,
+        "energy": 2.2026824808563106e-13,
+        "edge": 1.6792123247455493e-15,
+        "syndromes": 0.0,
+        "corrections": 0.0,
+        "outcomes": 0.0,
+        "reported_outcomes": 0.0,
+        "log_outcome_density": 1.7763568394002505e-14,
+        "dq": 0.0,
+        "dp": 0.0,
+        "state_ids": 0.0,
+        "stage_energy": 2.2737367544323206e-13,
+        "stage_edge": 1.734723475976807e-15,
+        "stage_norm_error": 1.4432899320127035e-15,
+        "environment_loss_counts": 0.0
+      },
+      "max_array_error": 2.2737367544323206e-13,
+      "max_aligned_ket_error": 3.471721858406933e-14,
+      "loss_counts_identical": true,
+      "pass": true,
+      "first_divergence": null
+    },
+    "cuda_backend": "torch:cuda:complex128",
+    "cuda_stage_gates": {
+      "coverage": "every_recorded_primitive_stage",
+      "stage_checks_complete": true,
+      "valid_by_cycle": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid_through_cycle": 0,
+      "pass": false,
+      "instrument_pass": true,
+      "max_edge": 0.38929620675662735,
+      "max_mean_edge": 0.07164487808413446,
+      "max_norm_error": 4.085620730620576e-14,
+      "thresholds": {
+        "mean_edge": 0.0001,
+        "individual_edge": 0.01,
+        "norm": 1e-07,
+        "energy_limit": 1000.0,
+        "energy_jump": 1000.0
+      },
+      "continuous_gate_bound": false
+    },
+    "cuda": {
+      "seconds": 0.651165293995291,
+      "peak_cuda_bytes": 9521664
+    },
+    "torch_cpu": {
+      "seconds": 0.037056854998809285
+    },
+    "seconds": 0.74396569399687
+  },
+  {
+    "name": "A_N96_width_schedule",
+    "part": "A",
+    "cutoff": 96,
+    "case": {
+      "name": "width_schedule",
+      "params": [
+        0.05,
+        0.05,
+        0.9
+      ],
+      "physics": {
+        "cycle_time": 1.0,
+        "gate_duration": 0.0,
+        "feedback_delay": 0.0,
+        "loss_rate": 0.0,
+        "dephasing_rate": 0.01,
+        "detector_efficiency": 1.0,
+        "detector_std": 0.0,
+        "coupling": 1.0,
+        "feedback_gain": 1.0,
+        "control_rotation": 0.0,
+        "cooling_transmissivity": 1.0,
+        "displacement_provenance": "independent",
+        "gate_backend": "lumped",
+        "gate_ancilla_cutoff": 512,
+        "ancilla_loss_rate": 0.0,
+        "ancilla_dephasing_rate": 0.0,
+        "homodyne_radius": 60.0,
+        "homodyne_dy": 0.01,
+        "max_joint_dimension": 2000000,
+        "max_gate_scratch_mb": 512.0,
+        "idle_time": 1.0,
+        "detector_variance": 0.0,
+        "duration_model": "symmetric_lumped_noise_around_instantaneous_instrument",
+        "cooling_model": "explicit_passive_loss_not_GKP_stabilization"
+      },
+      "decoder": "nearest",
+      "extension": {
+        "schedule": {
+          "family": "ramp",
+          "target": "sigma_m",
+          "start": 0.04,
+          "end": 0.08
+        }
+      },
+      "seed": 261130108,
+      "resource": "smooth"
+    },
+    "errors": {
+      "fidelity": 8.881784197001252e-16,
+      "energy": 7.105427357601002e-14,
+      "edge": 6.661338147750939e-16,
+      "syndromes": 0.0,
+      "corrections": 0.0,
+      "outcomes": 0.0,
+      "reported_outcomes": 0.0,
+      "log_outcome_density": 3.1086244689504383e-15,
+      "dq": 0.0,
+      "dp": 0.0,
+      "state_ids": 0.0,
+      "stage_energy": 7.105427357601002e-14,
+      "stage_edge": 7.771561172376096e-16,
+      "stage_norm_error": 1.2212453270876722e-15,
+      "environment_loss_counts": 0.0
+    },
+    "max_array_error": 7.105427357601002e-14,
+    "max_aligned_ket_error": 4.294505286936637e-15,
+    "loss_counts_identical": true,
+    "pass": true,
+    "first_divergence": null,
+    "diagnostic_cuda_vs_torch_cpu": {
+      "errors": {
+        "fidelity": 1.2212453270876722e-15,
+        "energy": 1.0658141036401503e-13,
+        "edge": 3.885780586188048e-16,
+        "syndromes": 0.0,
+        "corrections": 0.0,
+        "outcomes": 0.0,
+        "reported_outcomes": 0.0,
+        "log_outcome_density": 4.440892098500626e-15,
+        "dq": 0.0,
+        "dp": 0.0,
+        "state_ids": 0.0,
+        "stage_energy": 1.0658141036401503e-13,
+        "stage_edge": 6.661338147750939e-16,
+        "stage_norm_error": 1.3322676295501878e-15,
+        "environment_loss_counts": 0.0
+      },
+      "max_array_error": 1.0658141036401503e-13,
+      "max_aligned_ket_error": 2.650490749200001e-15,
+      "loss_counts_identical": true,
+      "pass": true,
+      "first_divergence": null
+    },
+    "cuda_backend": "torch:cuda:complex128",
+    "cuda_stage_gates": {
+      "coverage": "every_recorded_primitive_stage",
+      "stage_checks_complete": true,
+      "valid_by_cycle": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid_through_cycle": 0,
+      "pass": false,
+      "instrument_pass": true,
+      "max_edge": 0.4939379934746422,
+      "max_mean_edge": 0.10548280981348208,
+      "max_norm_error": 1.8207657603852567e-14,
+      "thresholds": {
+        "mean_edge": 0.0001,
+        "individual_edge": 0.01,
+        "norm": 1e-07,
+        "energy_limit": 1000.0,
+        "energy_jump": 1000.0
+      },
+      "continuous_gate_bound": false
+    },
+    "cuda": {
+      "seconds": 0.6918379530106904,
+      "peak_cuda_bytes": 9218048
+    },
+    "torch_cpu": {
+      "seconds": 0.03296030899218749
+    },
+    "seconds": 0.7660266720049549
+  }
+]

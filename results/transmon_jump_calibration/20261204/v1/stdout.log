@@ -1,0 +1,48 @@
+study_v2 finished Fri Dec  4 10:23:51 PST 2026
+{"workers": 1, "fast": false, "cells": 8, "wall_seconds": 66.13978495300398, "cells_per_hour": 435.4413915990808, "errors": [], "gpu_peak_bytes": 1323618816}
+{"workers": 2, "fast": false, "cells": 8, "wall_seconds": 65.76343669400376, "cells_per_hour": 437.9333174755746, "errors": [], "gpu_peak_bytes": 1631888384}
+{"workers": 4, "fast": false, "cells": 8, "wall_seconds": 66.41363147601078, "cells_per_hour": 433.6459151522655, "errors": [], "gpu_peak_bytes": 2214921216}
+{"workers": 8, "fast": false, "cells": 8, "wall_seconds": 68.99021424300736, "cells_per_hour": 417.45050824971287, "errors": [], "gpu_peak_bytes": 2923739136}
+{"workers": 1, "fast": true, "cells": 8, "wall_seconds": 53.87512805601, "cells_per_hour": 534.5694950378357, "errors": [], "gpu_peak_bytes": 1826935296}
+{"workers": 2, "fast": true, "cells": 8, "wall_seconds": 53.630575193994446, "cells_per_hour": 537.0071064094242, "errors": [], "gpu_peak_bytes": 2135204864}
+{"workers": 4, "fast": true, "cells": 8, "wall_seconds": 53.854649393004365, "cells_per_hour": 534.772769382119, "errors": [], "gpu_peak_bytes": 2704547328}
+{"workers": 8, "fast": true, "cells": 8, "wall_seconds": 57.348686261000694, "cells_per_hour": 502.1911028428406, "errors": [], "gpu_peak_bytes": 3526581248}
+best workers=2 fast=1
+{"setup_seconds": 46.18543343299825}
+{"index": 0, "decoder": "nearest", "setting": "base", "seconds": 64.56079637400398, "gates_pass": true, "valid_through_cycle": 24, "max_edge": 3.9819629282300326e-24, "max_norm_error": 2.0827783941967937e-13, "final_mean_fidelity": 0.46015833618810476}
+{"index": 1, "decoder": "nearest", "setting": "flip_1.26e-3", "seconds": 68.47062629800348, "gates_pass": true, "valid_through_cycle": 24, "max_edge": 1.4017082684321874e-23, "max_norm_error": 4.940492459581947e-13, "final_mean_fidelity": 0.4709599174986218}
+{"index": 2, "decoder": "nearest", "setting": "flip_5e-3", "seconds": 75.97025305700663, "gates_pass": true, "valid_through_cycle": 24, "max_edge": 1.2558940483646042e-23, "max_norm_error": 4.940492459581947e-13, "final_mean_fidelity": 0.537193136991875}
+{"index": 3, "decoder": "nearest", "setting": "flip_2e-2", "seconds": 75.13990052400914, "gates_pass": true, "valid_through_cycle": 24, "max_edge": 3.327104655781966e-24, "max_norm_error": 5.497824417943775e-13, "final_mean_fidelity": 0.5090652793415305}
+{"index": 4, "decoder": "nearest", "setting": "misassign_1.1e-3", "seconds": 57.618084544999874, "gates_pass": true, "valid_through_cycle": 24, "max_edge": 1.9666668775262504e-24, "max_norm_error": 2.0317081350640365e-13, "final_mean_fidelity": 0.5296029173812083}
+{"index": 5, "decoder": "nearest", "setting": "misassign_1e-2", "seconds": 57.424694721004926, "gates_pass": true, "valid_through_cycle": 24, "max_edge": 4.939511792986061e-24, "max_norm_error": 2.078337502098293e-13, "final_mean_fidelity": 0.5140144377095165}
+{"index": 6, "decoder": "bayes_matched", "setting": "base", "seconds": 67.23431673599407, "gates_pass": true, "valid_through_cycle": 24, "max_edge": 5.0444961425445154e-24, "max_norm_error": 2.0605739337042905e-13, "final_mean_fidelity": 0.5061253104574788}
+{"index": 7, "decoder": "bayes_matched", "setting": "flip_1.26e-3", "seconds": 67.28447593199962, "gates_pass": true, "valid_through_cycle": 24, "max_edge": 4.228701169591046e-23, "max_norm_error": 4.940492459581947e-13, "final_mean_fidelity": 0.5253408544595464}
+{"index": 8, "decoder": "bayes_matched", "setting": "flip_5e-3", "seconds": 77.12445380499412, "gates_pass": true, "valid_through_cycle": 24, "max_edge": 1.084909897158284e-23, "max_norm_error": 4.940492459581947e-13, "final_mean_fidelity": 0.5001874170652947}
+{"index": 9, "decoder": "bayes_matched", "setting": "flip_2e-2", "seconds": 76.73925592200249, "gates_pass": true, "valid_through_cycle": 24, "max_edge": 4.1694710694863857e-23, "max_norm_error": 4.940492459581947e-13, "final_mean_fidelity": 0.5174318293216988}
+{"index": 10, "decoder": "bayes_matched", "setting": "misassign_1.1e-3", "seconds": 58.66515028299182, "gates_pass": true, "valid_through_cycle": 24, "max_edge": 3.068429950557253e-24, "max_norm_error": 2.149391775674303e-13, "final_mean_fidelity": 0.5298357607052621}
+{"index": 11, "decoder": "bayes_matched", "setting": "misassign_1e-2", "seconds": 58.05480577099661, "gates_pass": true, "valid_through_cycle": 24, "max_edge": 3.353930826935155e-24, "max_norm_error": 2.107203300738547e-13, "final_mean_fidelity": 0.5382843072466703}
+{"index": 12, "decoder": "lstm_256x3_s0", "setting": "base", "seconds": 67.02608957100892, "gates_pass": true, "valid_through_cycle": 24, "max_edge": 1.0701587599145771e-24, "max_norm_error": 1.98507876802978e-13, "final_mean_fidelity": 0.49369684267307434}
+{"index": 13, "decoder": "lstm_256x3_s0", "setting": "flip_1.26e-3", "seconds": 68.03068276100385, "gates_pass": true, "valid_through_cycle": 24, "max_edge": 6.903508235066833e-24, "max_norm_error": 4.940492459581947e-13, "final_mean_fidelity": 0.5091336736239038}
+{"index": 14, "decoder": "lstm_256x3_s0", "setting": "flip_5e-3", "seconds": 77.07692413100449, "gates_pass": true, "valid_through_cycle": 24, "max_edge": 4.335283559730035e-24, "max_norm_error": 4.940492459581947e-13, "final_mean_fidelity": 0.4976631216777884}
+{"index": 15, "decoder": "lstm_256x3_s0", "setting": "flip_2e-2", "seconds": 76.89600468800927, "gates_pass": true, "valid_through_cycle": 24, "max_edge": 1.8937231886163037e-23, "max_norm_error": 4.940492459581947e-13, "final_mean_fidelity": 0.5014603630450806}
+{"index": 16, "decoder": "lstm_256x3_s0", "setting": "misassign_1.1e-3", "seconds": 57.621915381998406, "gates_pass": true, "valid_through_cycle": 24, "max_edge": 2.2258108461970284e-24, "max_norm_error": 2.0317081350640365e-13, "final_mean_fidelity": 0.48456657466119274}
+{"index": 17, "decoder": "lstm_256x3_s0", "setting": "misassign_1e-2", "seconds": 56.55683390299964, "gates_pass": true, "valid_through_cycle": 24, "max_edge": 9.334111461669378e-24, "max_norm_error": 2.049471703458039e-13, "final_mean_fidelity": 0.49958750483577513}
+{"cells_wall_seconds": 604.6059285800002, "workers": 2}
+/home/babay/programs/QC/qkp/.claude/worktrees/agent-adb34547219123548/.venv/lib/python3.11/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/babay/programs/QC/qkp-jumps/experiments/transmon_jump_calibration.py", line 244, in <module>
+    main()
+  File "/home/babay/programs/QC/qkp-jumps/experiments/transmon_jump_calibration.py", line 234, in main
+    summary = analyse(raws, config)
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/babay/programs/QC/qkp-jumps/experiments/transmon_jump_calibration.py", line 107, in analyse
+    s = slope([rows[n]["delta_gamma"][a] for n in flips])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/babay/programs/QC/qkp-jumps/experiments/transmon_jump_calibration.py", line 104, in slope
+    return float(ps @ np.asarray(values) / (ps @ ps))
+                 ~~~^~~~~~~~~~~~~~~~~~~~
+numpy._core._exceptions._UFuncNoLoopError: ufunc 'matmul' did not contain a loop with signature matching types (dtype('float64'), dtype('<U3')) -> None
+calibration exit 1 Fri Dec  4 10:43:07 PST 2026

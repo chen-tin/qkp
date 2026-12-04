@@ -1,0 +1,17 @@
+{
+  "run_id": "cd5d70b8e57e37ff",
+  "pid": 93551,
+  "exit_code": 0,
+  "sampled_peak_rss_bytes": 2240446464,
+  "samples": 24,
+  "cap_bytes": 4294967296,
+  "action": "completed",
+  "charged_wall_s": 24.26237895898521,
+  "command": [
+    "/Users/christopherbabayan/programs/QUANTUM/qkp/.venv/bin/python",
+    "-m",
+    "experiments.spotcheck_open_system_native",
+    "--run",
+    "/Users/christopherbabayan/programs/QUANTUM/qkp/results/open_source_spotcheck/20261128/native/cd5d70b8e57e37ff"
+  ]
+}

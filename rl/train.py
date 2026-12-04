@@ -12,7 +12,7 @@ so run_continuous picks them up and defers DQN decoders that are not trained.
 import argparse
 import time
 
-from experiments.common import get_mode, is_complete, log, out_dir, torch_device, write_sidecar
+from experiments.common import get_mode, log, out_dir, torch_device, training_complete, write_sidecar
 from rl.dqn import save, train
 from rl.env import DecodingEnv
 from simulator.noise import L, NoiseModel
@@ -46,7 +46,7 @@ def train_one(point, point_noise, actions, seed=0, device=None):
     cfg = env_config(point_noise, actions, sizes, seed)
     config = dict(kind="dqn", point=point, actions=actions, env=cfg, gamma=GAMMA,
                   steps=sizes["steps"], batch_size=sizes["batch_size"])
-    if is_complete(path, config):
+    if training_complete(path, config):
         log(f"dqn {point}/{actions}: checkpoint up to date, skipping")
         return path
     env = DecodingEnv(batch=cfg["batch"], rounds=cfg["rounds"], window=WINDOW,
@@ -60,8 +60,10 @@ def train_one(point, point_noise, actions, seed=0, device=None):
     seconds = time.time() - t0
     path.parent.mkdir(parents=True, exist_ok=True)
     save(agent, path, cfg, extra=dict(history=hist, seconds=seconds))
-    write_sidecar(path, config, extra=dict(train_seconds=seconds))
-    log(f"dqn {point}/{actions}: trained in {seconds:.0f}s")
+    write_sidecar(path, config, extra=dict(train_seconds=seconds, steps_done=agent.steps_done,
+                                           stop_reason=agent.stop_reason))
+    log(f"dqn {point}/{actions}: trained in {seconds:.0f}s, {agent.steps_done}/{sizes['steps']} "
+        f"steps ({agent.stop_reason})")
     return path
 
 

@@ -185,6 +185,33 @@ def is_complete(path, config):
     return info.get("digest") == config_digest(config) and info.get("mode") == get_mode()
 
 
+def training_complete(path, config):
+    """is_complete for trained checkpoints: a run stopped by the wall-clock cap
+    is a resource interruption, not a finished model, so it must retrain even
+    when its config digest matches (lstm_hw_s0 stalled ~9.4 h in one epoch,
+    hit the cap after 25/40 epochs and would otherwise be reused forever)."""
+    if not is_complete(path, config):
+        return False
+    return json.loads(sidecar_path(path).read_text()).get("stop_reason") != "time_cap"
+
+
+def epoch_timing(cumulative_seconds, stall_factor=10.0, stall_min_s=300.0):
+    """Per-epoch wall-clock summary for checkpoint sidecars.
+
+    cumulative_seconds: elapsed training time recorded after each epoch.
+    An epoch is flagged as a stall when it takes more than stall_factor times
+    the median epoch and more than stall_min_s seconds (host suspension or
+    contention rather than training work)."""
+    secs = [float(s) for s in cumulative_seconds]
+    durations = [b - a for a, b in zip([0.0] + secs[:-1], secs)]
+    if not durations:
+        return dict(epochs=0, epoch_seconds_median=None, epoch_seconds_max=None, stall_epochs=[])
+    med = float(np.median(durations))
+    stalls = [i for i, d in enumerate(durations) if d > stall_factor * med and d > stall_min_s]
+    return dict(epochs=len(durations), epoch_seconds_median=med,
+                epoch_seconds_max=float(max(durations)), stall_epochs=stalls)
+
+
 def write_sidecar(path, config, extra=None):
     info = dict(
         mode=get_mode(), digest=config_digest(config), git=git_hash(),

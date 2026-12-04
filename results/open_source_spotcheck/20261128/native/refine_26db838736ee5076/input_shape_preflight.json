@@ -1,0 +1,66 @@
+{
+  "all_pass": true,
+  "jobs": [
+    {
+      "key": "coherent_q_ideal_Nd24_Na32",
+      "shape_pass": true,
+      "joint_dimension": 768,
+      "trajectories": 1
+    },
+    {
+      "key": "coherent_q_noisy_Nd24_Na32",
+      "shape_pass": true,
+      "joint_dimension": 768,
+      "trajectories": 1024
+    },
+    {
+      "key": "coherent_p_noisy_Nd24_Na32",
+      "shape_pass": true,
+      "joint_dimension": 768,
+      "trajectories": 1024
+    },
+    {
+      "key": "superposition_q_noisy_Nd24_Na32",
+      "shape_pass": true,
+      "joint_dimension": 768,
+      "trajectories": 1024
+    },
+    {
+      "key": "superposition_p_noisy_Nd24_Na32",
+      "shape_pass": true,
+      "joint_dimension": 768,
+      "trajectories": 1024
+    },
+    {
+      "key": "coherent_q_ideal_Nd32_Na40",
+      "shape_pass": true,
+      "joint_dimension": 1280,
+      "trajectories": 1
+    },
+    {
+      "key": "coherent_q_noisy_Nd32_Na40",
+      "shape_pass": true,
+      "joint_dimension": 1280,
+      "trajectories": 1024
+    },
+    {
+      "key": "coherent_p_noisy_Nd32_Na40",
+      "shape_pass": true,
+      "joint_dimension": 1280,
+      "trajectories": 1024
+    },
+    {
+      "key": "superposition_q_noisy_Nd32_Na40",
+      "shape_pass": true,
+      "joint_dimension": 1280,
+      "trajectories": 1024
+    },
+    {
+      "key": "superposition_p_noisy_Nd32_Na40",
+      "shape_pass": true,
+      "joint_dimension": 1280,
+      "trajectories": 1024
+    }
+  ],
+  "scope": "retained MC/density raw dimensions before remainingrefinementjobs; no scientific evolution"
+}

@@ -1,0 +1,21 @@
+{
+  "status": "readback_complete",
+  "sealed_files_verified": 18,
+  "source_files_verified": 5,
+  "external_source_files_verified": 3,
+  "sealed_mismatches": [],
+  "local_source_mismatches": [],
+  "external_source_mismatches": [],
+  "metric_replay_mismatches": [],
+  "scope": "No new evolution; recompute saved metric/SE summaries and seals only",
+  "gaussian_seed_coupling": {
+    "within_case_unique_seeds": 1024,
+    "seed_overlap_between_cutoffs": 1023,
+    "unique_integer_seeds_union": 1025,
+    "interpretation": "two cutoffs are coupled through overlapping seed integers, not2048 independent replicates. Per-case MC intervals use1024 independent paths; no cross-cutoff independence assumed"
+  },
+  "outcome_conditioning": "unnormalized projected path outer products averaged then normalized; no average of individually normalized conditional paths",
+  "result_sha256": "8d71b22275139346c7ebcf594368d969c7232b0d5b3b3d82308a9cbca9539a85",
+  "original_artifact_manifest_sha256": "29a27eb5b90b02cf90440e5b899b3628817bdb4b62574ae49af3536048d4a3fa",
+  "setup_failures": "../setup/failures.json"
+}

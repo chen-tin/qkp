@@ -1,0 +1,8 @@
+{
+  "command": "OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 .venv/bin/python -m pytest -q tests/test_torch_reference.py tests/test_quantum_channels.py tests/test_continuous_ancilla.py tests/test_qutip_reference.py tests/test_simulation_quality.py",
+  "passed": 46,
+  "skipped": 1,
+  "skip_reason": "CUDA unavailable",
+  "seconds": 3.93,
+  "scope": "Fresh post-update targeted regression; five suites, not full repository. Only existing Python changes in this validation are docstrings and grid status metadata; physics bodies unchanged."
+}

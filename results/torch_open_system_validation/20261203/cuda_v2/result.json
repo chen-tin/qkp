@@ -1,0 +1,19 @@
+{
+  "status": "complete",
+  "phase": "cuda",
+  "seconds": 201.81330000900198,
+  "process_peak_rss_bytes": 5473574912,
+  "max_sampled_rss_bytes": 5355704320,
+  "interruption_reason": null,
+  "summary": {
+    "smoke": false,
+    "part_a_checks": 18,
+    "part_a_pass": true,
+    "part_b_checks": 12,
+    "part_b_pass": true,
+    "max_array_error": 3.097966327914037e-12,
+    "max_aligned_ket_error": 2.400322993885359e-13,
+    "failures": []
+  },
+  "scope": "CUDA complex128 equivalence of the lumped backend; no convergence, eight-cycle, production-grid or hardware certificate"
+}

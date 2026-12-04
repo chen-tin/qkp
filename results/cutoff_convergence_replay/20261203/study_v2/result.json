@@ -1,0 +1,19 @@
+{
+  "status": "complete",
+  "phase": "study",
+  "smoke": false,
+  "seconds": 8580.306090077996,
+  "process_peak_rss_bytes": 6395797504,
+  "max_sampled_rss_bytes": 6337110016,
+  "interruption_reason": null,
+  "summary": {
+    "primary_comparison": "N6144-N5120",
+    "primary_counts": {
+      "equivalent": 6,
+      "support_violation": 50
+    },
+    "all_equivalent": false,
+    "cells": 56
+  },
+  "scope": "lumped complex128 model; cutoff convergence only; not hardware or decoder-superiority evidence"
+}

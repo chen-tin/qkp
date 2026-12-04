@@ -13,6 +13,7 @@ from quantum.continuous_ancilla import ContinuousAncilla
 from quantum.qutip_reference import Ancilla, CARDINAL, L
 from quantum.quality import Physics, Gates, stage_gates, event_masks
 from quantum.reference_noise import sample_noise
+from quantum.transmon_jumps import JumpStreams
 from simulator.sim import wrap, logical_flip
 
 
@@ -51,6 +52,11 @@ def simulate(osc, ancilla, params, name, per_state, rounds, seed, arm,
     phase_rng = np.random.default_rng(np.random.SeedSequence([seed, 7352]))
     detector_rng = np.random.default_rng(np.random.SeedSequence([seed, 7353]))
     gate_rng = np.random.default_rng(np.random.SeedSequence([seed, 7354]))
+    jumps = JumpStreams(seed, physical)
+    flip_on, misassign_on = bool(physical.ancilla_flip_probability), bool(physical.misassign_probability)
+    if (flip_on or misassign_on) and arm != "finite_ancilla":
+        raise ValueError("Transmon jump channels are defined for the finite_ancilla arm only")
+    flip_kicks, misassign_angles = np.zeros((2, b, rounds)), np.zeros((2, b, rounds))
     exact_gates = {}
     gate_diagnostics = []
     decq, decp = decoder(name, params, b), decoder(name, params, b)
@@ -152,6 +158,13 @@ def simulate(osc, ancilla, params, name, per_state, rounds, seed, arm,
                 s = wrap(residual+measurement[:, t])
                 records[a, :, t] = residual+measurement[:, t]
             log(axis+"_measurement")
+            if flip_on:
+                kick = jumps.flip_kicks(b, physical.ancilla_flip_length*L)
+                psi = osc.correct(psi, -kick, "p" if axis == "q" else "q")
+                conjugate = z if axis == "q" else x
+                conjugate += kick
+                flip_kicks[a, :, t] = kick
+                log(axis+"_ancilla_flip")
             dissipate(axis+"_gate_after", lumped_duration)
             dissipate(axis+"_feedback_delay", physical.feedback_delay)
             c = dec.decode(s);c = ((c+L) % (2*L)-L)*physical.feedback_gain
@@ -160,6 +173,11 @@ def simulate(osc, ancilla, params, name, per_state, rounds, seed, arm,
             if physical.control_rotation:
                 psi *= np.exp(-1j*physical.control_rotation*osc.number[:, None])
             log(axis+"_control_rotation")
+            if misassign_on:
+                theta = jumps.misassign_angles(b)
+                psi = psi*np.exp(-1j*osc.number[:, None]*theta[None, :])
+                misassign_angles[a, :, t] = theta
+                log(axis+"_misassignment")
             syndromes[a, :, t], corrections[a, :, t] = s, c
         dissipate("explicit_cooling", 0., cooling=True)
         if not stage_names:
@@ -180,6 +198,10 @@ def simulate(osc, ancilla, params, name, per_state, rounds, seed, arm,
               "max_inverse_cdf_residual":inverse_residual if physical.gate_backend=="lumped" else np.nan,
               "environment_loss_counts": np.array(private_loss), "schema": 2}
     result["gate_diagnostics"] = np.array(gate_diagnostics).reshape(-1, 3)
+    if flip_on:
+        result["ancilla_flip_kicks"] = flip_kicks
+    if misassign_on:
+        result["misassign_angles"] = misassign_angles
     result.update({"schedule_"+key: value for key, value in schedule.items()})
     if arm == "replayed_corrections":
         result["classical_fidelity"] = classical

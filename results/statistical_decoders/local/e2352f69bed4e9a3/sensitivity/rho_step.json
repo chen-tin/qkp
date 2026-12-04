@@ -1,0 +1,106 @@
+{
+  "nominal_grid": {
+    "episodes": 256,
+    "mean_absolute_probability_change": 0.001202505238764802,
+    "max_absolute_probability_change": 0.024244636297225952,
+    "terminal_decision_disagreements": 1,
+    "all_round_disagreement_fraction": 0.0016796875,
+    "refinement_s": 1.8049500829656608
+  },
+  "learned_markov_s0": {
+    "episodes": 256,
+    "mean_absolute_probability_change": 0.0009033162244200888,
+    "max_absolute_probability_change": 0.03401696502505136,
+    "terminal_decision_disagreements": 3,
+    "all_round_disagreement_fraction": 0.001953125
+  },
+  "discounted_likelihood_s0": {
+    "episodes": 256,
+    "mean_absolute_probability_change": 0.0006312954599540977,
+    "max_absolute_probability_change": 0.019820906699687946,
+    "terminal_decision_disagreements": 0,
+    "all_round_disagreement_fraction": 0.001640625
+  },
+  "change_point_s0": {
+    "episodes": 256,
+    "mean_absolute_probability_change": 0.0012479222174135258,
+    "max_absolute_probability_change": 0.402789463625705,
+    "terminal_decision_disagreements": 2,
+    "all_round_disagreement_fraction": 0.0027734375
+  },
+  "learned_markov_s1": {
+    "episodes": 256,
+    "mean_absolute_probability_change": 0.0007481448163158376,
+    "max_absolute_probability_change": 0.03281474896275982,
+    "terminal_decision_disagreements": 0,
+    "all_round_disagreement_fraction": 0.0011328125
+  },
+  "discounted_likelihood_s1": {
+    "episodes": 256,
+    "mean_absolute_probability_change": 0.0006312954599540977,
+    "max_absolute_probability_change": 0.019820906699687946,
+    "terminal_decision_disagreements": 0,
+    "all_round_disagreement_fraction": 0.001640625
+  },
+  "change_point_s1": {
+    "episodes": 256,
+    "mean_absolute_probability_change": 0.001211269628110526,
+    "max_absolute_probability_change": 0.3253627726762237,
+    "terminal_decision_disagreements": 3,
+    "all_round_disagreement_fraction": 0.0028515625
+  },
+  "learned_markov_s2": {
+    "episodes": 256,
+    "mean_absolute_probability_change": 0.000812094309520273,
+    "max_absolute_probability_change": 0.030114023783799515,
+    "terminal_decision_disagreements": 2,
+    "all_round_disagreement_fraction": 0.001484375
+  },
+  "discounted_likelihood_s2": {
+    "episodes": 256,
+    "mean_absolute_probability_change": 0.0006312954599540977,
+    "max_absolute_probability_change": 0.019820906699687946,
+    "terminal_decision_disagreements": 0,
+    "all_round_disagreement_fraction": 0.001640625
+  },
+  "change_point_s2": {
+    "episodes": 256,
+    "mean_absolute_probability_change": 0.0015390436111652707,
+    "max_absolute_probability_change": 0.402789463625705,
+    "terminal_decision_disagreements": 2,
+    "all_round_disagreement_fraction": 0.00234375
+  },
+  "model_average": {
+    "episodes": 256,
+    "mean_absolute_probability_change": 0.0012988885656944507,
+    "max_absolute_probability_change": 0.05300543052452039,
+    "terminal_decision_disagreements": 3,
+    "all_round_disagreement_fraction": 0.0020703125
+  },
+  "oracle_grid": {
+    "episodes": 256,
+    "terminal_disagreements": 2,
+    "all_round_disagreement_fraction": 0.0012109375
+  },
+  "gaussian_sum": {
+    "episodes": 256,
+    "mean_absolute_probability_change": 0.0007061051555357976,
+    "max_absolute_probability_change": 0.446791591898997,
+    "terminal_decision_disagreements": 0,
+    "all_round_disagreement_fraction": 0.001171875
+  },
+  "gaussian_sum_robust": {
+    "episodes": 256,
+    "mean_absolute_probability_change": 0.031600027697141375,
+    "max_absolute_probability_change": 0.9997289395729809,
+    "terminal_decision_disagreements": 25,
+    "all_round_disagreement_fraction": 0.0317578125
+  },
+  "particle": {
+    "episodes": 128,
+    "mean_absolute_probability_change": 0.08657605729317971,
+    "max_absolute_probability_change": 1.0000000000000007,
+    "terminal_decision_disagreements": 31,
+    "all_round_disagreement_fraction": 0.0909375
+  }
+}
