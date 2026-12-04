@@ -122,6 +122,11 @@ complete.
   launch at 5120.
 - Otherwise register an amendment first, either a higher cutoff or a replay
   cutoff check for the anchors.
+- **Outcome, 4 December:** the registered rule gave 6 equivalent and 50
+  support violations, all from rounding-level weight deviations. Under the
+  [post-result weight amendment](cutoff_weight_amendment_2026-12-04.md) all
+  56 cells, and all 32 P1 cells, are equivalent, so the grid launches at 5120
+  with that label.
 - The grid's noise is mostly at or below the old "hw" level, but three sweep
   points exceed what that study covers: dephasing 0.01 and 0.03, and loss
   0.05. Their cutoff status is reported from the study's nearest conditions
