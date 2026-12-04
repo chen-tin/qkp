@@ -116,3 +116,21 @@ def test_preconditions_are_enforced(tmp_path):
     with pytest.raises(SystemExit):
         hg.load_preconditions(write({**base, "calibration_decision": "explains",
                                      "cutoff_amendment": str(tmp_path/"missing.md")}))
+
+
+def test_analysis_reads_the_configured_gamma_cycle():
+    # Planted difference only at cycle 4; cycle 24 is saturated noise. The estimator must use gamma_cycle.
+    per_state, rounds, t = 64, 24, 4
+    rng = np.random.default_rng(1)
+    def fid(rate):
+        f = np.full((6*per_state, rounds+1), .5) + rng.normal(0, .01, (6*per_state, rounds+1))
+        f[:, 0] = 1
+        f[:, t] = np.clip((1+math.exp(-rate*t))/2 + rng.normal(0, .01, 6*per_state), 0, 1)
+        return f
+    config = {"per_state": per_state, "rounds": rounds, "bootstrap": 1000, "seed": 1, "gamma_cycle": t,
+              "conditions": {"c1": {}}, "decoders": ["nearest", "better"]}
+    fids = {("c1", "nearest"): fid(.2), ("c1", "better"): fid(.1)}
+    s = hg.analyse(fids, {k: True for k in fids}, config)
+    assert s["comparisons"]["c1|better"]["verdict"] == "better"
+    assert hg.make_config(False, None, gamma_cycle=4)["gamma_cycle"] == 4
+    assert hg.make_config(False, None)["gamma_cycle"] is None

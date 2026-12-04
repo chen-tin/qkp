@@ -11,7 +11,8 @@ study) and P2 (jump calibration):
     {"cutoff_study": "<path to study result.json>", "cutoff_decision": "<text>",
      "calibration": "<path to calibration summary.json>", "calibration_decision": "explains|shortfall",
      "stark_factor": null | k, "amendment": null | "<path to the registered amendment>",
-     "cutoff_amendment": null | "<path to a registered P1 amendment>"}
+     "cutoff_amendment": null | "<path to a registered P1 amendment>",
+     "gamma_cycle": null | t (decay estimator cycle; null = the last cycle, as registered)}
 Every referenced file must exist; its sha256 is frozen in the manifest. The
 condition `sivak_stark` is added only with both stark_factor and amendment.
 """
@@ -149,7 +150,8 @@ def holm(pvalues, m, alpha=.05):
 
 
 def analyse(fids, valid, config):
-    per_state, rounds, B = config["per_state"], config["rounds"], config["bootstrap"]
+    per_state, B = config["per_state"], config["bootstrap"]
+    rounds = config.get("gamma_cycle") or config["rounds"]  # estimator cycle; registered default is the last
     index = bootstrap_index(per_state, B, config["seed"] + 17)
     rows, pvalues, comparisons = {}, {}, {}
     for cond in config["conditions"]:
@@ -262,7 +264,7 @@ def load_preconditions(path):
     return {**pre, "sha256": {k: sha(p) for k, p in files.items()}}
 
 
-def make_config(smoke, stark_factor, workers=1, fast=False):
+def make_config(smoke, stark_factor, workers=1, fast=False, gamma_cycle=None):
     conds = conditions(stark_factor)
     if smoke:
         conds = {k: conds[k] for k in ("sivak", "campagne_ibarcq", "sweep_disp_drift", "sweep_misassign_0")}
@@ -270,7 +272,7 @@ def make_config(smoke, stark_factor, workers=1, fast=False):
             "cutoff": 96 if smoke else 5120, "per_state": 3 if smoke else 64, "rounds": 3 if smoke else 24,
             "seed": 261205001, "bootstrap": 200 if smoke else 5000, "decoders": list(DECODERS),
             "conditions": conds, "workers": workers, "threads": min(16, 2 * workers),
-            "skip_zero_displacement": fast, "max_seconds": 4 * 3600, "max_sampled_rss_bytes": 9 * 1024 ** 3}
+            "skip_zero_displacement": fast, "gamma_cycle": gamma_cycle, "max_seconds": 4 * 3600, "max_sampled_rss_bytes": 9 * 1024 ** 3}
 
 
 def run_cell(tosc, cond, dec, config):
@@ -349,7 +351,8 @@ def main():
     pre = load_preconditions(args.preconditions) if args.preconditions else None
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
-    config = make_config(args.smoke, pre.get("stark_factor") if pre else None, args.workers, args.fast)
+    config = make_config(args.smoke, pre.get("stark_factor") if pre else None, args.workers, args.fast,
+                         pre.get("gamma_cycle") if pre else None)
     freeze(out, config, pre)
     save(out / "status.json", {"status": "running", "pid": os.getpid()})
     print("RUN " + str(out), flush=True)

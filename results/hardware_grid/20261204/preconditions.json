@@ -1,0 +1,11 @@
+{
+ "cutoff_study": "results/cutoff_convergence_replay/20261203/study_v2/result.json",
+ "cutoff_decision": "P1 met under the 4 Dec post-result weight amendment: N6144-N5120 56/56 equivalent, all 32 P1 cells equivalent (registered rule: 6 equivalent, 50 support violation)",
+ "cutoff_amendment": "docs/cutoff_weight_amendment_2026-12-04.md",
+ "calibration": "results/transmon_jump_calibration/20261204/v1/amended_gamma_cycle_4/summary.json",
+ "calibration_decision": "shortfall",
+ "calibration_note": "registered cycle-24 estimator undefined; cycle-4 estimator under the 4 Dec post-result amendment; deciding decoder nearest; Z ratio 0.4556 [0.113, 0.858]",
+ "stark_factor": 2.1947125332204203,
+ "amendment": "docs/decay_estimator_amendment_2026-12-04.md",
+ "gamma_cycle": 4
+}

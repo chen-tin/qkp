@@ -138,6 +138,11 @@ complete.
   a single condition `sivak_stark` with flip p = 1.26e-3 × k, where k is the
   measured Z-axis shortfall factor.
 - No other level changes on the basis of the calibration.
+- **Outcome, 4 December:** the registered cycle-24 estimator was undefined (the
+  model saturates). Under the [decay-estimator amendment](decay_estimator_amendment_2026-12-04.md)
+  (cycle 4 for both calibration and grid, registered after the calibration and
+  before the grid) the nearest-decoder decision is "shortfall", k = 2.195, so
+  `sivak_stark` is added with flip p = 2.77e-3.
 
 **P3, runner.** `experiments/hardware_grid.py` passes a smoke run and tests
 for the configuration table (each condition's physics equals this table).

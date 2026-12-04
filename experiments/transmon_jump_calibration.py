@@ -76,7 +76,7 @@ def decay_rates(fidelity, axes, rounds, index=None):
 
 
 def analyse(raws, config):
-    rounds, per_state = config["rounds"], config["per_state"]
+    rounds, per_state = config.get("gamma_cycle") or config["rounds"], config["per_state"]
     axes = axis_labels(per_state)
     rng = np.random.default_rng(config["seed"] + 1)
     n_axis = 2 * per_state
@@ -140,7 +140,8 @@ def _f(x, spec):
 def report(summary, config):
     lines = ["# Transmon jump calibration", "",
              f"Protocol: `{PROTOCOL}`. Smoke: {config['smoke']}. Cutoff {config['cutoff']}, "
-             f"{config['per_state']} per state, {config['rounds']} cycles, seed {config['seed']}.", ""]
+             f"{config['per_state']} per state, {config['rounds']} cycles, seed {config['seed']}. "
+             f"Decay estimator at cycle {config.get('gamma_cycle') or config['rounds']}.", ""]
     for dec, s in summary.items():
         lines += [f"## {dec}: {s['decision']}", "",
                   "| axis | slope g (per round prob.) | dγ/dγ1 model [95% CI] | predicted | Sivak | ratio [95% CI] |",
@@ -192,19 +193,25 @@ def main():
     ap.add_argument("--fast", action="store_true", help="skip basis changes for exactly-zero displacements")
     ap.add_argument("--analyse-only", action="store_true",
                     help="re-run only the registered analysis on an existing run's saved arrays and manifest")
+    ap.add_argument("--gamma-cycle", type=int, help="with --analyse-only: estimator cycle (amendment); default the last")
+    ap.add_argument("--analysis-out", help="with --analyse-only: write summary/report here instead of --out")
     args = ap.parse_args()
     out = Path(args.out)
     if args.analyse_only:
         config = json.loads((out / "manifest.json").read_text())["config"]
+        if args.gamma_cycle:
+            config["gamma_cycle"] = args.gamma_cycle
+        dest = Path(args.analysis_out) if args.analysis_out else out
+        dest.mkdir(parents=True, exist_ok=True)
         raws = {(d, n): {"fidelity": np.load(out / f"{d}_{n}.npz")["fidelity"]}
                 for d in config["decoders"] for n in config["settings"]}
         summary = analyse(raws, config)
         runs = json.loads((out / "runs.json").read_text()) if (out / "runs.json").exists() else []
         for dec in summary:
             summary[dec]["all_gates_pass"] = all(r["gates_pass"] for r in runs if r["decoder"] == dec) if runs else None
-        save(out / "summary.json", clean(summary))
-        (out / "report.md").write_text(report(summary, config))
-        print((out / "report.md").read_text())
+        save(dest / "summary.json", clean(summary))
+        (dest / "report.md").write_text(report(summary, config))
+        print((dest / "report.md").read_text())
         return
     if out.exists():
         sys.exit(f"refusing to overwrite {out}")
