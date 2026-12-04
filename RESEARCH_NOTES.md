@@ -1459,6 +1459,45 @@ The inputs are the same tracked files listed in the dashboard entry above. The f
 
 **Decision / next step:** Publish as provisional metrics only. These numbers must not be used as decoder results. Before any decoder comparison under open-system noise, the next gate remains a registered noisy cutoff-convergence study, which likely needs cutoffs above 5120 or a smaller Delta·noise product. The stress-loss result that mismatched Bayes beats matched Bayes is a lead for checking the loss→σ mapping.
 
+### 2026-12-03 — Noisy cutoff convergence by record replay: registered, replay validated, study not yet run
+
+**Question / purpose / status:** Is the open-system grid converged in the Fock cutoff at 5120 levels under noise? Status: protocol registered, replay implemented, and validation phase complete with **12/12 passing**. **The study phase has not run.**
+
+**Diagnosis motivating the design:** In grid run `cd461e42e8cdf5a8`, trajectories that share a seed still decorrelate across cutoffs, because sampled outcomes and loss counts depend on the state. For nearest lattice at cycle 8:
+
+| Condition | Median paired \|ΔF\| | Trajectories with \|ΔF\| > 0.05 |
+| --- | --- | --- |
+| No noise | 7e-5 | 0/384 |
+| Stress loss | 0.06 | 195/384 |
+| Stress dephasing | 0.2 | 308/384 |
+
+So the earlier "inconclusive" outcomes reflect low precision, not demonstrated truncation bias. Brute force would need about 6,000 trajectories per cell.
+
+**Method:** [Registered protocol](docs/cutoff_convergence_replay_2026-12-03.md).
+- Sample once at 5120, then replay each trajectory's latent outcomes and loss counts at 4096 and 6144.
+- Reweight by the record likelihood ratio, so E_Nt[F] − E_Nr[F] = E_Nr[w F_Nt − F_Nr].
+- `quantum/torch_reference.py` gains an optional `replay=` argument and a per-stage `loss_log_probability` output. The default path is unchanged: the CUDA-equivalence smoke check reproduced its earlier numbers (1.07e-12).
+- The recorded outcome log-density equals the sampler's exact outcome law (inverse CDF of |g|² convolved with the eigenvalue mixture), checked in `quantum/continuous_ancilla.py`.
+- Runner: [experiments/cutoff_convergence_replay.py](experiments/cutoff_convergence_replay.py).
+- Decision: on N6144 − N5120 per cell. Every cycle's simultaneous interval (t, df=63, Bonferroni 448) must lie within ±0.01. A cell is a support violation if its mean weight differs from 1, and a gate failure if either cutoff fails its gates.
+
+**Pre-registration scans (not evidence):**
+- Small cutoffs (24–160 levels) put 37–65% of the probability at the truncation edge. Mean weight there was 0.68–0.88, a support violation, so cross-cutoff validation at small N is impossible.
+- At a fixed cutoff with changed physics, reweighting matched direct sampling, while unweighted replay missed by about 10 SE.
+- Measured N=6144 setup: 101 s, peak RSS 5.2 GB, 1.4 GB GPU memory.
+
+**Validation run** [`results/cutoff_convergence_replay/20261203/validate_v1`](results/cutoff_convergence_replay/20261203/validate_v1/result.json), 85 s:
+- V1 self-replay: 9/9 bit-exact, maximum array difference 0 and log w = 0. Covers N=96 on CPU and CUDA (nearest, Bayes matched, LSTM, all switches) and N=5120 on CUDA.
+- V2 reweighting identity at N=96 with 6×1000 trajectories: 3/3 pass, maximum |z| = 1.87 against a critical value of about 2.87. All mean-weight z are within ±1.78.
+- Power check: the unweighted estimate misses by 9.8–11.2 SE in the loss and sigma_m cases, and by 2.2 SE in the combined case.
+- Environment: WSL2 on an RTX 5080 Laptop GPU, Torch 2.11.0+cu128, complex128.
+
+**Checks also executed:**
+- Targeted pytest (`test_torch_reference`, `test_quantum_channels`, `test_continuous_ancilla`, `test_qutip_reference`, `test_simulation_quality`): **50 passed in 11.97 s**. This includes three new replay tests: loss log-probability against the binomial mixture, self-replay exactness, and rejection of a mismatched record. Not a full-repository count.
+- Smoke runs of both phases, in a scratch directory and not evidence.
+
+**Next step:** Launch `OMP_NUM_THREADS=2 python -m experiments.cutoff_convergence_replay --phase study --out results/cutoff_convergence_replay/20261203/study_v1`. That is 56 cells × 3 cutoffs, estimated at about 1 hour on the local GPU, with a 3-hour guard. Then append the outcome here.
+
 ### YYYY-MM-DD — Descriptive work item
 
 **Question / purpose:**

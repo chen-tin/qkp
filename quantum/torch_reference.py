@@ -172,12 +172,14 @@ def _require_normalized(psi, tolerance=1e-9):
         raise ValueError("Input kets must be finite and normalized")
 
 
-def pure_loss(psi, eta, uniforms, counts_from_auxiliary):
+def pure_loss(psi, eta, uniforms, counts_from_auxiliary, log_probability=False):
     """Torch port of channels.pure_loss with host-supplied randomness.
 
     uniforms: (b,) host uniforms for the auxiliary photon-number sampler.
     counts_from_auxiliary: host callable aux -> lost photon counts (binomial).
     Returns (kets, lost counts); counts are environmental diagnostics only.
+    With log_probability=True also returns log P(lost count | input ket), the
+    squared norm of the unnormalized Kraus output (used for replay weights).
     """
     eta = float(eta)
     if not np.isfinite(eta) or not 0 <= eta <= 1:
@@ -185,7 +187,8 @@ def pure_loss(psi, eta, uniforms, counts_from_auxiliary):
     _require_normalized(psi, 1e-9 if psi.dtype == torch.complex128 else 1e-4)
     n, b = psi.shape
     if eta == 1:
-        return psi.clone(), np.zeros(b, dtype=int)
+        lost = np.zeros(b, dtype=int)
+        return (psi.clone(), lost, np.zeros(b)) if log_probability else (psi.clone(), lost)
     probability = psi.real**2+psi.imag**2
     cdf = torch.cumsum(probability, 0);cdf[-1] = 1
     u = torch.as_tensor(uniforms, dtype=cdf.dtype, device=psi.device)
@@ -193,6 +196,12 @@ def pure_loss(psi, eta, uniforms, counts_from_auxiliary):
     lost = np.asarray(counts_from_auxiliary(aux))
     if eta == 0:
         out = torch.zeros_like(psi);out[0] = 1
+        if log_probability:
+            index = torch.as_tensor(lost, dtype=torch.int64, device=psi.device).clamp(max=n-1)
+            p = probability[index, torch.arange(b, device=psi.device)].detach().cpu().numpy()
+            p = np.where(np.asarray(lost) < n, p, 0.)
+            with np.errstate(divide="ignore"):
+                return out, lost, np.log(p)
         return out, lost
     real = probability.dtype
     k = torch.as_tensor(lost, dtype=torch.int64, device=psi.device)[None, :]
@@ -207,6 +216,8 @@ def pure_loss(psi, eta, uniforms, counts_from_auxiliary):
     norms = torch.linalg.vector_norm(out, dim=0)
     if not torch.isfinite(norms).all() or (norms <= 0).any():
         raise FloatingPointError("Invalid loss-trajectory normalization")
+    if log_probability:
+        return out/norms, lost, 2*torch.log(norms).detach().cpu().numpy()
     return out/norms, lost
 
 
@@ -216,13 +227,21 @@ def dephasing(psi, angles, number):
     return psi*torch.exp(-1j*number[:, None]*theta[None, :]).to(psi.dtype)
 
 
-def _measure(tosc, psi, resource, uniforms, axis, coupling):
+def _measure(tosc, psi, resource, uniforms, axis, coupling, forced=None):
+    """Sample (or, with forced latent outcomes, replay) one ancilla readout.
+
+    The returned log density is log p(outcome | input ket) for the sampler's
+    exact outcome law, so it is valid for replay reweighting either way.
+    """
     amp = tosc.to_basis(psi, axis)
-    cdf = torch.cumsum(amp.real**2+amp.imag**2, 0);cdf[-1] = 1.
-    u0 = torch.as_tensor(uniforms[0], dtype=tosc.real, device=tosc.device)
-    selected = (cdf < u0[None, :]).sum(0)
-    offset = torch.as_tensor(resource.sample(uniforms[1], uniforms[2]), dtype=tosc.real, device=tosc.device)
-    outcome = coupling*tosc.vals[selected]+offset
+    if forced is None:
+        cdf = torch.cumsum(amp.real**2+amp.imag**2, 0);cdf[-1] = 1.
+        u0 = torch.as_tensor(uniforms[0], dtype=tosc.real, device=tosc.device)
+        selected = (cdf < u0[None, :]).sum(0)
+        offset = torch.as_tensor(resource.sample(uniforms[1], uniforms[2]), dtype=tosc.real, device=tosc.device)
+        outcome = coupling*tosc.vals[selected]+offset
+    else:
+        outcome = torch.as_tensor(np.asarray(forced, dtype=float), dtype=tosc.real, device=tosc.device)
     amp = amp*resource.amplitude(outcome[None, :]-coupling*tosc.vals[:, None]).to(amp.dtype)
     norm = torch.linalg.vector_norm(amp, dim=0)
     if not torch.isfinite(norm).all() or (norm <= 0).any():
@@ -240,13 +259,22 @@ def initial_kets(tosc, per_state):
 
 
 def simulate(osc, ancilla, params, decoder, per_state, rounds, seed, physics=None,
-             noise_extension=None, device=None, dtype=torch.complex128, randomness=None):
+             noise_extension=None, device=None, dtype=torch.complex128, randomness=None, replay=None):
     """Finite-ancilla arm of reference_runner.simulate on a torch device.
 
     decoder: a name understood by experiments.qutip_reference.decoder, or a
     factory callable(trials) -> fresh decoder. Two independent decoders are
     built, one per quadrature, exactly as in the CPU runner.
     randomness: optional HostRandomness; by default it is built from seed.
+    replay: optional dict from an earlier run with the same seed and settings,
+    holding its latent "outcomes" (2, trajectories, rounds) and
+    "environment_loss_counts" (stages, trajectories). Those events are forced
+    instead of sampled; every other random input is regenerated from seed.
+    The output then records the log-probability of each forced event under
+    this run's states ("log_outcome_density", "loss_log_probability"), so
+    exp(sum of this run's log-probabilities minus the earlier run's) is the
+    likelihood ratio for importance reweighting (see
+    experiments/cutoff_convergence_replay.py).
     """
     physical = Physics(**physics) if isinstance(physics, dict) else physics or Physics()
     if physical.gate_backend != "lumped":
@@ -276,7 +304,12 @@ def simulate(osc, ancilla, params, decoder, per_state, rounds, seed, physics=Non
     outcomes = np.full((2, b, rounds), np.nan)
     records = np.empty_like(outcomes);syndromes = np.empty_like(outcomes);corrections = np.empty_like(outcomes)
     log_density = np.full_like(outcomes, np.nan)
-    stage_names, all_e, all_edge, all_norm, private_loss = [], [], [], [], []
+    stage_names, all_e, all_edge, all_norm, private_loss, loss_logp = [], [], [], [], [], []
+    if replay is not None:
+        forced_outcomes = np.asarray(replay["outcomes"], dtype=float)
+        forced_losses = np.asarray(replay["environment_loss_counts"])
+        if forced_outcomes.shape != (2, b, rounds) or forced_losses.ndim != 2 or forced_losses.shape[1] != b:
+            raise ValueError("Replay record shape does not match this run")
     norm_max = 0.
     arange_b = torch.arange(b, device=tosc.device)
     axes_t = torch.as_tensor(axes, device=tosc.device)
@@ -300,11 +333,21 @@ def simulate(osc, ancilla, params, decoder, per_state, rounds, seed, physics=Non
         def dissipate(label, duration, cooling=False):
             nonlocal psi
             eta = physical.cooling_transmissivity if cooling else math.exp(-physical.loss_rate*duration)
-            if eta != 1:
-                psi, lost = pure_loss(psi, eta, rand.loss_uniforms(b), lambda aux: rand.loss_counts(aux, eta))
+            if replay is not None:
+                stage = len(private_loss)
+                if stage >= len(forced_losses):
+                    raise ValueError("Replay record has fewer loss stages than this run")
+                forced = forced_losses[stage]
+                counts = lambda aux: forced.copy()
             else:
-                lost = np.zeros(b, dtype=int)
-            private_loss.append(lost)
+                counts = lambda aux: rand.loss_counts(aux, eta)
+            if eta != 1:
+                psi, lost, logp = pure_loss(psi, eta, rand.loss_uniforms(b), counts, log_probability=True)
+            else:
+                if replay is not None and np.any(forced != 0):
+                    raise ValueError("Replay record has losses at a lossless stage")
+                lost, logp = np.zeros(b, dtype=int), np.zeros(b)
+            private_loss.append(lost);loss_logp.append(logp)
             log(label+"_loss")
             if physical.dephasing_rate and duration:
                 psi = dephasing(psi, rand.dephasing_angles(physical.dephasing_rate*duration, b), tosc.number)
@@ -320,8 +363,9 @@ def simulate(osc, ancilla, params, decoder, per_state, rounds, seed, physics=Non
         for a, (axis, residual, uniforms, dec) in enumerate((("q", x, rand.uq, decq), ("p", z, rand.up, decp))):
             lumped = physical.gate_duration/2
             dissipate(axis+"_gate_before", lumped)
+            forced_y = forced_outcomes[a, :, t] if replay is not None else None
             if widths is None:
-                psi, y, lp = _measure(tosc, psi, base_resource, uniforms[:, :, t], axis, physical.coupling)
+                psi, y, lp = _measure(tosc, psi, base_resource, uniforms[:, :, t], axis, physical.coupling, forced_y)
                 y, lp = host(y), host(lp)
             else:
                 y, lp = np.empty(b), np.empty(b)
@@ -331,7 +375,8 @@ def simulate(osc, ancilla, params, decoder, per_state, rounds, seed, physics=Non
                     idx = np.flatnonzero(widths[:, t] == width)
                     tidx = torch.as_tensor(idx, device=tosc.device)
                     updated, yi, li = _measure(tosc, psi[:, tidx], resource_for(float(width)),
-                                               uniforms[:, idx, t], axis, physical.coupling)
+                                               uniforms[:, idx, t], axis, physical.coupling,
+                                               None if forced_y is None else forced_y[idx])
                     psi[:, tidx] = updated
                     y[idx], lp[idx] = host(yi), host(li)
             reported = y+rand.detector_noise(physical.detector_variance, b)
@@ -363,5 +408,6 @@ def simulate(osc, ancilla, params, decoder, per_state, rounds, seed, physics=Non
             "stage_norm_error": np.stack(all_norm, 1), "stage_names": np.array(stage_names),
             "max_norm_error": norm_max, "max_edge_weight": max(float(edge.max()), float(np.max(all_edge))),
             "max_inverse_cdf_residual": residual,
-            "environment_loss_counts": np.array(private_loss), "schema": 2,
+            "environment_loss_counts": np.array(private_loss), "loss_log_probability": np.array(loss_logp),
+            "replayed": replay is not None, "schema": 2,
             "backend": f"torch:{tosc.device.type}:{str(tosc.dtype).split('.')[-1]}"}
