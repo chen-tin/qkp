@@ -111,3 +111,8 @@ def test_preconditions_are_enforced(tmp_path):
     with pytest.raises(SystemExit):
         hg.load_preconditions(write({**base, "calibration": str(tmp_path/"missing.json"),
                                      "calibration_decision": "explains"}))
+    amended = hg.load_preconditions(write({**base, "calibration_decision": "explains", "cutoff_amendment": str(study)}))
+    assert "cutoff_amendment" in amended["sha256"]
+    with pytest.raises(SystemExit):
+        hg.load_preconditions(write({**base, "calibration_decision": "explains",
+                                     "cutoff_amendment": str(tmp_path/"missing.md")}))

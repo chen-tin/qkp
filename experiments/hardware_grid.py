@@ -10,7 +10,8 @@ A full run requires a preconditions file, written after reviewing P1 (cutoff
 study) and P2 (jump calibration):
     {"cutoff_study": "<path to study result.json>", "cutoff_decision": "<text>",
      "calibration": "<path to calibration summary.json>", "calibration_decision": "explains|shortfall",
-     "stark_factor": null | k, "amendment": null | "<path to the registered amendment>"}
+     "stark_factor": null | k, "amendment": null | "<path to the registered amendment>",
+     "cutoff_amendment": null | "<path to a registered P1 amendment>"}
 Every referenced file must exist; its sha256 is frozen in the manifest. The
 condition `sivak_stark` is added only with both stark_factor and amendment.
 """
@@ -250,7 +251,7 @@ def load_preconditions(path):
     missing = [k for k in required if not pre.get(k)]
     if missing:
         raise SystemExit(f"preconditions file lacks {missing}")
-    files = {k: pre[k] for k in ("cutoff_study", "calibration", "amendment") if pre.get(k)}
+    files = {k: pre[k] for k in ("cutoff_study", "cutoff_amendment", "calibration", "amendment") if pre.get(k)}
     for k, p in files.items():
         if not Path(p).is_file():
             raise SystemExit(f"precondition file {k} not found: {p}")

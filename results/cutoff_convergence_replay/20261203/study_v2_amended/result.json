@@ -1,0 +1,23 @@
+{
+ "amendment": "docs/cutoff_weight_amendment_2026-12-04.md",
+ "study": "results/cutoff_convergence_replay/20261203/study_v2",
+ "registered_after_result": true,
+ "weight_tolerance": 1e-06,
+ "summary": {
+  "primary_comparison": "N6144-N5120",
+  "primary_counts": {
+   "equivalent": 56
+  },
+  "secondary_counts_N4096": {
+   "equivalent": 55,
+   "gate_failure": 1
+  },
+  "all_equivalent": true,
+  "p1_cells": 32,
+  "p1_counts": {
+   "equivalent": 32
+  },
+  "p1_met": true,
+  "not_equivalent": []
+ }
+}
