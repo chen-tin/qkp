@@ -1,7 +1,7 @@
 """Figures for the 4 December 2026 results report.
 
 Reads only committed results (and the per-cell npz arrays where present) and writes PNGs:
-    python -m experiments.report_figures docs/figures/results_2026-12-04
+    python -m experiments.report_figures overview/figures   (normally run via experiments.build_overview)
 """
 import json
 import sys

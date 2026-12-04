@@ -1,6 +1,6 @@
 # Results report — 4 December 2026
 
-Four runs on one RTX 5080 Laptop GPU: the noisy cutoff study, the worker benchmark, the transmon-jump calibration and the hardware-anchored decoder grid. Every figure below is generated from committed results by `python -m experiments.report_figures docs/figures/results_2026-12-04`.
+Four runs on one RTX 5080 Laptop GPU: the noisy cutoff study, the worker benchmark, the transmon-jump calibration and the hardware-anchored decoder grid. Every figure below is generated from committed results by `python -m experiments.build_overview` and lives in [overview/figures](../overview/figures).
 
 **Scope.** Everything here is an effective lumped model (Steane-type homodyne rounds plus sBs-derived ancilla jumps). These are comparisons inside that model, not hardware predictions. Two amendments were made after results came in, and both are labelled wherever they apply:
 
@@ -19,27 +19,27 @@ Four runs on one RTX 5080 Laptop GPU: the noisy cutoff study, the worker benchma
 
 ## 1. Cutoff convergence by record replay
 
-![cutoff study](figures/results_2026-12-04/cutoff_study.png)
+![cutoff study](../overview/figures/cutoff_study.png)
 
 Each of the 56 noisy cells was replayed at 6144 Fock levels against 5120. The registered support test flagged 50 cells, but every flag (red) comes from a mean replay weight that differs from 1 by less than 1e-10. Those offsets are significant only because the weight spread is tiny. The largest |w − 1| is 4.9e-11, and the largest fidelity difference over cycles 1–8 is 7.6e-8, against an equivalence band of 0.01. Data: [`results/cutoff_convergence_replay/20261203`](../results/cutoff_convergence_replay/20261203).
 
 ## 2. Jump calibration (P2)
 
-![calibration decay](figures/results_2026-12-04/calibration_decay.png)
+![calibration decay](../overview/figures/calibration_decay.png)
 
 At the Sivak anchor with no added flips, the logical signal 2F − 1 for every decoder is near zero well before cycle 24, where the registered estimator reads γ. The dashed line is the hardware decay. This saturation is why the estimator was moved to cycle 4.
 
-![calibration flips](figures/results_2026-12-04/calibration_flips.png)
+![calibration flips](../overview/figures/calibration_flips.png)
 
 For nearest lattice, the added decay rises with ancilla flip probability at 0.41× (Y) and 0.46× (Z) of Sivak's measured sensitivity. Both confidence intervals exclude 1, so the registered decision is a **shortfall**. The Stark factor is k = 1/ratio_Z = 2.19, which gives the `sivak_stark` condition flip p = 2.77e-3. Data: [`results/transmon_jump_calibration/20261204/v1`](../results/transmon_jump_calibration/20261204/v1/amended_gamma_cycle_4/report.md).
 
 ## 3. Hardware-anchored decoder grid
 
-![grid gamma](figures/results_2026-12-04/grid_gamma.png)
+![grid gamma](../overview/figures/grid_gamma.png)
 
 The setup is 23 conditions × 4 decoders, 64 trajectories per cardinal state, 24 cycles, cutoff 5120, with γ read at cycle 4. The run took 3,625 s with 0 failed runs and 0 gate failures. Every condition sits far to the right of the hardware rate (dashed line). Only the lowest-dephasing sweeps and the `future` anchor come within a factor of 2–5.
 
-![grid vs nearest](figures/results_2026-12-04/grid_vs_nearest.png)
+![grid vs nearest](../overview/figures/grid_vs_nearest.png)
 
 Each decoder is compared with nearest lattice by a paired bootstrap Δγ̄. Holm correction is applied over all 69 comparisons: the registered 66 plus 3 for `sivak_stark`, which is slightly stricter than registered. All 21 rejections are "worse". The Bayes matched decoder's point estimate is below zero in several sweeps, at high loss and large σ_m, but none survives correction.
 
@@ -51,7 +51,7 @@ Data: [`results/hardware_grid/20261204/v1`](../results/hardware_grid/20261204/v1
 
 ## 4. Throughput
 
-![throughput](figures/results_2026-12-04/throughput.png)
+![throughput](../overview/figures/throughput.png)
 
 The benchmark ran 4-cycle cells at N = 5120. The grid ran at 2 workers with the fast path on, which gave about 96 of its 24-cycle cells per hour. Data: [`results/benchmark_workers/20261204/workers.json`](../results/benchmark_workers/20261204/workers.json).
 

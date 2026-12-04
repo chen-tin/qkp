@@ -6,6 +6,7 @@ Files are not moved. Run manifests, frozen protocols and the notebook link to th
 
 ## Start here
 
+- [Results overview](../overview/README.md): gallery, consolidated tables and a catalog of every visualization.
 - [Results report, 4 December 2026](results_report_2026-12-04.md): cutoff study, calibration, hardware grid and throughput, with figures.
 - [Sivak-anchor gap diagnosis, 4 December 2026](sivak_gap_diagnosis_2026-12-04.md): why model decay is 17× the hardware rate.
 - [Findings log](findings.md): historical findings (E0–E15 era).
