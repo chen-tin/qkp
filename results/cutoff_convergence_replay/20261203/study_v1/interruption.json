@@ -1,0 +1,8 @@
+{
+  "status": "interrupted",
+  "recorded": "2026-12-04",
+  "reason": "Process hung after a host sleep (WSL clock skew observed). Main thread busy-spinning in user space for >1.5 h of CPU on cell loss-off_deph-stress_low_disp-ar1_stress_bayes_matched at N=5120, after 29 reference cells completed in 20-37 s each. The same cell completed in 3-5 s at N=96 and N=1024 on CUDA in a fresh process. Stopped manually; status.json was left as written by the runner.",
+  "completed_reference_cells": 29,
+  "stdout": "interrupted_stdout.log",
+  "superseded_by": "../study_v2"
+}
