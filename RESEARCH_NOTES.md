@@ -1656,6 +1656,27 @@ Parameters with no citation are listed in the protocol.
 
 **Checks executed:** decision counts above were recomputed directly from `decisions.json`. No tests were rerun for this entry.
 
+### 2026-12-04 — Hardware-anchored decoder grid: complete, under two post-result amendments
+
+**Question / purpose / status:** Do the Bayes or LSTM decoders beat nearest lattice at hardware-anchored noise, and how do the anchors and sweeps compare? Status: **completed** under the [cutoff weight amendment](docs/cutoff_weight_amendment_2026-12-04.md) and the [decay-estimator amendment](docs/decay_estimator_amendment_2026-12-04.md), with `sivak_stark` (flip p = 2.77e-3) added under P2. [Preconditions](results/hardware_grid/20261204/preconditions.json).
+
+**Run** [`results/hardware_grid/20261204/v1`](results/hardware_grid/20261204/v1/report.md): 23 conditions × 4 decoders = 92 cells, 64 per cardinal state, 24 cycles, cutoff 5120, 2 workers with the zero-displacement fast path; 3,625 s, peak RSS 4.8 GB. 92/92 complete, 0 failed runs, 0 gate failures. γ is read at cycle 4. Holm used the actual family of 69 (66 registered plus 3 for `sivak_stark`), which is slightly more conservative than 66.
+
+**Registered comparisons (Δγ̄ vs nearest, Holm, 69 tests): 21 rejections, all "worse".**
+- Bayes matched: no detected difference in 23/23 conditions.
+- Bayes mismatched: worse in 2 (sweep_loss_0.03, sweep_dephasing_0.0001), no detected difference in 21.
+- LSTM 256×3: worse in 19/23; no detected difference at brock, sweep_loss_0.05, sweep_dephasing_0.03 and sweep_disp_white.
+- No decoder is better than nearest anywhere.
+
+**Descriptive (no decision):**
+- Model γ̄ at the Sivak anchor over hardware Γ: 18.0 (nearest), 18.4 (Bayes matched), 21.0 (Bayes mismatched), 32.4 (LSTM).
+- Jump-channel share at `sivak` (γ̄(sivak) − γ̄(sivak_nojump)): 1.3e-3 nearest, 2.5e-3 Bayes matched, 6.5e-3 Bayes mismatched, −0.8e-3 LSTM, all small next to γ̄ ≈ 0.1.
+- γ̄ falls most with dephasing: 8e-3 to 1.6e-2 at dephasing 1e-4, 0.5 at 3e-2. The `future` anchor gives 0.02–0.024 for nearest and the Bayes decoders.
+
+**Reading:** In this effective model, at these anchors, the decoders do not improve on nearest lattice and the frozen LSTM is worse. All rates carry the labels "cutoff validated under the 4 December post-result weight amendment" and "decay at cycle 4 under the 4 December estimator amendment; the model decays 13–36× faster than the hardware at the Sivak anchor". These are model comparisons, not hardware predictions.
+
+**Next step:** diagnose the 13–36× gap at the Sivak anchor before treating any rate as hardware-like.
+
 ### YYYY-MM-DD — Descriptive work item
 
 **Question / purpose:**
