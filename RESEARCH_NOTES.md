@@ -30,6 +30,7 @@ Question: how do syndrome-history decoders fail under correlated displacement no
 | Simulator accuracy source-directed repairs | Historical local fixes:121 tests passed in9.41s; original raw spot check/recovery passed.24November targeted work is complete locally:263 integrated tests pass; both full-spectrum measurement gains/audits and all four direct-CDF cutoff comparisons pass. Physical-model limits and one passive4096stage failure remain explicit | [repair summary](results/simulator_accuracy_actions/20261123/summary.json), [directed evidence](results/simulator_accuracy_actions/20261123/) |
 |24November local accuracy completion |263fresh integration tests pass; targeted runs complete: both measurement gains/audits pass; all four direct-CDF cutoff comparisons pass; four physics jobs observed/refined with one preserved stage failure; low-energy density controls pass; GKP lumping equivalence inconclusive;550full-grid jobs storage-blocked | [Local issue ledger](docs/simulator_accuracy_local_20261124.md), [completion summary](results/simulator_accuracy_completion/20261124/summary.json) |
 | E9–E15 and RL extensions | Audited 28 November (read-only). E9 interrupted (≈1/6 points partly logged); E10, E11, E13 not run in full mode; E12 1/16 points (LSTM-hw rows deferred); E14 complete for 5 non-learned decoders, bit-LSTM not run; E15 complete for NL/Bayes, DQN not run. Separate 16-schedule Bayes stress benchmark complete on dev streams. No raw cache survives locally | [E9–E15 audit](docs/e9_e15_audit_2026-11-28.md), [historical findings](docs/findings.md) |
+| Transmon jump channels (ancilla flip, readout misassignment) | 4 December: implemented in lumped torch/NumPy backends; 14 new tests pass; default path bit-identical to c369568; step 0 QuTiP ECD check rejects loss growth with ECD amplitude; calibration against Sivak Fig. S22 registered, not yet run | [protocol](docs/transmon_jumps_2026-12-04.md), [step 0](results/ecd_error_model/20261204/v1/result.json) |
 | Agentic/RL benchmark direction | Exploratory design only, 28 November; proposed controller-development benchmark and active binary sensing task; no implementation, training or evaluation launched | Dated brainstorming entry below; [existing RL environment](rl/env.py), [binary model](decoders/bayesian/binary_filter.py) |
 | Statistical/quant-finance decoder alternatives | 28 November: completed local exploratory200/200cells,0failed arms;42targeted checks pass. Gaussian-sum matches nominal Bayes on saved nominal outcomes; narrow switching gains depend on support/seed and model averaging is competitive. Readout mismatch harms adaptation; robust beam/particles under-resolved; Markov fits iteration-capped | [Audited report](results/statistical_decoders/local/e2352f69bed4e9a3/review/report.md), [completion/integrity receipt](results/statistical_decoders/local/e2352f69bed4e9a3/completion_receipt.json), dated outcome below |
 
@@ -1497,6 +1498,64 @@ So the earlier "inconclusive" outcomes reflect low precision, not demonstrated t
 - Smoke runs of both phases, in a scratch directory and not evidence.
 
 **Next step:** Launch `OMP_NUM_THREADS=2 python -m experiments.cutoff_convergence_replay --phase study --out results/cutoff_convergence_replay/20261203/study_v1`. That is 56 cells × 3 cutoffs, estimated at about 1 hour on the local GPU, with a 3-hour guard. Then append the outcome here.
+
+### 2026-12-04 — Hardware-anchored noise parameters (literature) and transmon jump channels: implemented, calibration registered
+
+**Question / purpose / status:** The user asked two things:
+1. what each noise parameter means physically, with realistic ranges taken from superconducting-cavity GKP hardware;
+2. to add the dominant hardware errors our model lacked.
+
+Status:
+- literature mapping complete;
+- jump channels implemented and checked;
+- calibration registered in [docs/transmon_jumps_2026-12-04.md](docs/transmon_jumps_2026-12-04.md) but **not yet run** (it waits for memory freed by the convergence study).
+
+**Literature (read in full text where cited):**
+- Sivak et al. 2023, [arXiv:2211.09116](https://arxiv.org/abs/2211.09116):
+  - Table S1: cavity T1 = 606 µs and T2 = 980 µs; transmon T1 = 280 µs, T2E = 238 µs, n_th = 4.3%; χ/2π = 46.5 kHz; K/2π = −4.8 Hz.
+  - Table S2: sBs β ∈ {0.2i, √(2π), 0.2i}.
+  - Table S3: cycle 2 × 4.924 µs; SBS 1.546 µs; reset 2.332 µs; virtual rotation 0.448 µs; idle 0.452 µs.
+  - Sec. S2: cavity Tφ = 5.1 ms.
+  - Readout: F(g) = 0.9997, F(e) = 0.9914.
+  - Fig. S22: dγ_Z/dγ1 = 0.17, dγ_Y/dγ1 = 0.25.
+  - Misread rotations of 0–0.6 rad.
+- Brock et al. 2025, [arXiv:2409.15065](https://arxiv.org/abs/2409.15065), Table S I and Eqs. S2–S3: T1,c = 631 µs; κφ,c = (5.6 ms)⁻¹; n_th = 2.2%. Cavity dephasing from transmon thermal population is the dominant error.
+- Campagne-Ibarcq et al. 2020, [arXiv:1907.12487](https://arxiv.org/abs/1907.12487), Table 1 and Sec. VI: T_s = 245 µs; transmon T1 = 50 µs; bit flips and the finite correction rate are about half each.
+- Lachance-Quirion et al. 2024, [arXiv:2310.11400](https://arxiv.org/abs/2310.11400), Tables SI–SII.
+- Noh, Albert & Jiang, [arXiv:1801.07271](https://arxiv.org/abs/1801.07271), Eq. 6.
+- de Neeve 2022 and Flühmann 2019 (trapped ions): some heating and drift values come from a summarized part of the supplement and are **unverified**.
+
+**Parameter mapping (derived; units per cycle_time = 1 ≙ 9.848 µs):**
+
+| Parameter | Mapping / anchor | Realistic range |
+| --- | --- | --- |
+| loss_rate | t/T1 → 0.0163 | 0.001–0.05; the grid's "stress" value 0.1 is outside it |
+| dephasing_rate | the D[n] rate, 2t/Tφ → 0.0039 | 1e-4–0.03; the grid's "stress_low" 0.001 is *better* than hardware |
+| stage split | gate 0.162, feedback 0.287, idle 0.102 | — |
+| σm | 0.10 L (docs/hardware.md) | — |
+| σq | no measured white Gaussian source | — |
+| ρ | — | either 0 or quasi-static (≥ 0.99, from week-scale retraining) |
+
+Parameters with no citation are listed in the protocol.
+
+**Step 0:** [experiments/ecd_error_model.py](experiments/ecd_error_model.py), evidence [results/ecd_error_model/20261204/v1/result.json](results/ecd_error_model/20261204/v1/result.json). QuTiP ECD with χ, T1 and β from Sivak; α0 = 12 gives a 0.716 µs gate, matching Sivak's 0.708 µs.
+- Loss inside the gate damages the stabilizers by 2.075 per κt against 2.059 for our lumped model, flat in α0 from 2 to 12. **The "loss grows with ECD amplitude" hypothesis is rejected, and no multiplier is added.** This corrects a statement made in conversation earlier the same day.
+- Transmon decay at gate fraction f gives a displacement error of exactly (1 − f)β, with the sign set by the branch. That fixes the flip law.
+
+**Implementation:** [quantum/transmon_jumps.py](quantum/transmon_jumps.py) defines the channels; they are wired into the torch and NumPy runners.
+- `ancilla_flip_probability`: a kick on the conjugate quadrature of J(1 − f)s(f), with J = 2L.
+- `misassign_probability` and `misassign_angle`: a rotation exp(−iθn), θ = ±u·angle.
+- Separate seed streams, 7355 and 7356.
+
+**Checks actually executed:**
+- `tests/test_transmon_jumps.py`: 14 passed, including torch against NumPy, CPU against CUDA, and self-replay with jumps.
+- The 172 other tests touching these modules pass. 8 fail identically at base c369568, because untracked EC2 result files are missing.
+- Default-path bit identity against c369568: 138/138 arrays identical, over both backends and three decoders with loss, dephasing, stage timing and control rotation.
+- Calibration runner smoke at N=96, in scratch and not evidence.
+
+**Pre-registered prediction:** the flip channel alone gives dγ/dγ1 ≈ 0.036 (Z) and 0.072 (Y). That is a factor of 3.5–4.7 below Sivak's Fig. S22.
+
+**Limits / next step:** This is an effective model, a Steane/homodyne extraction with sBs-derived jumps, not a transmon sBs simulation. Run `python -m experiments.transmon_jump_calibration --out results/transmon_jump_calibration/20261204/v1` once memory is free, then append the outcome here.
 
 ### YYYY-MM-DD — Descriptive work item
 
