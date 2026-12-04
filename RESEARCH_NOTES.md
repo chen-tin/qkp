@@ -1403,6 +1403,8 @@ The inputs are the same tracked files listed in the dashboard entry above. The f
 
 **Interpretation and limits:** These are presentation-only figures. The scope caveats are in [writeup/figures/README.md](writeup/figures/README.md): classical displacement only, matched Bayes is an oracle, no paired significance test, Bayes memory is an implementation choice, and statistical results are exploratory.
 
+**Publication:** On 2026-12-03 the branch `results-figures` (commit 04b58bd) was pushed as the `babayChris` account and opened as [PR #2](https://github.com/chen-tin/qkp/pull/2), based on `open-system-gpu`. The branch includes the previously unpushed commit 64896b6. Correction to the earlier 2026-12-03 publication entry: at the time of this push, `origin/main` was still at d013860, not fast-forwarded.
+
 **Decision / next step:** Rerun `make_notebooks.py` after new completed runs. If the CPU Pareto benchmark completes and is reviewed, a cost-axis panel from its results can be added.
 
 ### YYYY-MM-DD — Descriptive work item
