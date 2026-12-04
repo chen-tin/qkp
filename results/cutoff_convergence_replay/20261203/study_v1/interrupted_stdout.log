@@ -1,0 +1,31 @@
+RUN /home/babay/programs/QC/qkp-cuda/results/cutoff_convergence_replay/20261203/study_v1
+{"cutoff": 5120, "setup_seconds": 59.01438251401123}
+{"cell": "loss-off_deph-off_disp-off_nearest", "N": 5120, "ok": true, "gates": true, "final_diff": null, "mean_w": null, "s": 37.7, "error": null}
+{"cell": "loss-off_deph-off_disp-off_bayes_matched", "N": 5120, "ok": true, "gates": true, "final_diff": null, "mean_w": null, "s": 34.6, "error": null}
+{"cell": "loss-off_deph-off_disp-off_bayes_mismatched", "N": 5120, "ok": true, "gates": true, "final_diff": null, "mean_w": null, "s": 34.2, "error": null}
+{"cell": "loss-off_deph-off_disp-off_lstm_256x3_s0", "N": 5120, "ok": true, "gates": true, "final_diff": null, "mean_w": null, "s": 34.3, "error": null}
+{"cell": "loss-off_deph-off_disp-ar1_stress_nearest", "N": 5120, "ok": true, "gates": true, "final_diff": null, "mean_w": null, "s": 34.0, "error": null}
+{"cell": "loss-off_deph-off_disp-ar1_stress_bayes_matched", "N": 5120, "ok": true, "gates": true, "final_diff": null, "mean_w": null, "s": 33.9, "error": null}
+{"cell": "loss-off_deph-off_disp-ar1_stress_bayes_mismatched", "N": 5120, "ok": true, "gates": true, "final_diff": null, "mean_w": null, "s": 34.3, "error": null}
+{"cell": "loss-off_deph-off_disp-ar1_stress_lstm_256x3_s0", "N": 5120, "ok": true, "gates": true, "final_diff": null, "mean_w": null, "s": 33.3, "error": null}
+{"cell": "loss-hw_sivak_deph-off_disp-off_nearest", "N": 5120, "ok": true, "gates": true, "final_diff": null, "mean_w": null, "s": 33.7, "error": null}
+{"cell": "loss-hw_sivak_deph-off_disp-off_bayes_matched", "N": 5120, "ok": true, "gates": true, "final_diff": null, "mean_w": null, "s": 33.7, "error": null}
+{"cell": "loss-hw_sivak_deph-off_disp-off_bayes_mismatched", "N": 5120, "ok": true, "gates": true, "final_diff": null, "mean_w": null, "s": 34.9, "error": null}
+{"cell": "loss-hw_sivak_deph-off_disp-off_lstm_256x3_s0", "N": 5120, "ok": true, "gates": true, "final_diff": null, "mean_w": null, "s": 34.7, "error": null}
+{"cell": "loss-hw_sivak_deph-off_disp-ar1_stress_nearest", "N": 5120, "ok": true, "gates": true, "final_diff": null, "mean_w": null, "s": 34.6, "error": null}
+{"cell": "loss-hw_sivak_deph-off_disp-ar1_stress_bayes_matched", "N": 5120, "ok": true, "gates": true, "final_diff": null, "mean_w": null, "s": 35.0, "error": null}
+{"cell": "loss-hw_sivak_deph-off_disp-ar1_stress_bayes_mismatched", "N": 5120, "ok": true, "gates": true, "final_diff": null, "mean_w": null, "s": 35.2, "error": null}
+{"cell": "loss-hw_sivak_deph-off_disp-ar1_stress_lstm_256x3_s0", "N": 5120, "ok": true, "gates": true, "final_diff": null, "mean_w": null, "s": 34.6, "error": null}
+{"cell": "loss-stress_deph-off_disp-off_nearest", "N": 5120, "ok": true, "gates": true, "final_diff": null, "mean_w": null, "s": 34.6, "error": null}
+{"cell": "loss-stress_deph-off_disp-off_bayes_matched", "N": 5120, "ok": true, "gates": true, "final_diff": null, "mean_w": null, "s": 23.0, "error": null}
+{"cell": "loss-stress_deph-off_disp-off_bayes_mismatched", "N": 5120, "ok": true, "gates": true, "final_diff": null, "mean_w": null, "s": 20.3, "error": null}
+{"cell": "loss-stress_deph-off_disp-off_lstm_256x3_s0", "N": 5120, "ok": true, "gates": true, "final_diff": null, "mean_w": null, "s": 20.6, "error": null}
+{"cell": "loss-stress_deph-off_disp-ar1_stress_nearest", "N": 5120, "ok": true, "gates": true, "final_diff": null, "mean_w": null, "s": 21.5, "error": null}
+{"cell": "loss-stress_deph-off_disp-ar1_stress_bayes_matched", "N": 5120, "ok": true, "gates": true, "final_diff": null, "mean_w": null, "s": 21.7, "error": null}
+{"cell": "loss-stress_deph-off_disp-ar1_stress_bayes_mismatched", "N": 5120, "ok": true, "gates": true, "final_diff": null, "mean_w": null, "s": 22.1, "error": null}
+{"cell": "loss-stress_deph-off_disp-ar1_stress_lstm_256x3_s0", "N": 5120, "ok": true, "gates": true, "final_diff": null, "mean_w": null, "s": 21.5, "error": null}
+{"cell": "loss-off_deph-stress_low_disp-off_nearest", "N": 5120, "ok": true, "gates": true, "final_diff": null, "mean_w": null, "s": 21.2, "error": null}
+{"cell": "loss-off_deph-stress_low_disp-off_bayes_matched", "N": 5120, "ok": true, "gates": true, "final_diff": null, "mean_w": null, "s": 21.5, "error": null}
+{"cell": "loss-off_deph-stress_low_disp-off_bayes_mismatched", "N": 5120, "ok": true, "gates": true, "final_diff": null, "mean_w": null, "s": 21.6, "error": null}
+{"cell": "loss-off_deph-stress_low_disp-off_lstm_256x3_s0", "N": 5120, "ok": true, "gates": true, "final_diff": null, "mean_w": null, "s": 21.6, "error": null}
+{"cell": "loss-off_deph-stress_low_disp-ar1_stress_nearest", "N": 5120, "ok": true, "gates": true, "final_diff": null, "mean_w": null, "s": 21.3, "error": null}
