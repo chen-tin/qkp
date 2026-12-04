@@ -31,6 +31,7 @@ Question: how do syndrome-history decoders fail under correlated displacement no
 |24November local accuracy completion |263fresh integration tests pass; targeted runs complete: both measurement gains/audits pass; all four direct-CDF cutoff comparisons pass; four physics jobs observed/refined with one preserved stage failure; low-energy density controls pass; GKP lumping equivalence inconclusive;550full-grid jobs storage-blocked | [Local issue ledger](docs/simulator_accuracy_local_20261124.md), [completion summary](results/simulator_accuracy_completion/20261124/summary.json) |
 | E9–E15 and RL extensions | Audited 28 November (read-only). E9 interrupted (≈1/6 points partly logged); E10, E11, E13 not run in full mode; E12 1/16 points (LSTM-hw rows deferred); E14 complete for 5 non-learned decoders, bit-LSTM not run; E15 complete for NL/Bayes, DQN not run. Separate 16-schedule Bayes stress benchmark complete on dev streams. No raw cache survives locally | [E9–E15 audit](docs/e9_e15_audit_2026-11-28.md), [historical findings](docs/findings.md) |
 | Transmon jump channels (ancilla flip, readout misassignment) | 4 December: implemented in lumped torch/NumPy backends; 14 new tests pass; default path bit-identical to c369568; step 0 QuTiP ECD check rejects loss growth with ECD amplitude; calibration against Sivak Fig. S22 registered, not yet run | [protocol](docs/transmon_jumps_2026-12-04.md), [step 0](results/ecd_error_model/20261204/v1/result.json) |
+| Hardware-anchored decoder grid | 4 December: protocol registered (22 conditions × 4 decoders); not run; gated on cutoff study, jump calibration and runner smoke | [protocol](docs/hardware_anchored_grid_2026-12-04.md) |
 | Agentic/RL benchmark direction | Exploratory design only, 28 November; proposed controller-development benchmark and active binary sensing task; no implementation, training or evaluation launched | Dated brainstorming entry below; [existing RL environment](rl/env.py), [binary model](decoders/bayesian/binary_filter.py) |
 | Statistical/quant-finance decoder alternatives | 28 November: completed local exploratory200/200cells,0failed arms;42targeted checks pass. Gaussian-sum matches nominal Bayes on saved nominal outcomes; narrow switching gains depend on support/seed and model averaging is competitive. Readout mismatch harms adaptation; robust beam/particles under-resolved; Markov fits iteration-capped | [Audited report](results/statistical_decoders/local/e2352f69bed4e9a3/review/report.md), [completion/integrity receipt](results/statistical_decoders/local/e2352f69bed4e9a3/completion_receipt.json), dated outcome below |
 
@@ -1556,6 +1557,32 @@ Parameters with no citation are listed in the protocol.
 **Pre-registered prediction:** the flip channel alone gives dγ/dγ1 ≈ 0.036 (Z) and 0.072 (Y). That is a factor of 3.5–4.7 below Sivak's Fig. S22.
 
 **Limits / next step:** This is an effective model, a Steane/homodyne extraction with sBs-derived jumps, not a transmon sBs simulation. Run `python -m experiments.transmon_jump_calibration --out results/transmon_jump_calibration/20261204/v1` once memory is free, then append the outcome here.
+
+### 2026-12-04 — Hardware-anchored decoder grid: protocol registered (not run)
+
+**Question / purpose / status:** The user asked that the noise configuration range be defined as a registered experiment. Status: **registered only.** [docs/hardware_anchored_grid_2026-12-04.md](docs/hardware_anchored_grid_2026-12-04.md) was written before its runner and before any run.
+
+**Configuration:**
+- 22 conditions:
+  - 5 anchors: Sivak, Sivak without jumps, Brock, Campagne-Ibarcq, and a future projection;
+  - 17 one-at-a-time sweeps from Sivak, over loss, dephasing, σm, flip probability, misassignment probability and displacement form.
+- 4 decoders, so 88 cells.
+- 384 trajectories per cell, 24 cycles, seed 261205001.
+- Cutoff 5120, Δ = 0.30.
+- Every value carries a source, or is labelled as an assumption or projection in the protocol tables.
+- It supersedes, for new work only, the old grid's unanchored levels (loss 0.1, dephasing "stress_low" 0.001, AR(1) at 0.05 L / 0.9).
+
+**Metric and decision rule:**
+- Per-cycle Bloch decay γ_A over 24 cycles, and the axis mean γ̄.
+- Confirmatory family: paired Δγ̄ against nearest lattice for 3 decoders × 22 conditions, with bootstrap CIs and a Holm correction over 66 tests.
+- Hardware ratios are descriptive only.
+
+**Launch gates:**
+- P1: study_v2's cutoff decision.
+- P2: the jump calibration, with one pre-specified amendment allowed: a Stark-scaled flip condition.
+- P3: runner smoke and configuration tests.
+
+**Next step:** write `experiments/hardware_grid.py` after P1 and P2 report.
 
 ### YYYY-MM-DD — Descriptive work item
 
