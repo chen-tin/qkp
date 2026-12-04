@@ -1,0 +1,15 @@
+{
+  "status": "complete",
+  "phase": "validate",
+  "smoke": false,
+  "seconds": 85.16053049599577,
+  "process_peak_rss_bytes": 5292290048,
+  "max_sampled_rss_bytes": 5275017216,
+  "interruption_reason": null,
+  "summary": {
+    "checks": 12,
+    "all_pass": true,
+    "failures": []
+  },
+  "scope": "lumped complex128 model; cutoff convergence only; not hardware or decoder-superiority evidence"
+}

@@ -67,3 +67,32 @@ def test_host_randomness_streams_match_reference_runner_names():
 def test_cuda_path_executes(osc):
     raw, _ = run(osc, {"loss_rate": .1, "dephasing_rate": .01}, device="cuda")
     assert raw["backend"].startswith("torch:cuda")
+
+
+def test_loss_log_probability_matches_binomial_mixture():
+    ket = np.zeros(12, complex);ket[[0, 1, 3, 6]] = [1, .4j, -.6, .3+.2j];ket /= np.linalg.norm(ket)
+    eta, ks = .7, np.arange(7)
+    psi = torch.tensor(np.repeat(ket[:, None], len(ks), 1))
+    _, lost, logp = tr.pure_loss(psi, eta, np.full(len(ks), .5), lambda aux: ks.copy(), log_probability=True)
+    from math import comb
+    expected = [sum(abs(ket[m])**2*comb(m, k)*(1-eta)**k*eta**(m-k) for m in range(12) if m >= k) for k in ks]
+    assert np.array_equal(lost, ks)
+    assert np.allclose(np.exp(logp), expected, rtol=1e-12, atol=0)
+
+
+def test_self_replay_is_exact(osc):
+    from quantum.quality import Physics
+    ph = Physics(loss_rate=.1, dephasing_rate=.01)
+    args = (ContinuousAncilla(.05*L), (.05, .05, .9), "nearest", 2, 2, 5)
+    a = tr.simulate(osc, *args, physics=ph)
+    r = tr.simulate(osc, *args, physics=ph, replay=a)
+    assert r["replayed"] and not a["replayed"]
+    for key in ("fidelity", "corrections", "outcomes", "log_outcome_density", "loss_log_probability",
+                "environment_loss_counts"):
+        assert np.array_equal(np.asarray(a[key]), np.asarray(r[key])), key
+
+
+def test_replay_rejects_mismatched_record(osc):
+    a = tr.simulate(osc, ContinuousAncilla(.05*L), (.05, .05, .9), "nearest", 2, 2, 5)
+    with pytest.raises(ValueError):
+        tr.simulate(osc, ContinuousAncilla(.05*L), (.05, .05, .9), "nearest", 2, 3, 5, replay=a)
