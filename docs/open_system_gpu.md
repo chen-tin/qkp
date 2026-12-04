@@ -1,7 +1,8 @@
 # Open-system decoder comparison on a GPU trajectory backend
 
 Status, 30 November 2026: **CPU component validation passed; noisy cutoff
-convergence inconclusive; CUDA unvalidated.** Eighteen deterministic channel
+convergence inconclusive.** CUDA complex128 equivalence passed on 3 December
+(30/30 registered checks). Eighteen deterministic channel
 checks against QuTiP and eighteen CPU/Torch trajectory comparisons passed.
 All twelve 4096/5120-level two-cycle cases passed numerical gates; only the
 no-added-noise control met the registered cutoff-equivalence criterion. The
@@ -190,8 +191,10 @@ Still required before treating the full decoder grid as physically converged:
 2. The declared eight-cycle horizon and remaining noise/controller coverage.
    The validation Bayes controller is the existing `bayes_gaussian` controller;
    it does not validate the grid's heuristic matched/mismatched noise mapping.
-3. CUDA numerical equivalence and a measured production GPU run. No CUDA
-   device is present on this Mac; historical smoke execution is not validation.
+3. A measured production GPU run. CUDA numerical equivalence passed on
+   3 December (30/30 registered checks, maximum difference 3.1e-12; see the
+   [CUDA protocol](torch_cuda_equivalence_2026-12-03.md) and
+   `results/torch_open_system_validation/20261203/cuda_v2/`).
 4. A complex64 strategy that passes the declared numerical gates, if needed.
 5. Separate checks of the finite-duration simultaneous Lindblad approximation
    wherever that model is claimed. The Torch backend is a lumped port and does
