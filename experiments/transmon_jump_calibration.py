@@ -20,6 +20,7 @@ import numpy as np
 import torch
 
 from experiments.cutoff_convergence_replay import save, sha, finite
+from experiments.gpu_pool import run_parallel
 from experiments.open_system_decoders import bayes_parameters, decoder_factory
 from experiments.qutip_reference import CHECKPOINT
 from quantum import torch_reference as tr
@@ -174,6 +175,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--workers", type=int, default=1, help="concurrent cells on the one GPU (threads, shared operators)")
+    ap.add_argument("--fast", action="store_true", help="skip basis changes for exactly-zero displacements")
     args = ap.parse_args()
     out = Path(args.out)
     if out.exists():
@@ -184,9 +187,10 @@ def main():
               "cutoff": 96 if args.smoke else 5120, "sigma_m_over_L": .10, "sigma_q_over_L": 0., "rho": 0.,
               "physics_anchor": ANCHOR, "settings": SETTINGS, "decoders": list(DECODERS),
               "seed": 261204001, "rounds": 3 if args.smoke else 24, "per_state": 4 if args.smoke else 64,
-              "bootstrap": 200 if args.smoke else 2000}
+              "bootstrap": 200 if args.smoke else 2000, "workers": args.workers,
+              "skip_zero_displacement": args.fast}
     freeze(out, config)
-    torch.set_num_threads(2)
+    torch.set_num_threads(min(16, 2 * args.workers))
     tick = time.monotonic()
     osc = Oscillator(config["cutoff"], config["delta"], logical_bins=config["logical_bins"])
     tosc = tr.TorchOscillator(osc, device)
@@ -194,26 +198,39 @@ def main():
     sm = config["sigma_m_over_L"] * L
     params = (config["sigma_q_over_L"], config["sigma_m_over_L"], config["rho"])
     matched = bayes_parameters(ANCHOR["loss_rate"], ANCHOR["dephasing_rate"], 0., 0., sm, config["delta"])
-    raws, runs = {}, []
-    for dec in config["decoders"]:
-        factory, _ = decoder_factory(dec, params, matched)
-        for name, setting in config["settings"].items():
-            tick = time.monotonic()
-            raw = tr.simulate(tosc, ContinuousAncilla(sm), params, factory, config["per_state"], config["rounds"],
-                              config["seed"], physics=Physics(**ANCHOR, **setting))
-            gates = stage_gates(raw, Gates())
-            keep = {k: raw[k] for k in ("fidelity", "edge", "energy", "corrections", "syndromes")}
-            for k in ("ancilla_flip_kicks", "misassign_angles"):
-                if k in raw:
-                    keep[k] = raw[k]
-            np.savez_compressed(out / f"{dec}_{name}.npz", **keep)
-            raws[(dec, name)] = raw
-            row = {"decoder": dec, "setting": name, "seconds": time.monotonic() - tick,
-                   "gates_pass": bool(gates["pass"]), "valid_through_cycle": gates.get("valid_through_cycle"),
-                   "max_edge": float(raw["max_edge_weight"]), "max_norm_error": float(raw["max_norm_error"]),
-                   "final_mean_fidelity": float(raw["fidelity"][:, -1].mean())}
-            runs.append(row)
-            print(json.dumps(row), flush=True)
+    raws, runs, started = {}, [], {}
+    factories = {dec: decoder_factory(dec, params, matched)[0] for dec in config["decoders"]}
+    tasks = [(dec, name) for dec in config["decoders"] for name in config["settings"]]
+
+    def work(task):
+        started[task] = time.monotonic()
+        dec, name = task
+        return tr.simulate(tosc, ContinuousAncilla(sm), params, factories[dec], config["per_state"], config["rounds"],
+                           config["seed"], physics=Physics(**ANCHOR, **config["settings"][name]),
+                           skip_zero_displacement=config["skip_zero_displacement"])
+
+    def done(i, task, raw):
+        if isinstance(raw, Exception):
+            raise raw
+        dec, name = task
+        gates = stage_gates(raw, Gates())
+        keep = {k: raw[k] for k in ("fidelity", "edge", "energy", "corrections", "syndromes")}
+        for k in ("ancilla_flip_kicks", "misassign_angles"):
+            if k in raw:
+                keep[k] = raw[k]
+        np.savez_compressed(out / f"{dec}_{name}.npz", **keep)
+        raws[task] = raw
+        row = {"index": i, "decoder": dec, "setting": name, "seconds": time.monotonic() - started[task],
+               "gates_pass": bool(gates["pass"]), "valid_through_cycle": gates.get("valid_through_cycle"),
+               "max_edge": float(raw["max_edge_weight"]), "max_norm_error": float(raw["max_norm_error"]),
+               "final_mean_fidelity": float(raw["fidelity"][:, -1].mean())}
+        runs.append(row)
+        print(json.dumps(row), flush=True)
+
+    tick = time.monotonic()
+    run_parallel(work, tasks, config["workers"], on_result=done)
+    print(json.dumps({"cells_wall_seconds": time.monotonic() - tick, "workers": config["workers"]}), flush=True)
+    runs.sort(key=lambda r: r["index"])
     summary = analyse(raws, config)
     for dec in summary:
         summary[dec]["all_gates_pass"] = all(r["gates_pass"] for r in runs if r["decoder"] == dec)

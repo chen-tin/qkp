@@ -260,7 +260,8 @@ def initial_kets(tosc, per_state):
 
 
 def simulate(osc, ancilla, params, decoder, per_state, rounds, seed, physics=None,
-             noise_extension=None, device=None, dtype=torch.complex128, randomness=None, replay=None):
+             noise_extension=None, device=None, dtype=torch.complex128, randomness=None, replay=None,
+             skip_zero_displacement=False):
     """Finite-ancilla arm of reference_runner.simulate on a torch device.
 
     decoder: a name understood by experiments.qutip_reference.decoder, or a
@@ -276,6 +277,10 @@ def simulate(osc, ancilla, params, decoder, per_state, rounds, seed, physics=Non
     exp(sum of this run's log-probabilities minus the earlier run's) is the
     likelihood ratio for importance reweighting (see
     experiments/cutoff_convergence_replay.py).
+    skip_zero_displacement: opt-in fast path. A round whose exogenous q (or p)
+    displacements are exactly zero for every trajectory skips that
+    displacement's two basis changes. Mathematically the identity; the
+    output differs from the default path only by rounding (~1e-15).
     """
     physical = Physics(**physics) if isinstance(physics, dict) else physics or Physics()
     if physical.gate_backend != "lumped":
@@ -359,9 +364,11 @@ def simulate(osc, ancilla, params, decoder, per_state, rounds, seed, physics=Non
         log("before_cycle")
         dissipate("idle", max(0., physical.idle_time))
         put = lambda a: torch.as_tensor(a, dtype=tosc.real, device=tosc.device)
-        psi = tosc.diagonal_phase(psi, "p", -put(rand.dq[:, t]))
+        if not (skip_zero_displacement and not np.any(rand.dq[:, t])):
+            psi = tosc.diagonal_phase(psi, "p", -put(rand.dq[:, t]))
         log("q_displacement")
-        psi = tosc.diagonal_phase(psi, "q", put(rand.dp[:, t]))
+        if not (skip_zero_displacement and not np.any(rand.dp[:, t])):
+            psi = tosc.diagonal_phase(psi, "q", put(rand.dp[:, t]))
         log("p_displacement")
         x += rand.dq[:, t];z += rand.dp[:, t]
         for a, (axis, residual, uniforms, dec) in enumerate((("q", x, rand.uq, decq), ("p", z, rand.up, decp))):
