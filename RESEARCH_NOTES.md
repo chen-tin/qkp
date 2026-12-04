@@ -31,7 +31,7 @@ Question: how do syndrome-history decoders fail under correlated displacement no
 |24November local accuracy completion |263fresh integration tests pass; targeted runs complete: both measurement gains/audits pass; all four direct-CDF cutoff comparisons pass; four physics jobs observed/refined with one preserved stage failure; low-energy density controls pass; GKP lumping equivalence inconclusive;550full-grid jobs storage-blocked | [Local issue ledger](docs/simulator_accuracy_local_20261124.md), [completion summary](results/simulator_accuracy_completion/20261124/summary.json) |
 | E9–E15 and RL extensions | Audited 28 November (read-only). E9 interrupted (≈1/6 points partly logged); E10, E11, E13 not run in full mode; E12 1/16 points (LSTM-hw rows deferred); E14 complete for 5 non-learned decoders, bit-LSTM not run; E15 complete for NL/Bayes, DQN not run. Separate 16-schedule Bayes stress benchmark complete on dev streams. No raw cache survives locally | [E9–E15 audit](docs/e9_e15_audit_2026-11-28.md), [historical findings](docs/findings.md) |
 | Transmon jump channels (ancilla flip, readout misassignment) | 4 December: implemented in lumped torch/NumPy backends; 14 new tests pass; default path bit-identical to c369568; step 0 QuTiP ECD check rejects loss growth with ECD amplitude; calibration against Sivak Fig. S22 registered, not yet run | [protocol](docs/transmon_jumps_2026-12-04.md), [step 0](results/ecd_error_model/20261204/v1/result.json) |
-| Hardware-anchored decoder grid | 4 December: protocol registered (22 conditions × 4 decoders); not run; gated on cutoff study, jump calibration and runner smoke | [protocol](docs/hardware_anchored_grid_2026-12-04.md) |
+| Hardware-anchored decoder grid | 4 December: protocol registered (22 conditions × 4 decoders); not run; runner written and smoke-tested (P3 met); gated on cutoff study (P1) and jump calibration (P2) | [protocol](docs/hardware_anchored_grid_2026-12-04.md) |
 | Agentic/RL benchmark direction | Exploratory design only, 28 November; proposed controller-development benchmark and active binary sensing task; no implementation, training or evaluation launched | Dated brainstorming entry below; [existing RL environment](rl/env.py), [binary model](decoders/bayesian/binary_filter.py) |
 | Statistical/quant-finance decoder alternatives | 28 November: completed local exploratory200/200cells,0failed arms;42targeted checks pass. Gaussian-sum matches nominal Bayes on saved nominal outcomes; narrow switching gains depend on support/seed and model averaging is competitive. Readout mismatch harms adaptation; robust beam/particles under-resolved; Markov fits iteration-capped | [Audited report](results/statistical_decoders/local/e2352f69bed4e9a3/review/report.md), [completion/integrity receipt](results/statistical_decoders/local/e2352f69bed4e9a3/completion_receipt.json), dated outcome below |
 
@@ -1582,7 +1582,21 @@ Parameters with no citation are listed in the protocol.
 - P2: the jump calibration, with one pre-specified amendment allowed: a Stark-scaled flip condition.
 - P3: runner smoke and configuration tests.
 
-**Next step:** write `experiments/hardware_grid.py` after P1 and P2 report.
+**Runner (P3) written the same day:**
+- [experiments/hardware_grid.py](experiments/hardware_grid.py) builds the conditions from the protocol tables.
+- A full run requires a reviewed `--preconditions` JSON. It must reference the cutoff-study and calibration evidence (sha256-frozen); `sivak_stark` is allowed only together with a "shortfall" calibration decision and an amendment file.
+- Same guards and freeze pattern as the convergence runner.
+- `tests/test_hardware_grid.py`, 7 passed:
+  - all 22 conditions against an independent literal transcription of the protocol tables;
+  - valid physics with non-negative idle time;
+  - the Stark amendment;
+  - recovery of a planted γ;
+  - Holm with the fixed family size;
+  - a planted decoder difference detected, and a gate-failure cell excluded;
+  - precondition enforcement.
+- Smoke run: N=96, 4 conditions × 4 decoders, scratch only, not evidence. Complete in 59 s, 0 crashes. All 16 cells fail the stage gates, as expected at N=96, and are reported as excluded.
+
+**Next step:** launch after P1 and P2 report.
 
 ### YYYY-MM-DD — Descriptive work item
 
