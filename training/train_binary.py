@@ -28,7 +28,8 @@ from torch import nn
 from decoders.bayesian.binary_filter import PhasedBits, default_phases, unpack
 from decoders.binary_lstm import BitLSTM, bin_index
 from experiments.common import (
-    get_budget, get_mode, is_complete, log, make_rng, out_dir, torch_device, write_sidecar,
+    epoch_timing, get_budget, get_mode, log, make_rng, out_dir, torch_device, training_complete,
+    write_sidecar,
 )
 from simulator import closed_loop as cl
 from simulator.noise import L
@@ -107,7 +108,7 @@ def train_one(name, scale, m, seed, budget, device):
                   n_val=budget.n_val, hidden=budget.hidden, layers=LAYERS, n_bins=N_BINS,
                   batch=budget.batch_size, max_epochs=budget.max_epochs, patience=budget.patience,
                   lr=LR, rounds=ROUNDS, behaviour="sBs delta~U(0.05,0.2)L + N(0,0.03L) jitter")
-    if is_complete(path, config):
+    if training_complete(path, config):
         log(f"{name}: up to date")
         return path
     t0 = time.time()
@@ -120,6 +121,7 @@ def train_one(name, scale, m, seed, budget, device):
     ce = nn.CrossEntropyLoss()
     steps = math.ceil(budget.n_train / budget.batch_size)
     best, best_state, bad, history = math.inf, None, 0, []
+    stop_reason = "max_epochs"
     for epoch in range(budget.max_epochs):
         perm = torch.randperm(budget.n_train, device=device)
         model.train()
@@ -133,23 +135,28 @@ def train_one(name, scale, m, seed, budget, device):
         model.eval()
         with torch.no_grad():
             val = _loss(model, va, ce).item()
-        history.append(dict(epoch=epoch, val_loss=val))
+        history.append(dict(epoch=epoch, val_loss=val, seconds=time.time() - t0))
         log(f"{name} epoch {epoch}: val {val:.4f}")
         if val < best - 1e-5:
             best, best_state, bad = val, {k: v.detach().clone() for k, v in model.state_dict().items()}, 0
         else:
             bad += 1
             if bad >= budget.patience:
+                stop_reason = "early_stop"
                 break
         if time.time() - t0 > budget.train_time_cap_s:
+            stop_reason = "time_cap"
             break
     model.load_state_dict(best_state)
     ckpt = dict(state_dict=model.state_dict(), m=m, hidden=budget.hidden, layers=LAYERS,
-                n_bins=N_BINS, history=history, config=config, train_seconds=time.time() - t0)
+                n_bins=N_BINS, history=history, config=config, train_seconds=time.time() - t0,
+                stop_reason=stop_reason)
     tmp = path.with_name(path.name + ".tmp")
     torch.save(ckpt, tmp)
     tmp.replace(path)
-    write_sidecar(path, config, extra=dict(train_seconds=ckpt["train_seconds"], best_val=best))
+    write_sidecar(path, config, extra=dict(train_seconds=ckpt["train_seconds"], best_val=best,
+                                           stop_reason=stop_reason,
+                                           **epoch_timing([h["seconds"] for h in history])))
     return path
 
 

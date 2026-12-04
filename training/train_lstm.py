@@ -20,7 +20,8 @@ from torch import nn
 
 from decoders.LSTM.model import HEADS, ParityLSTM, cumulative_from_head, head_labels
 from experiments.common import (
-    get_budget, get_mode, is_complete, log, out_dir, torch_device, write_sidecar,
+    epoch_timing, get_budget, get_mode, log, out_dir, torch_device, training_complete,
+    write_sidecar,
 )
 from training.datasets import DATASETS, is_long, make_dataset
 
@@ -103,7 +104,7 @@ def train_one(name, dataset, seed, budget, device):
         # their config digest
         config["rounds"] = rounds
     data_kw = {} if rounds is None else dict(rounds=rounds)
-    if is_complete(path, config):
+    if training_complete(path, config):
         log(f"{name}: checkpoint up to date, skipping")
         return path
     # The wall-clock cap is a resource guard, not a hyperparameter: a model
@@ -199,8 +200,12 @@ def train_one(name, dataset, seed, budget, device):
     tmp = path.with_name(path.name + ".tmp")
     torch.save(ckpt, tmp)
     tmp.replace(path)
+    timing = epoch_timing([h["seconds"] for h in history])
+    if timing["stall_epochs"]:
+        log(f"{name}: WARNING stalled epoch(s) {timing['stall_epochs']} "
+            f"(max {timing['epoch_seconds_max']:.0f}s vs median {timing['epoch_seconds_median']:.0f}s)")
     write_sidecar(path, config, extra=dict(chosen_head=chosen, stop_reason=stop_reason,
-                                           train_seconds=train_seconds))
+                                           train_seconds=train_seconds, **timing))
     return path
 
 

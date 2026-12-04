@@ -1,0 +1,13 @@
+{
+  "status": "complete_bounded_validation",
+  "scientific_disposition": "CPU channel and port checks passed; five noisy cutoff comparisons inconclusive; no CUDA validation",
+  "artifact_hashes_verified": 2248,
+  "hash_mismatches": 0,
+  "sha256": {
+    "core_v1/evidence_manifest.json": "40ccacaa8bba55c23cf749e397ec3c4501c8cf9fdbca364e59d475afd2299a4b",
+    "cutoff_v1/evidence_manifest.json": "b1165fd122b98a87cdac2267c2369fbfe00ae472bfd437ffa31615e48dea2368",
+    "review_v1/analysis_manifest.json": "122270ce1e2f65a5793035908e878802a0b4cc055877390b8d6056ed163b65e8",
+    "post_update_checks.json": "46c51340488003a433c5689bdce441eea212177cc96472895759daf258aae6c2"
+  },
+  "scope": "No new scientific trajectories during report/replay. Completion does not imply full production validation."
+}

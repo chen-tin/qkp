@@ -1,0 +1,22 @@
+{
+  "numerical_tail_byte_identical": true,
+  "numerical_AST_identical": true,
+  "methods": [
+    "f_fast",
+    "RK4"
+  ],
+  "numerical_AST_sha256": "eb3de36509b259102100dfc63211e58ae6f967db1fdac8400c4dbb271206cf88",
+  "modified_lines": [
+    13,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30
+  ],
+  "repair": "four spaces added only to constructor docstring lines; original source unchanged"
+}

@@ -1,0 +1,700 @@
+{
+  "completed_observations": "complete_with_failures",
+  "rows": 24,
+  "registered_rows": 26,
+  "failed_arms": [
+    {
+      "scenario": "nominal",
+      "method": "joint_imm",
+      "error": "AttributeError(\"'str' object has no attribute 'type'\")"
+    },
+    {
+      "scenario": "sigma_step",
+      "method": "joint_imm",
+      "error": "AttributeError(\"'str' object has no attribute 'type'\")"
+    }
+  ],
+  "sealed_artifacts_verified": 82,
+  "sealed_artifact_mismatches": [],
+  "probability_replay_mismatches": [],
+  "summary": [
+    {
+      "method": "nearest_lattice",
+      "scenario": "nominal",
+      "mean_P_L": 0.03125,
+      "seed_range": [
+        0.03125,
+        0.03125
+      ],
+      "seed_count": 1,
+      "errors_by_seed": {
+        "-1": 1
+      },
+      "pointwise_wilson_by_seed": {
+        "-1": [
+          0.005537860164003122,
+          0.15744263820012558
+        ]
+      },
+      "mean_inference_s": 0.0,
+      "adjusted_significant_seed_count": 0
+    },
+    {
+      "method": "nominal_bayes",
+      "scenario": "nominal",
+      "mean_P_L": 0.0,
+      "seed_range": [
+        0.0,
+        0.0
+      ],
+      "seed_count": 1,
+      "errors_by_seed": {
+        "-1": 0
+      },
+      "pointwise_wilson_by_seed": {
+        "-1": [
+          0.0,
+          0.1071791982550706
+        ]
+      },
+      "mean_inference_s": 0.001410541997756809,
+      "adjusted_significant_seed_count": 0
+    },
+    {
+      "method": "logistic_parity",
+      "scenario": "nominal",
+      "mean_P_L": 0.0625,
+      "seed_range": [
+        0.0625,
+        0.0625
+      ],
+      "seed_count": 1,
+      "errors_by_seed": {
+        "0": 2
+      },
+      "pointwise_wilson_by_seed": {
+        "0": [
+          0.017310567031640967,
+          0.2014712314415458
+        ]
+      },
+      "mean_inference_s": 0.00015999999595806003,
+      "adjusted_significant_seed_count": 0
+    },
+    {
+      "method": "logistic_jump",
+      "scenario": "nominal",
+      "mean_P_L": 0.03125,
+      "seed_range": [
+        0.03125,
+        0.03125
+      ],
+      "seed_count": 1,
+      "errors_by_seed": {
+        "0": 1
+      },
+      "pointwise_wilson_by_seed": {
+        "0": [
+          0.005537860164003122,
+          0.15744263820012558
+        ]
+      },
+      "mean_inference_s": 0.00014762498904019594,
+      "adjusted_significant_seed_count": 0
+    },
+    {
+      "method": "learned_markov",
+      "scenario": "nominal",
+      "mean_P_L": 0.0,
+      "seed_range": [
+        0.0,
+        0.0
+      ],
+      "seed_count": 1,
+      "errors_by_seed": {
+        "0": 0
+      },
+      "pointwise_wilson_by_seed": {
+        "0": [
+          0.0,
+          0.1071791982550706
+        ]
+      },
+      "mean_inference_s": 0.005069751001428813,
+      "adjusted_significant_seed_count": 0
+    },
+    {
+      "method": "discounted_likelihood",
+      "scenario": "nominal",
+      "mean_P_L": 0.0,
+      "seed_range": [
+        0.0,
+        0.0
+      ],
+      "seed_count": 1,
+      "errors_by_seed": {
+        "0": 0
+      },
+      "pointwise_wilson_by_seed": {
+        "0": [
+          0.0,
+          0.1071791982550706
+        ]
+      },
+      "mean_inference_s": 0.004873958008829504,
+      "adjusted_significant_seed_count": 0
+    },
+    {
+      "method": "change_point",
+      "scenario": "nominal",
+      "mean_P_L": 0.0,
+      "seed_range": [
+        0.0,
+        0.0
+      ],
+      "seed_count": 1,
+      "errors_by_seed": {
+        "0": 0
+      },
+      "pointwise_wilson_by_seed": {
+        "0": [
+          0.0,
+          0.1071791982550706
+        ]
+      },
+      "mean_inference_s": 0.0049631670117378235,
+      "adjusted_significant_seed_count": 0
+    },
+    {
+      "method": "model_average",
+      "scenario": "nominal",
+      "mean_P_L": 0.0,
+      "seed_range": [
+        0.0,
+        0.0
+      ],
+      "seed_count": 1,
+      "errors_by_seed": {
+        "-1": 0
+      },
+      "pointwise_wilson_by_seed": {
+        "-1": [
+          0.0,
+          0.1071791982550706
+        ]
+      },
+      "mean_inference_s": 0.0040916260331869125,
+      "adjusted_significant_seed_count": 0
+    },
+    {
+      "method": "gaussian_sum",
+      "scenario": "nominal",
+      "mean_P_L": 0.0,
+      "seed_range": [
+        0.0,
+        0.0
+      ],
+      "seed_count": 1,
+      "errors_by_seed": {
+        "-1": 0
+      },
+      "pointwise_wilson_by_seed": {
+        "-1": [
+          0.0,
+          0.1071791982550706
+        ]
+      },
+      "mean_inference_s": 0.003985583025496453,
+      "adjusted_significant_seed_count": 0
+    },
+    {
+      "method": "gaussian_sum_robust",
+      "scenario": "nominal",
+      "mean_P_L": 0.0,
+      "seed_range": [
+        0.0,
+        0.0
+      ],
+      "seed_count": 1,
+      "errors_by_seed": {
+        "-1": 0
+      },
+      "pointwise_wilson_by_seed": {
+        "-1": [
+          0.0,
+          0.1071791982550706
+        ]
+      },
+      "mean_inference_s": 0.006532041996251792,
+      "adjusted_significant_seed_count": 0
+    },
+    {
+      "method": "particle",
+      "scenario": "nominal",
+      "mean_P_L": 0.0,
+      "seed_range": [
+        0.0,
+        0.0
+      ],
+      "seed_count": 1,
+      "errors_by_seed": {
+        "0": 0
+      },
+      "pointwise_wilson_by_seed": {
+        "0": [
+          0.0,
+          0.1071791982550706
+        ]
+      },
+      "mean_inference_s": 0.007763749978039414,
+      "adjusted_significant_seed_count": 0
+    },
+    {
+      "method": "schedule_oracle",
+      "scenario": "nominal",
+      "mean_P_L": 0.0,
+      "seed_range": [
+        0.0,
+        0.0
+      ],
+      "seed_count": 1,
+      "errors_by_seed": {
+        "-1": 0
+      },
+      "pointwise_wilson_by_seed": {
+        "-1": [
+          0.0,
+          0.1071791982550706
+        ]
+      },
+      "mean_inference_s": 0.007659499999135733,
+      "adjusted_significant_seed_count": 0
+    },
+    {
+      "method": "nearest_lattice",
+      "scenario": "sigma_step",
+      "mean_P_L": 0.21875,
+      "seed_range": [
+        0.21875,
+        0.21875
+      ],
+      "seed_count": 1,
+      "errors_by_seed": {
+        "-1": 7
+      },
+      "pointwise_wilson_by_seed": {
+        "-1": [
+          0.11023836252604186,
+          0.3875499364924353
+        ]
+      },
+      "mean_inference_s": 0.0,
+      "adjusted_significant_seed_count": 0
+    },
+    {
+      "method": "nominal_bayes",
+      "scenario": "sigma_step",
+      "mean_P_L": 0.0625,
+      "seed_range": [
+        0.0625,
+        0.0625
+      ],
+      "seed_count": 1,
+      "errors_by_seed": {
+        "-1": 2
+      },
+      "pointwise_wilson_by_seed": {
+        "-1": [
+          0.017310567031640967,
+          0.2014712314415458
+        ]
+      },
+      "mean_inference_s": 0.0013969999854452908,
+      "adjusted_significant_seed_count": 0
+    },
+    {
+      "method": "logistic_parity",
+      "scenario": "sigma_step",
+      "mean_P_L": 0.25,
+      "seed_range": [
+        0.25,
+        0.25
+      ],
+      "seed_count": 1,
+      "errors_by_seed": {
+        "0": 8
+      },
+      "pointwise_wilson_by_seed": {
+        "0": [
+          0.1325240091850904,
+          0.4210655899424448
+        ]
+      },
+      "mean_inference_s": 0.00017916696378961205,
+      "adjusted_significant_seed_count": 0
+    },
+    {
+      "method": "logistic_jump",
+      "scenario": "sigma_step",
+      "mean_P_L": 0.125,
+      "seed_range": [
+        0.125,
+        0.125
+      ],
+      "seed_count": 1,
+      "errors_by_seed": {
+        "0": 4
+      },
+      "pointwise_wilson_by_seed": {
+        "0": [
+          0.04970134387480073,
+          0.2806830548165022
+        ]
+      },
+      "mean_inference_s": 0.0001833340502344072,
+      "adjusted_significant_seed_count": 0
+    },
+    {
+      "method": "learned_markov",
+      "scenario": "sigma_step",
+      "mean_P_L": 0.03125,
+      "seed_range": [
+        0.03125,
+        0.03125
+      ],
+      "seed_count": 1,
+      "errors_by_seed": {
+        "0": 1
+      },
+      "pointwise_wilson_by_seed": {
+        "0": [
+          0.005537860164003122,
+          0.15744263820012558
+        ]
+      },
+      "mean_inference_s": 0.004725292033981532,
+      "adjusted_significant_seed_count": 0
+    },
+    {
+      "method": "discounted_likelihood",
+      "scenario": "sigma_step",
+      "mean_P_L": 0.03125,
+      "seed_range": [
+        0.03125,
+        0.03125
+      ],
+      "seed_count": 1,
+      "errors_by_seed": {
+        "0": 1
+      },
+      "pointwise_wilson_by_seed": {
+        "0": [
+          0.005537860164003122,
+          0.15744263820012558
+        ]
+      },
+      "mean_inference_s": 0.004568584030494094,
+      "adjusted_significant_seed_count": 0
+    },
+    {
+      "method": "change_point",
+      "scenario": "sigma_step",
+      "mean_P_L": 0.03125,
+      "seed_range": [
+        0.03125,
+        0.03125
+      ],
+      "seed_count": 1,
+      "errors_by_seed": {
+        "0": 1
+      },
+      "pointwise_wilson_by_seed": {
+        "0": [
+          0.005537860164003122,
+          0.15744263820012558
+        ]
+      },
+      "mean_inference_s": 0.00457862502662465,
+      "adjusted_significant_seed_count": 0
+    },
+    {
+      "method": "model_average",
+      "scenario": "sigma_step",
+      "mean_P_L": 0.03125,
+      "seed_range": [
+        0.03125,
+        0.03125
+      ],
+      "seed_count": 1,
+      "errors_by_seed": {
+        "-1": 1
+      },
+      "pointwise_wilson_by_seed": {
+        "-1": [
+          0.005537860164003122,
+          0.15744263820012558
+        ]
+      },
+      "mean_inference_s": 0.0037544170045293868,
+      "adjusted_significant_seed_count": 0
+    },
+    {
+      "method": "gaussian_sum",
+      "scenario": "sigma_step",
+      "mean_P_L": 0.0625,
+      "seed_range": [
+        0.0625,
+        0.0625
+      ],
+      "seed_count": 1,
+      "errors_by_seed": {
+        "-1": 2
+      },
+      "pointwise_wilson_by_seed": {
+        "-1": [
+          0.017310567031640967,
+          0.2014712314415458
+        ]
+      },
+      "mean_inference_s": 0.004038208979181945,
+      "adjusted_significant_seed_count": 0
+    },
+    {
+      "method": "gaussian_sum_robust",
+      "scenario": "sigma_step",
+      "mean_P_L": 0.125,
+      "seed_range": [
+        0.125,
+        0.125
+      ],
+      "seed_count": 1,
+      "errors_by_seed": {
+        "-1": 4
+      },
+      "pointwise_wilson_by_seed": {
+        "-1": [
+          0.04970134387480073,
+          0.2806830548165022
+        ]
+      },
+      "mean_inference_s": 0.006157541996799409,
+      "adjusted_significant_seed_count": 0
+    },
+    {
+      "method": "particle",
+      "scenario": "sigma_step",
+      "mean_P_L": 0.0625,
+      "seed_range": [
+        0.0625,
+        0.0625
+      ],
+      "seed_count": 1,
+      "errors_by_seed": {
+        "0": 2
+      },
+      "pointwise_wilson_by_seed": {
+        "0": [
+          0.017310567031640967,
+          0.2014712314415458
+        ]
+      },
+      "mean_inference_s": 0.01250566600356251,
+      "adjusted_significant_seed_count": 0
+    },
+    {
+      "method": "schedule_oracle",
+      "scenario": "sigma_step",
+      "mean_P_L": 0.0625,
+      "seed_range": [
+        0.0625,
+        0.0625
+      ],
+      "seed_count": 1,
+      "errors_by_seed": {
+        "-1": 2
+      },
+      "pointwise_wilson_by_seed": {
+        "-1": [
+          0.017310567031640967,
+          0.2014712314415458
+        ]
+      },
+      "mean_inference_s": 0.004241792019456625,
+      "adjusted_significant_seed_count": 0
+    }
+  ],
+  "fit_diagnostics": [
+    {
+      "method": "logistic_parity",
+      "seed": 0,
+      "converged": true,
+      "iterations": 71,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "training_rows_available": 1152,
+      "training_rows_used": 1152,
+      "sampled_positive_count": 138,
+      "n_features": 71,
+      "objective": 0.2333456900816633,
+      "feature_version": "causal-circular-lags-interactions-prefix-v1",
+      "jump_composition_independence_approximation": false
+    },
+    {
+      "method": "logistic_jump",
+      "seed": 0,
+      "converged": true,
+      "iterations": 79,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "training_rows_available": 1152,
+      "training_rows_used": 1152,
+      "sampled_positive_count": 54,
+      "n_features": 71,
+      "objective": 0.07545161412651284,
+      "feature_version": "causal-circular-lags-interactions-prefix-v1",
+      "jump_composition_independence_approximation": true
+    },
+    {
+      "method": "learned_markov",
+      "seed": 0,
+      "iterations": 30,
+      "iteration_cap": 30,
+      "last_gain_nats": 0.033723270203665834,
+      "monotone": true,
+      "tolerance_reached": false,
+      "note": "transition weights fitted; physical regime parameters fixed"
+    }
+  ],
+  "sensitivities": {
+    "sigma_step": {
+      "nominal_grid": {
+        "episodes": 16,
+        "mean_absolute_probability_change": 0.00029048680356284713,
+        "max_absolute_probability_change": 0.016974017024040222,
+        "terminal_decision_disagreements": 0,
+        "all_round_disagreement_fraction": 0.0,
+        "refinement_s": 0.006765292026102543
+      },
+      "learned_markov_s0": {
+        "episodes": 16,
+        "mean_absolute_probability_change": 0.0005610064669409687,
+        "max_absolute_probability_change": 0.014900940059104195,
+        "terminal_decision_disagreements": 0,
+        "all_round_disagreement_fraction": 0.005208333333333333
+      },
+      "discounted_likelihood_s0": {
+        "episodes": 16,
+        "mean_absolute_probability_change": 0.0005891102569159342,
+        "max_absolute_probability_change": 0.02121353068034937,
+        "terminal_decision_disagreements": 0,
+        "all_round_disagreement_fraction": 0.0
+      },
+      "change_point_s0": {
+        "episodes": 16,
+        "mean_absolute_probability_change": 0.0022961183923842204,
+        "max_absolute_probability_change": 0.28981439210795223,
+        "terminal_decision_disagreements": 0,
+        "all_round_disagreement_fraction": 0.0
+      },
+      "model_average": {
+        "episodes": 16,
+        "mean_absolute_probability_change": 0.0006546289641617826,
+        "max_absolute_probability_change": 0.018649465391272213,
+        "terminal_decision_disagreements": 0,
+        "all_round_disagreement_fraction": 0.0
+      },
+      "oracle_grid": {
+        "episodes": 16,
+        "terminal_disagreements": 0,
+        "all_round_disagreement_fraction": 0.0
+      },
+      "gaussian_sum": {
+        "episodes": 16,
+        "mean_absolute_probability_change": 1.3617389217407446e-11,
+        "max_absolute_probability_change": 6.034272873045587e-10,
+        "terminal_decision_disagreements": 0,
+        "all_round_disagreement_fraction": 0.0
+      },
+      "gaussian_sum_robust": {
+        "episodes": 16,
+        "mean_absolute_probability_change": 0.0014441531561905536,
+        "max_absolute_probability_change": 0.029800818521357963,
+        "terminal_decision_disagreements": 0,
+        "all_round_disagreement_fraction": 0.005208333333333333
+      },
+      "particle": {
+        "episodes": 8,
+        "mean_absolute_probability_change": 0.0011564807403000304,
+        "max_absolute_probability_change": 0.05061050344345441,
+        "terminal_decision_disagreements": 0,
+        "all_round_disagreement_fraction": 0.0
+      }
+    },
+    "nominal": {
+      "nominal_grid": {
+        "episodes": 16,
+        "mean_absolute_probability_change": 0.00014412625734191084,
+        "max_absolute_probability_change": 0.008495748043060303,
+        "terminal_decision_disagreements": 0,
+        "all_round_disagreement_fraction": 0.0,
+        "refinement_s": 0.004808542027603835
+      },
+      "learned_markov_s0": {
+        "episodes": 16,
+        "mean_absolute_probability_change": 0.00025742727792611904,
+        "max_absolute_probability_change": 0.0038013573851293225,
+        "terminal_decision_disagreements": 0,
+        "all_round_disagreement_fraction": 0.0
+      },
+      "discounted_likelihood_s0": {
+        "episodes": 16,
+        "mean_absolute_probability_change": 0.0003265587440267189,
+        "max_absolute_probability_change": 0.0067993817488664066,
+        "terminal_decision_disagreements": 0,
+        "all_round_disagreement_fraction": 0.0
+      },
+      "change_point_s0": {
+        "episodes": 16,
+        "mean_absolute_probability_change": 0.00023284363716767663,
+        "max_absolute_probability_change": 0.00488765405660696,
+        "terminal_decision_disagreements": 0,
+        "all_round_disagreement_fraction": 0.0
+      },
+      "model_average": {
+        "episodes": 16,
+        "mean_absolute_probability_change": 0.00022664788611904323,
+        "max_absolute_probability_change": 0.004807187698789739,
+        "terminal_decision_disagreements": 0,
+        "all_round_disagreement_fraction": 0.0
+      },
+      "oracle_grid": {
+        "episodes": 16,
+        "terminal_disagreements": 0,
+        "all_round_disagreement_fraction": 0.0
+      },
+      "gaussian_sum": {
+        "episodes": 16,
+        "mean_absolute_probability_change": 6.334496997394383e-13,
+        "max_absolute_probability_change": 2.0729639752252622e-11,
+        "terminal_decision_disagreements": 0,
+        "all_round_disagreement_fraction": 0.0
+      },
+      "gaussian_sum_robust": {
+        "episodes": 16,
+        "mean_absolute_probability_change": 0.0005286454949964808,
+        "max_absolute_probability_change": 0.012067311727665023,
+        "terminal_decision_disagreements": 0,
+        "all_round_disagreement_fraction": 0.0
+      },
+      "particle": {
+        "episodes": 8,
+        "mean_absolute_probability_change": 0.00540773682964945,
+        "max_absolute_probability_change": 0.22919994669452726,
+        "terminal_decision_disagreements": 0,
+        "all_round_disagreement_fraction": 0.010416666666666666
+      }
+    }
+  },
+  "nonzero_sensitivity_flags": [],
+  "interpretation": "Seed averages share episodes; numerical sensitivity is not sampling uncertainty.",
+  "analysis_source_sha256": "f843afa30dfd8865497aa5ca4a6a9240f89b5dfa8b765cdcf8986e76b9b0768f",
+  "input_results_sha256": "06108f7b73df213e61f295fe55e6124590341ed5b44dc4c70e25a2e5ff6f48a1"
+}

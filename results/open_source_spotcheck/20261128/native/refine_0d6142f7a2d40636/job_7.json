@@ -1,0 +1,93 @@
+{
+  "not_applicable_gates": [],
+  "key": "coherent_p_noisy_Nd32_Na40",
+  "source_run": "9238d31fa20529ad",
+  "cutoffs": [
+    32,
+    40
+  ],
+  "case": {
+    "state": "coherent",
+    "axis": "p",
+    "noise": true,
+    "seed_case_index": 2
+  },
+  "trajectories_reused": 1024,
+  "new_trajectories": 0,
+  "reference_min_eigenvalue": -3.7654440392999825e-10,
+  "finer_min_eigenvalue": -9.142110902168213e-11,
+  "reference_trace": 0.9999999999999993,
+  "endpoint_data_boundary": 1.0232022728024705e-09,
+  "endpoint_ancilla_boundary": 2.841323887806768e-11,
+  "ode_refinement_frobenius": 2.6213325271637697e-09,
+  "trace_distance_mc_vs_density": 0.0005360552966263456,
+  "frobenius_mc_vs_density": 0.0006146670238447884,
+  "frobenius_99pct_markov_bound": 0.021838092965238625,
+  "monte_carlo_applicable": true,
+  "mean_reference": [
+    0.48858171884692403,
+    0.27918955418980146,
+    -8.824728057674203e-17,
+    0.2810121757577122,
+    0.3020320654623097,
+    0.4257222275372088
+  ],
+  "mean_empirical": [
+    0.488340715091435,
+    0.2792332342409237,
+    0.0003312273962459045,
+    0.2807653124688449,
+    0.3019110404896154,
+    0.4254828867543864
+  ],
+  "mean_mc_se": [
+    0.001526980121489038,
+    0.00027518642672477386,
+    0.0009683488474680641,
+    0.0009023102022377455,
+    0.003056555006660064,
+    0.0018297349533002542
+  ],
+  "mean_ci95": [
+    [
+      0.4853478340533165,
+      0.4913335961295535
+    ],
+    [
+      0.27869386884454317,
+      0.2797725996373043
+    ],
+    [
+      -0.0015667363447915011,
+      0.00222919113728331
+    ],
+    [
+      0.2789967844724589,
+      0.2825338404652309
+    ],
+    [
+      0.2959201926765617,
+      0.3079018883026691
+    ],
+    [
+      0.4218966062459179,
+      0.4290691672628549
+    ]
+  ],
+  "analytic_first_moment_max_difference": 9.852278437527673e-10,
+  "gates": {
+    "trajectory_norm": true,
+    "reference_trace": true,
+    "reference_positive": true,
+    "finer_reference_positive": true,
+    "endpoint_boundary": true,
+    "ode_refinement": true,
+    "homodyne_mass": true,
+    "trajectory_density_conservative_mc_bound": true,
+    "linear_means": true,
+    "analytic_first_moments": true,
+    "native_batch_same_seed": true
+  },
+  "all_job_gates_pass": true,
+  "elapsed_s": 13.273081916966476
+}

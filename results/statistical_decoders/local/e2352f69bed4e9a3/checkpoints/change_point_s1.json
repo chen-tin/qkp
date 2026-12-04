@@ -1,0 +1,44 @@
+{
+  "class_name": "ChangePointDecoder",
+  "models": [
+    {
+      "sigma_q": 0.24814353912677226,
+      "sigma_m": 0.0886226925452758,
+      "rho": 0.3
+    },
+    {
+      "sigma_q": 0.24814353912677226,
+      "sigma_m": 0.0886226925452758,
+      "rho": 0.9
+    },
+    {
+      "sigma_q": 0.3544907701811032,
+      "sigma_m": 0.0886226925452758,
+      "rho": 0.3
+    },
+    {
+      "sigma_q": 0.3544907701811032,
+      "sigma_m": 0.0886226925452758,
+      "rho": 0.9
+    },
+    {
+      "sigma_q": 0.4962870782535445,
+      "sigma_m": 0.0886226925452758,
+      "rho": 0.3
+    },
+    {
+      "sigma_q": 0.4962870782535445,
+      "sigma_m": 0.0886226925452758,
+      "rho": 0.9
+    }
+  ],
+  "n_x": 64,
+  "block": 32,
+  "device": "cpu",
+  "approximation": "switching weights over independent fixed-model filters",
+  "discount": 0.99,
+  "false_alarm_quantile": 0.99,
+  "train_surprise_centre": 0.1822645678535593,
+  "train_surprise_drift": 0.3700606830771568,
+  "train_cusum_threshold": 11.044565768447573
+}

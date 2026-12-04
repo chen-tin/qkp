@@ -1,0 +1,83 @@
+{
+  "config": {
+    "study": "native_open_system_spotcheck",
+    "created_date": "2026-11-28",
+    "model": "two finite Fock oscillators, one q/p SUM, hbar=1",
+    "resource_sigma_absolute": 0.5,
+    "coupling": 1.0,
+    "gate_duration": 0.2,
+    "loss_rate": 0.1,
+    "dephasing_rate": 0.03,
+    "ancilla_loss_rate": 0.0,
+    "ancilla_dephasing_rate": 0.0,
+    "declared_time_unit": "arbitrary common unit, not calibrated seconds",
+    "noise": "Markovian photon loss and number-dephasing Lindblad generators; no added classical displacement",
+    "cutoffs": [
+      [
+        32,
+        40
+      ]
+    ],
+    "cases": [
+      {
+        "state": "superposition",
+        "axis": "q",
+        "noise": true,
+        "seed_case_index": 3
+      }
+    ],
+    "coherent_alpha": [
+      0.35,
+      0.2
+    ],
+    "superposition": "normalized |0>+0.6i|2>",
+    "rounds": 1,
+    "trajectories_per_noisy_job": 1024,
+    "direct_native_paths": 64,
+    "seed_entropy": 20261128,
+    "seed_namespace": 813,
+    "training_seeds": [],
+    "seed_mapping": "native integer -> SeedSequence(integer).spawn(1)[0]; identical mapping in batched extension",
+    "conditional_outcomes": [
+      -0.5,
+      0.0,
+      0.5
+    ],
+    "outcome_radius": 10.0,
+    "outcome_dy": 0.025,
+    "mesolve_atol": 1e-11,
+    "mesolve_rtol": 1e-10,
+    "ode_refinement_factor": 0.1,
+    "frobenius_markov_alpha": 0.01,
+    "linear_observable_z": 5.0,
+    "tolerances": {
+      "norm": 1e-07,
+      "density_trace": 1e-08,
+      "min_eigenvalue": -1e-08,
+      "endpoint_boundary": 0.001,
+      "cutoff_trace_distance": 0.002,
+      "deterministic_ode_frobenius": 1e-07,
+      "analytic_first_moment": 0.0003,
+      "homodyne_grid_mass": 0.0001,
+      "native_batched_same_seed_infidelity": 1e-10
+    },
+    "bootstrap_replicates": 400,
+    "bootstrap_seed": 20261128812,
+    "cpu_threads": 1,
+    "scientific_wall_cap_s": 120,
+    "supersedes_for_refinement": "ac71c636ea6a5280; original cutoffs/seed-plumbing failures preserved",
+    "physical_scope": "low-energy single finite-duration extraction, no decoder or logical fidelity",
+    "source_scope": "native FiniteGate.evolve plus qt.mcsolve same-operator batched extension, qt.mesolve reference",
+    "seed_cutoff_indices": [
+      1
+    ],
+    "continuation_from": "467fb7e3616b4cc7: interrupted after7jobs by4GiBRSSguard; complete remaining highcutoffjob in fresh process"
+  },
+  "sources": {
+    "experiments/spotcheck_open_system_native.py": "b2a4b6049c9bcddccaf016d6f37b1a4606f1b72ad748bdd0c08cd820599a28a7",
+    "quantum/finite_gate.py": "ab22c73754afcde84fd341798551300faf58b659d31560e85530b71f3cdc2444",
+    "quantum/quality.py": "7620dd543356ef14fe93f2c805bc308aa727a1e25e0cc000110c849709c6546e",
+    "quantum/measurement_benchmark.py": "d2d9ddcf51fdbfc3994e4dd497ea30330fb5699e506407a247881e19ddda76c0",
+    "quantum/qutip_reference.py": "c01d7112d3a47f1e68970ed374b25811d4f28463dfbf56983b6bc38e24545de5"
+  }
+}

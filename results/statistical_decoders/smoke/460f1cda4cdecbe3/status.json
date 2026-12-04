@@ -1,0 +1,44 @@
+{
+  "status": "complete_with_failures",
+  "finished_at": "2026-11-28T12:19:30.977920+00:00",
+  "elapsed_s": 0.32873108302010223,
+  "completed_cells": [
+    "nominal__nearest_lattice__s-1",
+    "nominal__nominal_bayes__s-1",
+    "nominal__logistic_parity__s0",
+    "nominal__logistic_jump__s0",
+    "nominal__learned_markov__s0",
+    "nominal__discounted_likelihood__s0",
+    "nominal__change_point__s0",
+    "nominal__model_average__s-1",
+    "nominal__gaussian_sum__s-1",
+    "nominal__gaussian_sum_robust__s-1",
+    "nominal__particle__s0",
+    "nominal__schedule_oracle__s-1",
+    "sigma_step__nearest_lattice__s-1",
+    "sigma_step__nominal_bayes__s-1",
+    "sigma_step__logistic_parity__s0",
+    "sigma_step__logistic_jump__s0",
+    "sigma_step__learned_markov__s0",
+    "sigma_step__discounted_likelihood__s0",
+    "sigma_step__change_point__s0",
+    "sigma_step__model_average__s-1",
+    "sigma_step__gaussian_sum__s-1",
+    "sigma_step__gaussian_sum_robust__s-1",
+    "sigma_step__particle__s0",
+    "sigma_step__schedule_oracle__s-1"
+  ],
+  "failures": [
+    {
+      "scenario": "nominal",
+      "method": "joint_imm",
+      "error": "AttributeError(\"'str' object has no attribute 'type'\")"
+    },
+    {
+      "scenario": "sigma_step",
+      "method": "joint_imm",
+      "error": "AttributeError(\"'str' object has no attribute 'type'\")"
+    }
+  ],
+  "results_sha256": "06108f7b73df213e61f295fe55e6124590341ed5b44dc4c70e25a2e5ff6f48a1"
+}

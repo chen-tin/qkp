@@ -40,3 +40,6 @@ results/runlog/
 
 # Smoke runs of the open-system decoder grid are throwaway; keep them out of git
 /results/open_system_decoders/smoke/
+
+# Third-party upstream clone used by the GQF spot check; pinned by commit in RESEARCH_NOTES.md, not vendored
+/results/open_source_spotcheck/*/gqf/setup/upstream/

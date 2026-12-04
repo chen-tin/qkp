@@ -1,0 +1,19 @@
+[
+  {
+    "job": 0,
+    "pid": 93916,
+    "exit_code": 1,
+    "peak_sampled_rss_bytes": 133185536,
+    "samples": 2,
+    "action": "completed",
+    "charged_wall_s": 1.0217899170238525,
+    "command": [
+      "/Users/christopherbabayan/programs/QUANTUM/qkp/.venv/bin/python",
+      "/Users/christopherbabayan/programs/QUANTUM/qkp/results/open_source_spotcheck/20261128/native/refine_retained_density.py",
+      "--run-job",
+      "/Users/christopherbabayan/programs/QUANTUM/qkp/results/open_source_spotcheck/20261128/native/refine_2820ff82dae3345e",
+      "--job",
+      "0"
+    ]
+  }
+]

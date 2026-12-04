@@ -1,9 +1,14 @@
 # Open-system decoder comparison on a GPU trajectory backend
 
-Status, 30 November 2026: **implemented, UNVALIDATED.** No output of this
-backend or experiment is a result. The validation checks listed at the end
-have not been run. The smoke configuration has been executed once, only to
-confirm that the code runs end to end.
+Status, 30 November 2026: **CPU component validation passed; noisy cutoff
+convergence inconclusive; CUDA unvalidated.** Eighteen deterministic channel
+checks against QuTiP and eighteen CPU/Torch trajectory comparisons passed.
+All twelve 4096/5120-level two-cycle cases passed numerical gates; only the
+no-added-noise control met the registered cutoff-equivalence criterion. The
+five noisy/controller comparisons were inconclusive. See the [validation
+report](../results/torch_open_system_validation/20261130/review_v1/report.md)
+and [registered protocol](torch_open_system_validation_2026-11-30.md).
+No decoder advantage or eight-cycle production accuracy follows from these checks.
 
 ## Question
 
@@ -23,6 +28,8 @@ Bayes variant is part of the design from the start.
 - `tests/test_torch_reference.py` contains interface checks only: decoder
   input, the independent switches, the seed-stream names and CUDA execution.
   It does not validate any numbers.
+- `experiments/validate_torch_reference.py` runs the separate numerical checks
+  and saves immutable source/config snapshots, raw states and result manifests.
 
 ## Model and conventions
 
@@ -97,8 +104,10 @@ equal to `.5(1-((2F_t-1)/(2F_0-1))^(1/t))`, which is a derived summary and not
 a sampled Bernoulli rate. Stage gates are the existing `quality.stage_gates`:
 norm, boundary population and inverse-CDF residual at every primitive stage.
 The modular-extraction trace error is checked when the Oscillator is built.
-No cutoff-equivalence analysis is implemented yet. The `±0.01` band convention
-applies once it is.
+The decoder-grid CLI does not perform cutoff-equivalence analysis itself.
+The separate validation runner applies a registered `±0.01` band to paired
+high-minus-low-cutoff mean logical fidelity, with nominal simultaneous
+Student-t intervals. Noisy cases were inconclusive at the registered sample size.
 
 ## How the GPU backend mirrors the CPU runner
 
@@ -114,7 +123,9 @@ applies once it is.
   and the named streams `SeedSequence([seed,7351/7352/7353])`, in the same
   order. Only the state-dependent auxiliary loss index is computed on the
   device and copied to the host for its binomial draw. This keeps
-  trajectory-by-trajectory equivalence testable. It has not been tested.
+  trajectory-by-trajectory equivalence testable. Eighteen CPU-device cases
+  passed, including all recorded common arrays and cycle-boundary conditional
+  states; CUDA equivalence has not been tested.
 - Decoders run on the host. They receive one argument, the wrapped reported
   syndrome. Loss counts, displacements and latent outcomes are stored only as
   diagnostics.
@@ -150,24 +161,47 @@ production cutoffs is unknown until measured.
 
 ## Validated vs not validated
 
-Done:
-- The existing test suite still passes, apart from failures that were already
-  present before this change (see the PR).
-- The interface tests in `tests/test_torch_reference.py` check that a decoder
-  receives only the wrapped reported syndrome, that each switch runs alone, that
-  the host seed-stream naming matches the CPU runner, and that the CUDA path
-  executes (when available).
-- `--smoke` ran end to end on CPU. The CUDA path also executed at smoke size on
-  one condition. This confirms execution only.
+Executed locally on 30 November (the linked manifests define the exact scope):
 
-**Not done (required before any number is interpreted):**
-1. Torch vs CPU `reference_runner.simulate` equivalence under shared random
-   inputs, trajectory by trajectory, on CPU and CUDA devices.
-2. Torch channel ports vs QuTiP `mesolve` at small cutoff: loss decay and
-   dephasing coherence decay.
-3. The noise-free limit reproduces the existing no-dissipation reference.
-4. Fock-cutoff convergence: paired fidelity differences within ±0.01 and
-   stage gates passing at the production cutoffs. At smoke cutoff 96 every
-   stage gate fails, as expected for such a small basis.
-5. A production GPU run, with measured runtime and memory.
-6. A complex64 deviation test, before complex64 is used for anything.
+- 18 deterministic channel checks: exact loss-count summation and 64/128-node
+  Gaussian quadrature agree with tighter QuTiP density solutions; maximum
+  trace distance `3.04e-14`. Collapse conventions are documented in the protocol.
+- 18 CPU/Torch complex128 comparisons at cutoffs 48/96, six cardinal states,
+  four trajectories/state and three cycles. Includes no added noise, isolated
+  loss/dephasing, AR(1) drift, all supported lumped switches, both resources,
+  a changing resource width, Bayes and the frozen LSTM. Maximum shared-array
+  difference `7.11e-13`, phase-aligned ket error `5.62e-14`.
+- 12 large-cutoff cases: 4096/5120 levels, two cycles, eight trajectories/state,
+  six configurations. Every recorded primitive stage passes default gates.
+  The no-added-noise control passes the registered mean-fidelity equivalence
+  check; the five noisy/controller cases are inconclusive. These are small-sample,
+  approximate Student-t intervals, not distribution-free coverage guarantees.
+- 14 complex64 deviation diagnostics at small cutoffs passed loose deviation
+  tolerances, but violate the default normalization gate (maximum `8.94e-7`
+  versus `1e-7`). Complex64 remains unsuitable under the current gates.
+- Fresh targeted regression checks: 46 passed and one CUDA check skipped;
+  exact command and elapsed time are in the canonical notebook. This is not a
+  fresh full-repository test result.
+
+Still required before treating the full decoder grid as physically converged:
+
+1. Noisy cutoff equivalence with adequate precision, under a new registered
+   plan; retain the current five inconclusive comparisons.
+2. The declared eight-cycle horizon and remaining noise/controller coverage.
+   The validation Bayes controller is the existing `bayes_gaussian` controller;
+   it does not validate the grid's heuristic matched/mismatched noise mapping.
+3. CUDA numerical equivalence and a measured production GPU run. No CUDA
+   device is present on this Mac; historical smoke execution is not validation.
+4. A complex64 strategy that passes the declared numerical gates, if needed.
+5. Separate checks of the finite-duration simultaneous Lindblad approximation
+   wherever that model is claimed. The Torch backend is a lumped port and does
+   not simulate ancilla dissipation during a coupled gate.
+
+Reproduce the CPU validation in fresh output directories:
+
+```sh
+OMP_NUM_THREADS=2 .venv/bin/python -m experiments.validate_torch_reference \
+  --phase core --out results/torch_open_system_validation/20261130/core_fresh
+OMP_NUM_THREADS=2 .venv/bin/python -m experiments.validate_torch_reference \
+  --phase cutoff --out results/torch_open_system_validation/20261130/cutoff_fresh
+```

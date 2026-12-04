@@ -1,0 +1,25 @@
+{
+  "status": "complete",
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.5",
+  "input_sha256": {
+    "core_v1/channel_checks.json": "721b82e5bddf7baea02966d816edc5cd4844b493f055aca1c79e45c5a7bcc736",
+    "core_v1/port_checks.json": "24a8ed10616ebaa3eebe8a7658d51e1eaa5e15a52173c49b5a271775da8e0496",
+    "cutoff_v1/cutoff_observations.json": "e9b2594e1e18b264cf582790c472bff3d38abb4558b1c1cd10d2de4a1b9ed254",
+    "cutoff_v1/cutoff_comparisons.json": "8660d4dcb1e76e857d529a51d30a21b5d9a0082d3880896259906c455f643d38"
+  },
+  "output_sha256": {
+    "01_implementation_checks.png": "8360e9018b5bd70b813b7389452fdb1a622a78a9c6c32f49cfc0006fc1d8048e",
+    "01_implementation_checks.svg": "1ed0333dd47d81495e8e57017bce5489677b2eac08473a8a33d217c8c6eddaad",
+    "02_cutoff_convergence.png": "88acc3b66482ceb4ee8473f13e5bf652de55910e7434359db1a9d5ecf5f20870",
+    "02_cutoff_convergence.svg": "981ac01b3c1777f7d0b7e30492eaec3ebaf1e24f4d17a9e0e1b1c2fdcdd617f3",
+    "03_numerical_gates.png": "5ef9b6c34312ae803cf4ba4fc571e85be972afcb78622c5dac66ac1b7a51c288",
+    "03_numerical_gates.svg": "a594b3161de7cc863b474bbe0ce251b28cc5b69c5aae2cd18cd9b8e29f42c28d",
+    "README.md": "b2c33eeffec36b6801657e011a1652a1ba821e4485f811f228dfaaa1170f7e82",
+    "plot_data.json": "58e9dcdfb44141046fe6c328eb61d5b46af3164c82703e5d9e5d2f03ce2d4010",
+    "plot_torch_validation.py": "76c071f9ac79f7b7dfbd18c8e98d6e33ef59c078369aa2b1b81b84d6b3c3d5be"
+  },
+  "new_simulations": 0,
+  "source_json_hash_checks": 4,
+  "scope": "Visual rendering of existing observations and registered decisions; no new inference."
+}

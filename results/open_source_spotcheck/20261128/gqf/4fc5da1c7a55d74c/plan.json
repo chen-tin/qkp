@@ -1,0 +1,76 @@
+{
+  "scope": "shared idle cavity photon-loss component; not full GKP/sBs protocol",
+  "upstream_url": "https://github.com/Matteo-Puviani/GQF",
+  "upstream_commit": "c9ab1ef2b3ff6fa6d6d24cd95fbd06e2872e016d",
+  "upstream_class": "MESolve",
+  "upstream_methods": [
+    "f_fast",
+    "RK4"
+  ],
+  "compatibility": "constructor docstring indentation only; all numerical method text unchanged",
+  "noise_level": "low",
+  "Hamiltonian": "off",
+  "qubit_index": 1,
+  "qubit_convention": "author sigmap=[[0,0],[1,0]] annihilates |1>; this stationary qubit decouples",
+  "cavity_Ts": 610.0,
+  "qubit_T1": 280.0,
+  "qubit_T2": 238.0,
+  "time_units": "arbitrary author-declared common time unit; no hardware calibration claim",
+  "integrated_cavity_loss": [
+    0.05,
+    0.2
+  ],
+  "times": [
+    30.5,
+    122.0
+  ],
+  "distribution": "Markovian Lindblad D[a]; transmissivity exp(-time/Ts), no classical displacement",
+  "cutoffs": [
+    8,
+    12,
+    16
+  ],
+  "rk4_steps": [
+    32,
+    64,
+    128
+  ],
+  "input_states": {
+    "coherent": {
+      "alpha_real": 0.4,
+      "alpha_imag": 0.2
+    },
+    "superposition": "(|0>+i|2>)/sqrt(2)"
+  },
+  "initial_prep": "same normalized finite-cutoff pure input supplied to each engine",
+  "local_engine": "quantum.channels.pure_loss; exact loss-Kraus trajectory implementation",
+  "mc_trials": 16384,
+  "mc_seeds": [
+    262611280,
+    262611281,
+    262611282
+  ],
+  "mc_streams": "SeedSequence(seed, spawn_key=(state_index, integrated_loss_index)); disjoint condition/seed streams",
+  "mc_cutoff": 16,
+  "mc_observables": [
+    "n",
+    "q",
+    "p",
+    "X02",
+    "Y02"
+  ],
+  "mc_split": "fresh spotcheck namespace GQF 20261128; physical inputs fixed, no training",
+  "mc_uncertainty": "simultaneous 95% normal-approximation intervals over 60 expectation comparisons; independent trajectories, seed spread separate",
+  "gates": {
+    "deterministic_trace_distance": 2e-05,
+    "rk4_trace_distance": 2e-05,
+    "cutoff_trace_distance": 2e-05,
+    "trace_error": 2e-05,
+    "minimum_eigenvalue": -2e-06,
+    "rhs_max_abs_error": 2e-07,
+    "mc_abs_floor": 2e-05
+  },
+  "wall_budget_s": 600,
+  "device": "CPU",
+  "threads": 1
+}

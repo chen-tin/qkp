@@ -1,0 +1,85 @@
+{
+  "status": "complete_bounded_spotchecks",
+  "updated_at": "2026-11-28T21:17:35.227574+00:00",
+  "scientific_launches_recorded": [
+    {
+      "workstream": "native",
+      "plan_path": "results/open_source_spotcheck/20261128/native/ac71c636ea6a5280/plan.json",
+      "plan_sha256": "4771f057d362d9b951164cf7a42484ef4982d7c3126e6aa640e97ee45fa24f5b"
+    },
+    {
+      "workstream": "gqf",
+      "run_id": "4fc5da1c7a55d74c",
+      "plan_path": "results/open_source_spotcheck/20261128/gqf/4fc5da1c7a55d74c/plan.json",
+      "plan_sha256": "680b2c6d36fc4f4eedb407f6d9771833e9a3e93021515154c7f22585f9777458"
+    },
+    {
+      "workstream": "native_refinement",
+      "run_id": "467fb7e3616b4cc7",
+      "plan_path": "results/open_source_spotcheck/20261128/native/467fb7e3616b4cc7/plan.json",
+      "plan_sha256": "69ca614af56530ec23ec5e8be9c38ff3e16eb87e6f0f71f5c7cc4893051c8780"
+    },
+    {
+      "workstream": "strawberryfields",
+      "run_id": "b9cb2b77503dd440",
+      "plan_path": "results/open_source_spotcheck/20261128/strawberryfields/b9cb2b77503dd440/plan.json",
+      "plan_sha256": "3adea87525c57de2dea7263b60dd337a03b3180e77d748b48e458c740bb98e9c"
+    },
+    {
+      "workstream": "native_retained_mc_refinement",
+      "run_id": "refine_2820ff82dae3345e",
+      "plan_path": "results/open_source_spotcheck/20261128/native/refine_2820ff82dae3345e/plan.json",
+      "plan_sha256": "2222585335dd547eba112b0b357cc1b858665711165c439c67c8c1d86422a120"
+    },
+    {
+      "workstream": "native_retained_mc_refinement_type_fix",
+      "run_id": "refine_26db838736ee5076",
+      "plan_path": "results/open_source_spotcheck/20261128/native/refine_26db838736ee5076/plan.json",
+      "plan_sha256": "35e3274f335e5cb0b83a936e4ceaecf8730afa4dfaab411705dd48435d4a67e7"
+    },
+    {
+      "workstream": "native_retained_reference_reporting_correction",
+      "run_id": "refine_a549c42b8caddc7c",
+      "plan_path": "results/open_source_spotcheck/20261128/native/refine_a549c42b8caddc7c/plan.json",
+      "plan_sha256": "0f19e67267e57819bde159e6fe385fd55052bb54af9123d25998001761d02abb"
+    },
+    {
+      "workstream": "native_final_retained_reference",
+      "run_id": "refine_0d6142f7a2d40636",
+      "plan_path": "results/open_source_spotcheck/20261128/native/refine_0d6142f7a2d40636/plan.json",
+      "plan_sha256": "eb36ef9b2bd636bfe1c7567c7a769e1cc0f046bb6132d19aaad4af7f681c4202",
+      "inherits_successful_job0": "refine_26db838736ee5076",
+      "remaining_new_deterministic_solves": 9,
+      "new_MC_shots": 0
+    }
+  ],
+  "workstreams": {
+    "strawberryfields": {
+      "status": "complete; registered checks pass",
+      "upstream": "strawberryfields0.23.0",
+      "environment": "isolated Python3.11",
+      "readiness_issue": "pkg_resources missing; setuptools80.9 pin installed",
+      "run_id": "b9cb2b77503dd440",
+      "prior_prepared_unrun": "52bb0bc859c54d60",
+      "result": "strawberryfields/b9cb2b77503dd440/result.json"
+    },
+    "gqf": {
+      "status": "complete; registered checks pass",
+      "upstream_commit": "c9ab1ef2b3ff6fa6d6d24cd95fbd06e2872e016d",
+      "readiness_issue": "upstream constructor docstring indentation; declared compatibility-only copy planned",
+      "run_id": "4fc5da1c7a55d74c",
+      "compatibility": "constructor docstring whitespace only; f_fast and RK4 byte/AST identical",
+      "result": "gqf/4fc5da1c7a55d74c/results.json"
+    },
+    "native": {
+      "status": "complete_after_explicit_numerical_refinement",
+      "independence": "shared QuTiP consistency control",
+      "run_id": "refine_0d6142f7a2d40636",
+      "first_result": "native/ac71c636ea6a5280/result.json",
+      "first_all_registered_checks_pass": false,
+      "evidence": "native/native_evidence.json",
+      "all_final_registered_checks_pass": true,
+      "original_coarse_positivity_failures": 5
+    }
+  }
+}

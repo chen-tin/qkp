@@ -1,0 +1,176 @@
+{
+  "schema": "native_open_system_spotcheck/1",
+  "status": "complete_after_explicit_numerical_refinement",
+  "comparison": "actual nativeFiniteGate.evolve and batchedsame-operator MC trajectories vs QuTiP mesolve density; sharedlibrary/operators, not independent externalengine",
+  "final_run": "results/open_source_spotcheck/20261128/native/refine_0d6142f7a2d40636",
+  "final_result": "results/open_source_spotcheck/20261128/native/refine_0d6142f7a2d40636/result.json",
+  "completed_density_jobs": 10,
+  "all_registered_final_checks_pass": true,
+  "zero_new_MCshots": true,
+  "reanalysis_new_MCshots": 0,
+  "final_reused_noisy_MC_trajectories": 8192,
+  "deterministic_ideal_calls": 2,
+  "actual_native_calls_final_dataset": 514,
+  "batched_same_operator_independent_paths": 7680,
+  "same_seed_plumbing_repeats_not_added_shots": 64,
+  "physical_scope": {
+    "hbar": 1,
+    "rounds": 1,
+    "data_states": [
+      "coherent alpha=.35+.2i",
+      "normalized |0>+.6i|2>"
+    ],
+    "ancilla": "finite-energy GKPplus, sigma=.5absolute quadratureunits; not additive readoutSD",
+    "coupling": 1,
+    "gate_duration": 0.2,
+    "data_loss_rate": 0.1,
+    "data_number_dephasing_rate": 0.03,
+    "rates_unit": "per declared common arbitrarytimeunit",
+    "ancilla_loss_rate": 0,
+    "ancilla_dephasing_rate": 0,
+    "classical_displacements": "none",
+    "cutoffs": [
+      [
+        24,
+        32
+      ],
+      [
+        32,
+        40
+      ]
+    ],
+    "seed_namespace": 813,
+    "training": "none"
+  },
+  "statistics": {
+    "mc_trace_distance_range": [
+      0.0005360552966263456,
+      0.008492886558347179
+    ],
+    "max_mc_frobenius": 0.010304344665505366,
+    "max_mc_frobenius_to_99percent_bound_ratio": 0.18324408260484376,
+    "max_ode_refinement_frobenius": 5.097188807602139e-09,
+    "min_candidate_eigenvalue": -1.4328031935372077e-09,
+    "min_finer_eigenvalue": -1.6016007755046572e-10,
+    "max_cutoff_trace_distance": 0.0003873206123300657,
+    "max_analytic_first_moment_difference": 5.784598363645088e-07
+  },
+  "uncertainty": "No MC interval for ODE/cutoff/refinement. Pointwise normal MC intervals for linearmeans and conservative per-job99percentFrobeniusMarkov checks only on1024path noisyjobs. IdealN=1arms have no MC uncertainty; legacyzero-widthCI/bound fields notapplicable.",
+  "prior_coarse_failed_jobs": [
+    {
+      "key": "coherent_p_noisy_Nd24_Na32",
+      "gates": [
+        "reference_positive"
+      ]
+    },
+    {
+      "key": "superposition_q_noisy_Nd24_Na32",
+      "gates": [
+        "reference_positive"
+      ]
+    },
+    {
+      "key": "superposition_p_noisy_Nd24_Na32",
+      "gates": [
+        "reference_positive"
+      ]
+    },
+    {
+      "key": "coherent_q_ideal_Nd32_Na40",
+      "gates": [
+        "reference_positive"
+      ]
+    },
+    {
+      "key": "coherent_q_noisy_Nd32_Na40",
+      "gates": [
+        "reference_positive"
+      ]
+    }
+  ],
+  "prior_coarse_failed_job_count": 5,
+  "all_original_failures_preserved": true,
+  "original_negative_controls": {
+    "initial_lowcutoff_run": "ac71c636ea6a5280",
+    "lower_cutoff_trace_distance_range": [
+      0.010777364564693182,
+      0.018528502862482442
+    ],
+    "same_seed_adapter": "initial int-versus-list semantics mismatched; spawnedchildfix independently tested",
+    "resource_interruption": "467fb7e3616b4cc7 stoppedafter7/10 at4GiBRSSwatchdog",
+    "failed_analysis_attempts": [
+      "2820: zero-collapse ketreturnbeforemetrics/raw",
+      "26db: successfuljob0raw+JSON then NumPybool stdoutfailure; data inherited by finalanalysis"
+    ],
+    "prepared_no_launch": "a549supersededpreparedtoinheritjob0ratherthanrepeatdeterministicsolve"
+  },
+  "charged_resources": {
+    "measured_stage_wall_s": 331.6597269169288,
+    "startup_analysis_allowance_s": 10.0,
+    "conservative_total_s": 341.6597269169288,
+    "total_budget_s": 600,
+    "within_budget": true,
+    "ledger": [
+      {
+        "stage": "initial lower-cutoff failedcontrols",
+        "seconds": 17.14784350001719
+      },
+      {
+        "stage": "higher-cutoff interruptedprocess",
+        "seconds": 109.8841037080274
+      },
+      {
+        "stage": "9238d31fa20529ad",
+        "seconds": 22.220467416977044
+      },
+      {
+        "stage": "cd5d70b8e57e37ff",
+        "seconds": 24.26237895898521
+      },
+      {
+        "stage": "b604b3d171aa7dfa",
+        "seconds": 26.373411207983736
+      },
+      {
+        "stage": "refine_2820ff82dae3345e",
+        "seconds": 1.0217899170238525
+      },
+      {
+        "stage": "refine_26db838736ee5076",
+        "seconds": 5.624616957968101
+      },
+      {
+        "stage": "nine final fresh densityrefinements",
+        "seconds": 118.83397749997675
+      },
+      {
+        "stage": "final cutoff summary",
+        "seconds": 6.291137749969494
+      }
+    ],
+    "initial_sampled_RSS_guard_failure_bytes": 4296507392,
+    "rss_cap_bytes": 4294967296,
+    "successful_continuation_peak_RSS_bytes": 2273034240,
+    "final_refinement_peak_RSS_bytes": 1714094080
+  },
+  "integrity": {
+    "verified_file_count": 70,
+    "mismatches": [],
+    "input_raw_hashes": "frozenfinalplan",
+    "source_snapshots": "eachrun/source_snapshot oranalysis_source.py",
+    "final_artifact_manifest_sha256": "01d9ccdb4e4a78089e677259d7ac78ecb4fc5798d96f0efb8ba9504edcf43521"
+  },
+  "software_tests": {
+    "passed": 5,
+    "elapsed_s": 0.98,
+    "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m pytest -q tests/test_spotcheck_open_system_native.py",
+    "test_source_sha256": "6d4b8c4b40153a037a62a84a835ac8c1cbe665b70265757f2f074868aa5df96a"
+  },
+  "limitations": [
+    "sameQuTiPlibrary/sharedHamiltonian/collapseoperators",
+    "single lowenergyextractiononly,notfullGKPdatamemory",
+    "endpointboundarychecksnotcontinuous-timecertificate",
+    "nohardwarevalidation",
+    "reusedMCobservationsnotindependentconfirmation"
+  ]
+}

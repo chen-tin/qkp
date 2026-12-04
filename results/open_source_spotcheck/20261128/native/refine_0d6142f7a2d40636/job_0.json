@@ -1,0 +1,62 @@
+{
+  "key": "coherent_q_ideal_Nd24_Na32",
+  "source_run": "467fb7e3616b4cc7",
+  "cutoffs": [
+    24,
+    32
+  ],
+  "case": {
+    "state": "coherent",
+    "axis": "q",
+    "noise": false
+  },
+  "trajectories_reused": 1,
+  "new_trajectories": 0,
+  "reference_min_eigenvalue": -1.2871303968568663e-09,
+  "finer_min_eigenvalue": -1.1469160344978606e-10,
+  "reference_trace": 1.0000000000000007,
+  "endpoint_data_boundary": 9.66361128184139e-08,
+  "endpoint_ancilla_boundary": 1.8579462775370484e-09,
+  "ode_refinement_frobenius": 3.86376942009596e-09,
+  "trace_distance_mc_vs_density": 4.097480866299459e-09,
+  "frobenius_mc_vs_density": 3.2557001897295778e-09,
+  "frobenius_99pct_markov_bound": null,
+  "mean_reference": [
+    0.4949747468305822,
+    0.2828424877103188,
+    0.4949747438241976,
+    1.1012783567021511e-16,
+    0.30682741724951224,
+    0.5095484622319578
+  ],
+  "mean_empirical": [
+    0.4949747468256945,
+    0.2828424877147326,
+    0.49497474383135937,
+    -1.0408340855860843e-17,
+    0.3068274172041306,
+    0.5095484621950237
+  ],
+  "mean_mc_se": null,
+  "mean_ci95": null,
+  "analytic_first_moment_max_difference": 2.247643003383537e-07,
+  "gates": {
+    "trajectory_norm": true,
+    "reference_trace": true,
+    "reference_positive": true,
+    "finer_reference_positive": true,
+    "endpoint_boundary": true,
+    "ode_refinement": true,
+    "homodyne_mass": true,
+    "linear_means": true,
+    "analytic_first_moments": true,
+    "native_batch_same_seed": true,
+    "ideal_state_deterministic_agreement": true
+  },
+  "all_job_gates_pass": true,
+  "elapsed_s": 4.510612916958053,
+  "monte_carlo_applicable": false,
+  "not_applicable_gates": [
+    "trajectory_density_conservative_mc_bound"
+  ]
+}
