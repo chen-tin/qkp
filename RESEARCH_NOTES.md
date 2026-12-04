@@ -1300,6 +1300,14 @@ Large-cutoff numerical12/12pass: max norm6.32827e-13, mean/individual boundary1.
 
 **Decision / limits:** Publication does not change any validation status above; noisy end-to-end results, CUDA and finite-energy hardware remain unvalidated.
 
+### 2026-12-03 — Gap analysis against the original proposal (read-only)
+
+**Question / purpose / status:** User asked which gaps remain between current evidence and the original proposal in [docs/user_research_notes_2026-11-19.md](docs/user_research_notes_2026-11-19.md). Completed read-only synthesis of this notebook's status table, the [E9–E15 audit](docs/e9_e15_audit_2026-11-28.md) and the paper-preparation list. No computation, literature search, training or run.
+
+**Result:** Complete within declared scope: stationary classical comparison (E0–E8, 61-setting heatmaps, LSTM size sweep) and bounded simulator component validation. Largest gaps relative to the proposal's own headings: gradual drift (E9 interrupted, about 1/6 point), unexpected changes (E10 not run), unseen conditions (E11 drift-LSTM checkpoints never evaluated); the only nonstationary evidence is the dev-stream Bayes/NL/IMM stress benchmark and the exploratory statistical-decoder study. No RL result exists (E15 DQN and E14 bit-LSTM not trained); multi-agent RL is design-only; Harbor is not adopted; decoder slot "4" remains unfilled (E13 not run). Finite-energy end-to-end noisy logical fidelity is not validated (Torch noisy cutoff equivalence inconclusive, CUDA/eight-cycle unvalidated, EC2 coverage 0/250). Literature reproductions remain unmatched or incomplete (Baireuther, Convy, Wan). E9–E15 raw caches are absent, so any paper use needs reruns with archival. Paper contribution is still undecided.
+
+**Decision / next step:** Recommended to the user: choose the contribution first; the shortest complete paper is a classical-displacement robustness study (full E9–E11 on test streams with learned decoders and archived caches), with simulator validation as supporting evidence and RL/multi-agent/finite-energy decoding either scoped as one bounded study each or moved to future work. No run authorized or launched.
+
 ## Paper preparation: remaining decisions and evidence gaps
 
 1. Define the main contribution: decoder robustness, simulator validation, or a staged study combining them. No novelty or state-of-the-art claim has been established by this notebook.
@@ -1340,6 +1348,62 @@ Per-seed LSTM rows are dropped from the E1–E6 views. Each dataset's embedded m
 **Checks actually executed:** The builder ran without errors and produced the expected row counts: 20 work items, 1,220 heatmap rows, 36 LSTM models and 104 statistical method×scenario cells. All page scripts pass `node --check`.
 
 **Decision / next step:** Rerun the builder and re-upload the datasets after new completed runs.
+
+**Addendum, same day: memory-vs-accuracy view.** The builder gained `memory()`, which needs torch, so run it with `.venv/bin/python`. It pairs a state size with accuracy for each decoder.
+- **State size:** for Bayes, the grid-filter belief entries `n_reg·n_e·n_x` from `noise_heatmaps.make_decoder` at the nominal cell with n_x=96: matched 5,664, fixed-nominal 9,312, switching 18,624, broad 74,496. For each LSTM, `2·hidden·layers` read from its checkpoint (main models 512; sweep 64–1,536). Nearest lattice is 0.
+- **Accuracy:** 1 − P_L(50), on the paired heatmap streams (dev split, 1,024 trials per cell).
+
+The 61-cell mean accuracies are matched Bayes 77.1%, LSTMs 63.3–73.5% and nearest lattice 66.1%. The best LSTM is the size-sweep 256×1 seed 2, at 73.5%. The Bayes state size reflects a discretisation choice and is not a minimal memory requirement. The nominal-cell accuracy cannot resolve differences above about 99.7% at 1,024 trials.
+
+**Addendum: Pareto frontiers.** The dashboard now computes two frontiers in the page itself (calculations `mem_pareto` and `cost_front`). A decoder is on a frontier when no other is both cheaper and more accurate; ties are not broken by uncertainty.
+
+1. **Memory vs 61-cell accuracy:**
+
+   | Decoder | Numbers carried | Accuracy |
+   | --- | ---: | ---: |
+   | Nearest lattice | 0 | 66.1% |
+   | LSTM sweep 32×1 | 64 | 68.6% |
+   | LSTM sweep 64×1 | 128 | 70.0% |
+   | LSTM sweep 32×3 | 192 | 71.8% |
+   | LSTM sweep 64×2 | 256 | 72.2% |
+   | LSTM sweep 64×3 | 384 | 72.3% |
+   | LSTM sweep 256×1 | 512 | 73.5% |
+   | Matched Bayes | 5,664 | 77.1% |
+
+   Each LSTM step is the best single seed at that size, so seed spread is not shown on the frontier.
+
+2. **Compute cost vs nominal time-averaged error,** from the existing [cost benchmark](results/benchmarks/cost_pareto.csv) produced by `experiments/benchmark_cost.py` on an RTX 5080 laptop GPU. The builder's new `cost()` step attaches it.
+   - On GPU time: nearest lattice (0.034 µs, 14.9%), then Bayes with a 64-point grid (1.15 µs, 0.147%).
+   - On peak GPU memory: LSTM-nominal (0.22 GB, 0.627%), then 64-point Bayes (0.42 GB, 0.147%).
+
+   The 64- to 192-point Bayes grids differ only within Monte Carlo noise, so the 96-point state used in the memory view overstates what the filter needs. No mean_ler standard error is stored for this benchmark.
+
+**Addendum, same day: ranking without matched Bayes (read-only).** The user asked for metrics without the matched Bayes filter, which receives the true σq, σm and ρ at every cell and is therefore an oracle reference, not a deployable decoder. I recomputed from heatmap run `e940f6fb63229b90` (the same 61 cells and 1,024 dev trials per cell; metric 1 − counts[49]/trials, higher is better; no-correction excluded) and the LSTM size-sweep CSV. 61-cell mean accuracy: Bayes broad 74.3%, Bayes fixed nominal 73.7%, LSTM trained at σq=0.26L 73.4%, sweep 256×1 seed 2 73.5%, best main broad LSTM 73.0%, Bayes switching 72.1%, nearest lattice 66.1%, hardware LSTMs 63.3–64.9%. Bayes broad has 0/1,024 errors at the nominal cell and beats NL in 45/61 cells. "Best-in-cell" counts include ties. No paired test was run, and the leading ~1-point gaps are not established as significant. Nothing was written to results/ and no compute was launched.
+
+### 2026-12-03 — Matplotlib figure notebooks for the results overview (reporting only)
+
+**Question / purpose / status:** The user asked for the dashboard's visualizations, plus the ranking without matched Bayes, rendered in matplotlib as Jupyter notebooks and PNGs and pushed as a PR. Completed as reporting infrastructure. No simulation, training, evaluation or validation was run, and no result changed.
+
+**Method and data:** [writeup/figures/make_notebooks.py](writeup/figures/make_notebooks.py) generates and executes seven notebooks. Notebooks 01–06 mirror the dashboard sections, and notebook 07 is the ranking without the matched (oracle) Bayes filter. Executing them writes 21 PNGs to [writeup/figures/png/](writeup/figures/png/). [writeup/figures/qkp_figs.py](writeup/figures/qkp_figs.py) loads data:
+- Most datasets come through the committed dashboard-builder dataset functions.
+- Memory sizes are computed in the same way as the dashboard (`make_decoder` at the nominal cell; LSTM 2·hidden·layers taken from the heatmap config training specs, so no checkpoints are needed).
+- GPU cost comes from `results/benchmarks/cost_pareto.csv`.
+
+The inputs are the same tracked files listed in the dashboard entry above. The figures were built in a separate git worktree on branch `results-figures`, because another session was running `experiments.benchmark_pareto_cpu --profile local` in the main tree. That benchmark, its results and the uncommitted builder edits (`memory`, `cost`, `cost_cpu`) are not part of this work.
+
+**Metric conventions:** These are unchanged from the dashboard entry:
+- shot failure is counts[49]/trials;
+- accuracy is 1 − P_L(50), on the dev split with 1,024 trials per cell;
+- E1–E4 and E6 use Wilson intervals;
+- E5 reports time-averaged error;
+- statistical decoders report terminal error at round 100 (mean, with min–max over seeds when the seeds differ);
+- deterministic validation errors carry no interval.
+
+**Checks actually executed:** `make_notebooks.py --kernel qkp` executed all seven notebooks without errors or warnings. The local environment was macOS, project .venv, Python 3.13.13, matplotlib 3.11.2, with nbformat/nbclient/ipykernel installed into the venv. The seven notebooks contain 21 inline images, and I inspected every PNG for overlaps. Notebook 07's printed table matches the ranking addendum above, from Bayes broad at 74.3% down to hardware LSTM seed 0 at 63.3%. No test suite was run, because no source code under test changed.
+
+**Interpretation and limits:** These are presentation-only figures. The scope caveats are in [writeup/figures/README.md](writeup/figures/README.md): classical displacement only, matched Bayes is an oracle, no paired significance test, Bayes memory is an implementation choice, and statistical results are exploratory.
+
+**Decision / next step:** Rerun `make_notebooks.py` after new completed runs. If the CPU Pareto benchmark completes and is reviewed, a cost-axis panel from its results can be added.
 
 ### YYYY-MM-DD — Descriptive work item
 
