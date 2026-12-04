@@ -94,7 +94,7 @@ def analyse(raws, config):
             boot = [{a: decay_rates(f, axes, rounds, b)[a] - gb[a] for a in "XYZ"} for b, gb in zip(boots, g0_boot)]
             se = {a: float(np.nanstd([x[a] for x in boot], ddof=1)) for a in "XYZ"}
             p = setting.get("ancilla_flip_probability") or setting.get("misassign_probability") or 0.
-            rows[name] = {"p": p, "gamma": {a: finite(v) for a, v in g.items()},
+            rows[name] = {"p": p, "gamma": {a: finite(v) for a, v in g.items()}, "_delta": delta,
                           "delta_gamma": {a: finite(v) for a, v in delta.items()}, "delta_gamma_se": se,
                           "cost_per_event": {a: finite(delta[a] / p) for a in "XYZ"} if p else None,
                           "_boot": boot}
@@ -104,7 +104,7 @@ def analyse(raws, config):
             return float(ps @ np.asarray(values) / (ps @ ps))
         fit = {}
         for a in "XYZ":
-            s = slope([rows[n]["delta_gamma"][a] for n in flips])
+            s = slope([rows[n]["_delta"][a] for n in flips])
             sb = np.array([slope([rows[n]["_boot"][i][a] for n in flips]) for i in range(config["bootstrap"])])
             lo, hi = np.nanpercentile(sb, [2.5, 97.5])
             fit[a] = {"slope_per_round_probability": s, "slope_se": float(np.nanstd(sb, ddof=1)), "nonfinite_bootstrap": int(np.isnan(sb).sum()),
@@ -117,12 +117,24 @@ def analyse(raws, config):
                 fit[a].update(sivak=SIVAK_SENSITIVITY[a], ratio_to_sivak=ratio,
                               ratio_ci95=[float(lo) * CONVERSION / SIVAK_SENSITIVITY[a],
                                           float(hi) * CONVERSION / SIVAK_SENSITIVITY[a]])
-        verdict = "explains" if all(.5 <= fit[a]["ratio_to_sivak"] <= 2 for a in SIVAK_SENSITIVITY) else "shortfall"
+        ratios = [fit[a]["ratio_to_sivak"] for a in SIVAK_SENSITIVITY]
+        if not all(math.isfinite(r) for r in ratios):
+            # The registered estimator is undefined (2F-1 <= 0 at the final cycle for some axis/setting).
+            verdict = "undefined"
+        else:
+            verdict = "explains" if all(.5 <= r <= 2 for r in ratios) else "shortfall"
         for r in rows.values():
-            r.pop("_boot")
+            r.pop("_boot"); r.pop("_delta")
         summary[dec] = {"rows": rows, "flip_fit": fit, "decision": verdict,
                         "base_vs_sivak": {a: {"model": rows["base"]["gamma"][a], "sivak": SIVAK_RATE[a]} for a in "XYZ"}}
     return summary
+
+
+def _f(x, spec):
+    try:
+        return format(float(x), spec)
+    except (TypeError, ValueError):
+        return str(x)
 
 
 def report(summary, config):
@@ -136,16 +148,17 @@ def report(summary, config):
         for a, f in s["flip_fit"].items():
             lo, hi = f["sensitivity_ci95"]
             sv = f.get("sivak", "")
-            rr = f"{f['ratio_to_sivak']:.2f} [{f['ratio_ci95'][0]:.2f}, {f['ratio_ci95'][1]:.2f}]" if sv != "" else ""
-            lines.append(f"| {a} | {f['slope_per_round_probability']:.3f} | {f['sensitivity_dgamma_dgamma1']:.4f} "
-                         f"[{lo:.4f}, {hi:.4f}] | {f['predicted']:.4f} | {sv} | {rr} |")
+            rr = (f"{_f(f['ratio_to_sivak'], '.2f')} [{_f(f['ratio_ci95'][0], '.2f')}, {_f(f['ratio_ci95'][1], '.2f')}]"
+                  if sv != "" else "")
+            lines.append(f"| {a} | {_f(f['slope_per_round_probability'], '.3f')} | {_f(f['sensitivity_dgamma_dgamma1'], '.4f')} "
+                         f"[{_f(lo, '.4f')}, {_f(hi, '.4f')}] | {_f(f['predicted'], '.4f')} | {sv} | {rr} |")
         lines += ["", "| setting | p | Δγ_X | Δγ_Y | Δγ_Z (per cycle ± SE) |", "|---|---|---|---|---|"]
         for name, r in s["rows"].items():
-            cells = [f"{r['delta_gamma'][a]:.2e} ± {r['delta_gamma_se'][a]:.1e}" for a in "XYZ"]
+            cells = [f"{_f(r['delta_gamma'][a], '.2e')} ± {_f(r['delta_gamma_se'][a], '.1e')}" for a in "XYZ"]
             lines.append(f"| {name} | {r['p']:g} | " + " | ".join(cells) + " |")
         b = s["base_vs_sivak"]
         lines += ["", "Base γ per cycle (model vs Sivak): " +
-                  ", ".join(f"{a} {b[a]['model']:.2e} vs {b[a]['sivak']:.2e}" for a in "XYZ"), ""]
+                  ", ".join(f"{a} {_f(b[a]['model'], '.2e')} vs {b[a]['sivak']:.2e}" for a in "XYZ"), ""]
     return "\n".join(lines) + "\n"
 
 
@@ -177,8 +190,22 @@ def main():
     ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--workers", type=int, default=1, help="concurrent cells on the one GPU (threads, shared operators)")
     ap.add_argument("--fast", action="store_true", help="skip basis changes for exactly-zero displacements")
+    ap.add_argument("--analyse-only", action="store_true",
+                    help="re-run only the registered analysis on an existing run's saved arrays and manifest")
     args = ap.parse_args()
     out = Path(args.out)
+    if args.analyse_only:
+        config = json.loads((out / "manifest.json").read_text())["config"]
+        raws = {(d, n): {"fidelity": np.load(out / f"{d}_{n}.npz")["fidelity"]}
+                for d in config["decoders"] for n in config["settings"]}
+        summary = analyse(raws, config)
+        runs = json.loads((out / "runs.json").read_text()) if (out / "runs.json").exists() else []
+        for dec in summary:
+            summary[dec]["all_gates_pass"] = all(r["gates_pass"] for r in runs if r["decoder"] == dec) if runs else None
+        save(out / "summary.json", clean(summary))
+        (out / "report.md").write_text(report(summary, config))
+        print((out / "report.md").read_text())
+        return
     if out.exists():
         sys.exit(f"refusing to overwrite {out}")
     out.mkdir(parents=True)
