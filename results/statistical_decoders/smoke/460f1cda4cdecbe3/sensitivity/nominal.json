@@ -1,0 +1,64 @@
+{
+  "nominal_grid": {
+    "episodes": 16,
+    "mean_absolute_probability_change": 0.00014412625734191084,
+    "max_absolute_probability_change": 0.008495748043060303,
+    "terminal_decision_disagreements": 0,
+    "all_round_disagreement_fraction": 0.0,
+    "refinement_s": 0.004808542027603835
+  },
+  "learned_markov_s0": {
+    "episodes": 16,
+    "mean_absolute_probability_change": 0.00025742727792611904,
+    "max_absolute_probability_change": 0.0038013573851293225,
+    "terminal_decision_disagreements": 0,
+    "all_round_disagreement_fraction": 0.0
+  },
+  "discounted_likelihood_s0": {
+    "episodes": 16,
+    "mean_absolute_probability_change": 0.0003265587440267189,
+    "max_absolute_probability_change": 0.0067993817488664066,
+    "terminal_decision_disagreements": 0,
+    "all_round_disagreement_fraction": 0.0
+  },
+  "change_point_s0": {
+    "episodes": 16,
+    "mean_absolute_probability_change": 0.00023284363716767663,
+    "max_absolute_probability_change": 0.00488765405660696,
+    "terminal_decision_disagreements": 0,
+    "all_round_disagreement_fraction": 0.0
+  },
+  "model_average": {
+    "episodes": 16,
+    "mean_absolute_probability_change": 0.00022664788611904323,
+    "max_absolute_probability_change": 0.004807187698789739,
+    "terminal_decision_disagreements": 0,
+    "all_round_disagreement_fraction": 0.0
+  },
+  "oracle_grid": {
+    "episodes": 16,
+    "terminal_disagreements": 0,
+    "all_round_disagreement_fraction": 0.0
+  },
+  "gaussian_sum": {
+    "episodes": 16,
+    "mean_absolute_probability_change": 6.334496997394383e-13,
+    "max_absolute_probability_change": 2.0729639752252622e-11,
+    "terminal_decision_disagreements": 0,
+    "all_round_disagreement_fraction": 0.0
+  },
+  "gaussian_sum_robust": {
+    "episodes": 16,
+    "mean_absolute_probability_change": 0.0005286454949964808,
+    "max_absolute_probability_change": 0.012067311727665023,
+    "terminal_decision_disagreements": 0,
+    "all_round_disagreement_fraction": 0.0
+  },
+  "particle": {
+    "episodes": 8,
+    "mean_absolute_probability_change": 0.00540773682964945,
+    "max_absolute_probability_change": 0.22919994669452726,
+    "terminal_decision_disagreements": 0,
+    "all_round_disagreement_fraction": 0.010416666666666666
+  }
+}

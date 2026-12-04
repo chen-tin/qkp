@@ -1,0 +1,52 @@
+{
+  "run_id": "e2352f69bed4e9a3",
+  "status": "complete",
+  "recorded_cells": 200,
+  "registered_cells": 200,
+  "failed_arms": 0,
+  "sealed_artifacts_verified": 313,
+  "active_and_snapshot_source_files_verified": 27,
+  "source_mismatches": [],
+  "analysis_manifest_mismatches": [],
+  "prediction_replay_mismatches": [],
+  "results_sha256": "65c56fdfe4d9d6fdc91ced2a3186e0a898560a178313854b69c19eedbee70399",
+  "artifact_manifest_sha256": "5ef8ce5c9e36d6daf30f27c65fe4901a529cce3b510338ed4d9df7c9385906b6",
+  "analysis_manifest_sha256": "ea87163fe1072adc498645c0e09badd1a77618f5ea3efa6c290877916a8fea1a",
+  "targeted_tests_passed": 42,
+  "same_support_posthoc_comparisons": {
+    "telegraph": {
+      "baseline": "same six-expert-bank nominal expert (wider increment support)",
+      "baseline_errors": 191,
+      "candidate_errors": 165,
+      "paired": {
+        "difference": -0.0126953125,
+        "ci95": [
+          -0.02561178305552045,
+          0.0003034986652988951
+        ],
+        "worse": 21,
+        "better": 47,
+        "exact_mcnemar_p": 0.0021862431776861714,
+        "interval": "Bonferroni simultaneous marginal Clopper-Pearson discordance intervals"
+      },
+      "scope": "post-hoc sensitivity diagnostic, no multiplicity correction or retuning"
+    },
+    "sigma_step": {
+      "baseline": "same six-expert-bank nominal expert (wider increment support)",
+      "baseline_errors": 137,
+      "candidate_errors": 115,
+      "paired": {
+        "difference": -0.0107421875,
+        "ci95": [
+          -0.022308620546126895,
+          0.0009064188594073985
+        ],
+        "worse": 16,
+        "better": 38,
+        "exact_mcnemar_p": 0.003838265880326096,
+        "interval": "Bonferroni simultaneous marginal Clopper-Pearson discordance intervals"
+      },
+      "scope": "post-hoc sensitivity diagnostic, no multiplicity correction or retuning"
+    }
+  }
+}

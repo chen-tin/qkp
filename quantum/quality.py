@@ -29,6 +29,12 @@ class Physics:
     gate_ancilla_cutoff: int = 512
     ancilla_loss_rate: float = 0.
     ancilla_dephasing_rate: float = 0.
+    # Transmon-ancilla jump channels (docs/transmon_jumps_2026-12-04.md).
+    # Per syndrome round; sizes in absolute units (flip length in units of L).
+    ancilla_flip_probability: float = 0.
+    ancilla_flip_length: float = 2.
+    misassign_probability: float = 0.
+    misassign_angle: float = 0.
     homodyne_radius: float = 60.
     homodyne_dy: float = .01
     max_joint_dimension: int = 2_000_000
@@ -55,6 +61,14 @@ class Physics:
             raise ValueError("gate_backend must be lumped or qutip")
         if self.ancilla_loss_rate < 0 or self.ancilla_dephasing_rate < 0:
             raise ValueError("Ancilla rates must be nonnegative")
+        if not 0 <= self.ancilla_flip_probability <= 1 or not 0 <= self.misassign_probability <= 1:
+            raise ValueError("Jump probabilities must lie in [0,1]")
+        if self.ancilla_flip_length <= 0 or self.misassign_angle < 0:
+            raise ValueError("Positive flip length and nonnegative misassignment angle required")
+        if self.misassign_probability and not self.misassign_angle:
+            raise ValueError("Misassignment with zero angle is a no-op: set misassign_angle")
+        if self.gate_backend != "lumped" and (self.ancilla_flip_probability or self.misassign_probability):
+            raise ValueError("Transmon jump channels are defined for the lumped backend only")
         if self.gate_backend != "qutip" and (self.ancilla_loss_rate or self.ancilla_dephasing_rate):
             raise ValueError("Ancilla dissipation requires the explicit qutip gate backend")
         if min(self.gate_ancilla_cutoff, self.max_joint_dimension, self.homodyne_radius, self.homodyne_dy, self.max_gate_scratch_mb) <= 0:

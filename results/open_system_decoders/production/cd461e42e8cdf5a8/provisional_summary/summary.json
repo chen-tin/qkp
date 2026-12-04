@@ -1,0 +1,242 @@
+{
+  "status": "UNVALIDATED (provisional): noisy cutoff convergence unresolved; not a decoder finding",
+  "run": "results/open_system_decoders/production/cd461e42e8cdf5a8",
+  "result_json_sha256": "a28a367a68f7851540ceaf77d1e5d1b311e735bab23adb764e5567668b332e62",
+  "npz_sha256": {
+    "N4096_loss-off_deph-off_disp-off_nearest.npz": "b050eb120743da0b594736f5bc873c9f313aaf4cb918d96dcecc7dfa6f680311",
+    "N4096_loss-off_deph-off_disp-off_bayes_matched.npz": "c0a97d88fe2ab469de05278778972dd853652c8e7c82aaea205febd9aa0c4eff",
+    "N4096_loss-off_deph-off_disp-off_bayes_mismatched.npz": "5f0f75a33ae8f515769f028d48a0c67887c92afbf2b72547e47bb0fe6f1b2847",
+    "N4096_loss-off_deph-off_disp-off_lstm_256x3_s0.npz": "93b56d45ab5c0f217c2e17e57152cbcb9bf8dadab3eb497094fc9c0feb5d09d8",
+    "N4096_loss-off_deph-off_disp-ar1_stress_nearest.npz": "3ec492735dd56258c0342387d57b6e53cfba2521a615470a6970e002f0340a26",
+    "N4096_loss-off_deph-off_disp-ar1_stress_bayes_matched.npz": "142f501ba71a62f635b962276daec5e8b72be9d0d9d75c9d66aac192a2718a1b",
+    "N4096_loss-off_deph-off_disp-ar1_stress_bayes_mismatched.npz": "e609bfb4c307e0f9628ad8df64e1debe3584f1989ce33a7680e94428ce97ddd9",
+    "N4096_loss-off_deph-off_disp-ar1_stress_lstm_256x3_s0.npz": "83880ec8c555ac5f1878e773c96b156d1ddee3930eb471690163a9ed8532f4f8",
+    "N4096_loss-hw_sivak_deph-off_disp-off_nearest.npz": "2346c5a5d0fcaa88f151763c67057044eb71dfd5ae6f85bd23e33eb6a51a3fa1",
+    "N4096_loss-hw_sivak_deph-off_disp-off_bayes_matched.npz": "cefd81c5d73a16b13bba8e18999cc0f50ba4e7cf69669b844c7934f4a3414904",
+    "N4096_loss-hw_sivak_deph-off_disp-off_bayes_mismatched.npz": "7e085f516226dc4875ab067fe939ee40ac6c3301f02caacef742e654538a9754",
+    "N4096_loss-hw_sivak_deph-off_disp-off_lstm_256x3_s0.npz": "b0d5d117d90eea6cd6cb677f88a3a7924115bcc173c93b8462dcaaf1cd71a33b",
+    "N4096_loss-hw_sivak_deph-off_disp-ar1_stress_nearest.npz": "117a1f0a81a570d7df33fe3dff4aa990934586e9f219b64c1af7868a964a8473",
+    "N4096_loss-hw_sivak_deph-off_disp-ar1_stress_bayes_matched.npz": "117a1f0a81a570d7df33fe3dff4aa990934586e9f219b64c1af7868a964a8473",
+    "N4096_loss-hw_sivak_deph-off_disp-ar1_stress_bayes_mismatched.npz": "16092a6e6055195f9917e41d383a964467d56cc0d1038cb7e5e87e02b41a8acd",
+    "N4096_loss-hw_sivak_deph-off_disp-ar1_stress_lstm_256x3_s0.npz": "16092a6e6055195f9917e41d383a964467d56cc0d1038cb7e5e87e02b41a8acd",
+    "N4096_loss-stress_deph-off_disp-off_nearest.npz": "09db9b9002013201d9eb1e51399b3d186883214ee1fb7a2c9dc5cf2d71a10cc2",
+    "N4096_loss-stress_deph-off_disp-off_bayes_matched.npz": "bbd0d94e0e64172deba17cd975c289a0f4f9f856b90c6bcdcddac6f1c5498aae",
+    "N4096_loss-stress_deph-off_disp-off_bayes_mismatched.npz": "c5ac910eede80b332b897557a321c3a252ebe0f3924983d960be96c8982a3843",
+    "N4096_loss-stress_deph-off_disp-off_lstm_256x3_s0.npz": "6256cd13bbe4d6eef68b2a88ca952ff53a120978e9c65b890234c24d801d0f57",
+    "N4096_loss-stress_deph-off_disp-ar1_stress_nearest.npz": "1364c2bb486a82c46ca65914feaef090f39d1289bd5cb990ccd669f9b59c1799",
+    "N4096_loss-stress_deph-off_disp-ar1_stress_bayes_matched.npz": "9a54f480502ecae5b40b09f87978ac57c3a0ccbc870def40cb717602c58f3966",
+    "N4096_loss-stress_deph-off_disp-ar1_stress_bayes_mismatched.npz": "a47baa4918a7e2f8fc64eab40360200dcd9156db6b28d2f0d6afecc07de62f21",
+    "N4096_loss-stress_deph-off_disp-ar1_stress_lstm_256x3_s0.npz": "87df740c3b0802012e809404142858e7f494cec3504422a343f5304b61d23ce9",
+    "N4096_loss-off_deph-stress_low_disp-off_nearest.npz": "ad96c6489754c678764a5a9e735faca0ae7bf7a8e502a10fdaf3fa5012cf696f",
+    "N4096_loss-off_deph-stress_low_disp-off_bayes_matched.npz": "c6e8f42c5c2d22f958da3a52e57e68dc550a9b6c8e3e890d3fa41a7d2293987d",
+    "N4096_loss-off_deph-stress_low_disp-off_bayes_mismatched.npz": "6b8776b75cd06c01a84195cd287d61f203452e8304a7be61a29375fa610b2c21",
+    "N4096_loss-off_deph-stress_low_disp-off_lstm_256x3_s0.npz": "5de83fb74900559277293288f40c1f623af13d91ca865fa4f3b09973e0af4ab6",
+    "N4096_loss-off_deph-stress_low_disp-ar1_stress_nearest.npz": "810c663e81299a765c31101ce28d8201dc21bfe8d58d3e563a80adaca70402e8",
+    "N4096_loss-off_deph-stress_low_disp-ar1_stress_bayes_matched.npz": "a5d199e69191121f638ef938f46aa41897cbdead0b0d311f80a06803480ed1e0",
+    "N4096_loss-off_deph-stress_low_disp-ar1_stress_bayes_mismatched.npz": "216e6cf186179ea17b2df703961f84a8f8e7b8b927d42b11e7a3213e0a125dcd",
+    "N4096_loss-off_deph-stress_low_disp-ar1_stress_lstm_256x3_s0.npz": "66a195061f6ec75a08ff8cef0f947c01a543e9a6817e894a516406ee0dd612e6",
+    "N4096_loss-off_deph-stress_disp-off_nearest.npz": "835f465f465450a5c18a1b876f5e74d18a420fdb322cc4692fa900e4ed2a4601",
+    "N4096_loss-off_deph-stress_disp-off_bayes_matched.npz": "681711c8451693344bd519f1008fa0961dcb41e6aa83c4444ce22066f1775106",
+    "N4096_loss-off_deph-stress_disp-off_bayes_mismatched.npz": "fe60a6aeddbbdb7d9ae663f7bab86f96e7486d9b12e2aa1507c528172a33601d",
+    "N4096_loss-off_deph-stress_disp-off_lstm_256x3_s0.npz": "342ce26510559a5b274ed7e675b49b4c7b83c33d07f7ee10144a46b51fd50ec9",
+    "N4096_loss-off_deph-stress_disp-ar1_stress_nearest.npz": "9f2f3171c93dd223832a81e151907f94fa8456c9d30996c65e612b0c224459e5",
+    "N4096_loss-off_deph-stress_disp-ar1_stress_bayes_matched.npz": "7f4768f48c716adccf554518e76d8cb36b65d1e929ecedcc853f1fd53805b8c0",
+    "N4096_loss-off_deph-stress_disp-ar1_stress_bayes_mismatched.npz": "2417a0c699676a17b06935e2da28affba0d664cfc1172ab33ed1546be6a9ea6a",
+    "N4096_loss-off_deph-stress_disp-ar1_stress_lstm_256x3_s0.npz": "f502b37aec0fa3fab686cc039bd4f4450f5418d4f16d08e00224a25eac6434f3",
+    "N4096_loss-hw_sivak_deph-stress_low_disp-off_nearest.npz": "7ef103c165e617de4dd9e23f95922e36a0371ce1edf93aab6ecfe10b0f94c6c2",
+    "N4096_loss-hw_sivak_deph-stress_low_disp-off_bayes_matched.npz": "1bdc1be25ae21ef9740fdffffad368daf37e8aa31c0fc157721f631082ebc789",
+    "N4096_loss-hw_sivak_deph-stress_low_disp-off_bayes_mismatched.npz": "7c6e9ac3832ec57dd6d69e1232d632ea7f0c6c1b931e0026a506e1466bd0e5d2",
+    "N4096_loss-hw_sivak_deph-stress_low_disp-off_lstm_256x3_s0.npz": "1b645a2c6489337ed65991d421120134523a17e00f414a851cdabaed2915d3c2",
+    "N4096_loss-hw_sivak_deph-stress_low_disp-ar1_stress_nearest.npz": "10645df951df5065d967e20811d4ac3713d962fbdf209a6c0f8f64c86cadb7ea",
+    "N4096_loss-hw_sivak_deph-stress_low_disp-ar1_stress_bayes_matched.npz": "b6759f502172cd4e8ef84e7210102bd682924e439144e6436426590e0765cc60",
+    "N4096_loss-hw_sivak_deph-stress_low_disp-ar1_stress_bayes_mismatched.npz": "39ea18ac11900feadf0872058277e687a7f62fcfd8d260c15da6a65635e8c655",
+    "N4096_loss-hw_sivak_deph-stress_low_disp-ar1_stress_lstm_256x3_s0.npz": "3c16d28e1c176e7f158d8be7961da641ba406abfd1bbee0edd3573c8bf2decad",
+    "N4096_loss-stress_deph-stress_disp-off_nearest.npz": "e656df79c353beeb8648c8935334590df4d8b71b43b9ac1ee01533a488b34cd8",
+    "N4096_loss-stress_deph-stress_disp-off_bayes_matched.npz": "06cde8fccc604ef8c1ee56033923bef09a2732bf3cf77a162d2f3370e853143d",
+    "N4096_loss-stress_deph-stress_disp-off_bayes_mismatched.npz": "466aa472ee9fb439c569d7e84485251d1f5e82d210a8c5faf0ca475873548e3b",
+    "N4096_loss-stress_deph-stress_disp-off_lstm_256x3_s0.npz": "ea919a3d8a3af67e7dedcddd0d9cc7dd9460157289061793eb4b74f17866d861",
+    "N4096_loss-stress_deph-stress_disp-ar1_stress_nearest.npz": "12c6e67027bbcb60b0d0b80cc5677e640839db173fbe5513a964ae01844db1d9",
+    "N4096_loss-stress_deph-stress_disp-ar1_stress_bayes_matched.npz": "5d826bed8116aa62bb9b09af18f48e40ac46393113fb23d054b3fba7878d2dfc",
+    "N4096_loss-stress_deph-stress_disp-ar1_stress_bayes_mismatched.npz": "4630f62a45806213ab79027cbdc94ce2c751bb3cc2ff09d0cea11a4e8900a4ac",
+    "N4096_loss-stress_deph-stress_disp-ar1_stress_lstm_256x3_s0.npz": "231a1f3b3cb2c479cdd525ec6582d4b471c53f74497842f6e5a4fc68742acf8b",
+    "N5120_loss-off_deph-off_disp-off_nearest.npz": "853b04f0c533eb51a49184723008b9bf21a2ec99edaed2f7b90fce46822badbd",
+    "N5120_loss-off_deph-off_disp-off_bayes_matched.npz": "b1249173085c4507382df8b08df0f2f0df3d6dc930f3c947ee0949c43b7b7a1d",
+    "N5120_loss-off_deph-off_disp-off_bayes_mismatched.npz": "ef3a8443b9f9985b195a12040cac13a21f3748b48caaf0885450198d4e28b237",
+    "N5120_loss-off_deph-off_disp-off_lstm_256x3_s0.npz": "2243d0e9df93b9627e2fb08913ad6709284c97ec7e6ff4aa8bd5e655ab490f19",
+    "N5120_loss-off_deph-off_disp-ar1_stress_nearest.npz": "428481d1652c9861ddf512d0e6ac2695b9d32d09fc018a1a259dc09eec0f66b7",
+    "N5120_loss-off_deph-off_disp-ar1_stress_bayes_matched.npz": "816713a8d189b6796a74692a2b4b6a59fc29230581851007a47d3209618ba3f3",
+    "N5120_loss-off_deph-off_disp-ar1_stress_bayes_mismatched.npz": "0dcf5b71398049801a358087e4d72eab3c680a2202634a0ec7dc908a246efa05",
+    "N5120_loss-off_deph-off_disp-ar1_stress_lstm_256x3_s0.npz": "b3b85a47403e5d1b6847e9360f3fc677760f2bf5fa266a602282d2989295e72e",
+    "N5120_loss-hw_sivak_deph-off_disp-off_nearest.npz": "460eea08ace39f86a4607330061625cccd9f039c68d0176213cf5fa68b66c733",
+    "N5120_loss-hw_sivak_deph-off_disp-off_bayes_matched.npz": "460eea08ace39f86a4607330061625cccd9f039c68d0176213cf5fa68b66c733",
+    "N5120_loss-hw_sivak_deph-off_disp-off_bayes_mismatched.npz": "f4b90fbeac7f5fa10b7fcc3c376dae4171b48671d6b1d57e9d37c652a4db7f50",
+    "N5120_loss-hw_sivak_deph-off_disp-off_lstm_256x3_s0.npz": "3d97779031a32cc82fd8592dc4828f7e74a30d1c1a1c587673cee553cc2ed798",
+    "N5120_loss-hw_sivak_deph-off_disp-ar1_stress_nearest.npz": "3b5e02a7e6bf21688b6ffaae857421c8376f9fced738cecfd7ffab409ef77ad7",
+    "N5120_loss-hw_sivak_deph-off_disp-ar1_stress_bayes_matched.npz": "3b5e02a7e6bf21688b6ffaae857421c8376f9fced738cecfd7ffab409ef77ad7",
+    "N5120_loss-hw_sivak_deph-off_disp-ar1_stress_bayes_mismatched.npz": "edaf6c837acf69b81b99225da1edc30f5328267827a7cb058fb74395af95944e",
+    "N5120_loss-hw_sivak_deph-off_disp-ar1_stress_lstm_256x3_s0.npz": "42c1738954e4f1d1b74f957cc9388a8e7289e09eb33d3116c81f9b5c92254f69",
+    "N5120_loss-stress_deph-off_disp-off_nearest.npz": "ee364877140746b17daf086dea417a608976ac17170e2be6d167fa0793924096",
+    "N5120_loss-stress_deph-off_disp-off_bayes_matched.npz": "4c224ec05dc58193ec0cfc87c234da94a17d024291e0911808a7b4e4cf4ee3ed",
+    "N5120_loss-stress_deph-off_disp-off_bayes_mismatched.npz": "8b0b86e7651f94a6a85b11165e947b6c4e38bec12e8e6cacd860efabae4b97db",
+    "N5120_loss-stress_deph-off_disp-off_lstm_256x3_s0.npz": "87eacc5ac44c9fcffed081700d0fb0e867610028a19577e7011ebd38ffbf4614",
+    "N5120_loss-stress_deph-off_disp-ar1_stress_nearest.npz": "28c25b2d24a4145afb71078d2edf40531c4cfd2832dacdc006726db5113b8a03",
+    "N5120_loss-stress_deph-off_disp-ar1_stress_bayes_matched.npz": "4d0cde80f8dff25ea7f913c6668bacfa8a8e03ee773331bbf3841f845f57ffc2",
+    "N5120_loss-stress_deph-off_disp-ar1_stress_bayes_mismatched.npz": "d97753aa8a47936cfc8fc92c7f9719d57c9673cdca9d3c79e8ab3c8b8e326e20",
+    "N5120_loss-stress_deph-off_disp-ar1_stress_lstm_256x3_s0.npz": "852290af0ee8a8644a08c00d6e1f21ebc8ac75a8780d879f216987dda80d404f",
+    "N5120_loss-off_deph-stress_low_disp-off_nearest.npz": "112dc25fa481c23fbe78d6682f0dc6827f46aa8a89515874a993af83d3e85ed9",
+    "N5120_loss-off_deph-stress_low_disp-off_bayes_matched.npz": "0149324e5f3de7ed864d743e31123fde1eeb9d8ed27a11cf72084096d722ba61",
+    "N5120_loss-off_deph-stress_low_disp-off_bayes_mismatched.npz": "e47255cd06ba424e8d236897249d4d7feb4f70d12202d7147321147bdbe0dcca",
+    "N5120_loss-off_deph-stress_low_disp-off_lstm_256x3_s0.npz": "19a8aba9bd521811702a63b1048487c42b737105f5f24e005cc90ae66e5ae40b",
+    "N5120_loss-off_deph-stress_low_disp-ar1_stress_nearest.npz": "c9e66c776f36aa2d1c13491b47241b74eb37b1108992fa514792815e99e644e8",
+    "N5120_loss-off_deph-stress_low_disp-ar1_stress_bayes_matched.npz": "3bf61967ad6b45f083d6dd0e603ac785a6f0401c133f63ba94bf2101ede91c13",
+    "N5120_loss-off_deph-stress_low_disp-ar1_stress_bayes_mismatched.npz": "2453e94bfea64c374575c6893349a2efc8aa2584d247cd144e28b64a724b20af",
+    "N5120_loss-off_deph-stress_low_disp-ar1_stress_lstm_256x3_s0.npz": "06f31517bdf5545a49f4c0c6de4091ea1c3dc08de8ca9ce7b0e1f42b3bbb44d7",
+    "N5120_loss-off_deph-stress_disp-off_nearest.npz": "891261b1310cd665542c2c51cdae086d9cf36b57566c5a770e8d17a80da725fd",
+    "N5120_loss-off_deph-stress_disp-off_bayes_matched.npz": "d1f1cfb9b52bf5c3719fdb2dbd0869a4e7bb740cf09a06f7bc783d60908d1b5b",
+    "N5120_loss-off_deph-stress_disp-off_bayes_mismatched.npz": "47dfd859d8ba74384669b63b005cb413b1db52d873ae7a89ed104fce6402b4b6",
+    "N5120_loss-off_deph-stress_disp-off_lstm_256x3_s0.npz": "76d8968b6d866849878e9109f530a0315b71a60d57e8f55406df606bbf4f8701",
+    "N5120_loss-off_deph-stress_disp-ar1_stress_nearest.npz": "27413ed3902d4d213d906531c8519ef73df6bfc85529b85880657600bd63cc0d",
+    "N5120_loss-off_deph-stress_disp-ar1_stress_bayes_matched.npz": "cfac9ba427ccbf7313b1086905fe5e3a6e7899f1c9558d5630a46ae3ba6fe6be",
+    "N5120_loss-off_deph-stress_disp-ar1_stress_bayes_mismatched.npz": "028a264f53008446f2de25613a8d1e10632d8c927f22efbd9de08cc1da1e3c06",
+    "N5120_loss-off_deph-stress_disp-ar1_stress_lstm_256x3_s0.npz": "6fec5e1ca13377c324a9bf6ae565527ad8d9f88fe588644cc7d89c55b6e0f567",
+    "N5120_loss-hw_sivak_deph-stress_low_disp-off_nearest.npz": "6e6da74e28dd72f2194ccfafbc8aa4523467c4a8300adcee85255cd3556988a6",
+    "N5120_loss-hw_sivak_deph-stress_low_disp-off_bayes_matched.npz": "9af761a6a4913da92c705a8de19907266577d5c74a512fc41e341fbab8005b62",
+    "N5120_loss-hw_sivak_deph-stress_low_disp-off_bayes_mismatched.npz": "4f152608b6beebbd15f9082ac015ca29c6c093535b63d8020b5e901de78f0338",
+    "N5120_loss-hw_sivak_deph-stress_low_disp-off_lstm_256x3_s0.npz": "a481a8abb1cf00bf13e1842676bc01ed12581bec4f2ff0f0e66cfe4bd3e877a8",
+    "N5120_loss-hw_sivak_deph-stress_low_disp-ar1_stress_nearest.npz": "aba3c79a313983a7d9180952a15a0a79f15e09474c271a97bc2600f6fea9f3e8",
+    "N5120_loss-hw_sivak_deph-stress_low_disp-ar1_stress_bayes_matched.npz": "c2a6ac5f8c45bf6233ec93f14f31d011d4629f3c07b3e0e3ccb8b2b1556ec583",
+    "N5120_loss-hw_sivak_deph-stress_low_disp-ar1_stress_bayes_mismatched.npz": "8d6a6a069f0464df55b92908288e0088d79860d9c3636b1dd547c549747bf7e0",
+    "N5120_loss-hw_sivak_deph-stress_low_disp-ar1_stress_lstm_256x3_s0.npz": "364457a1ea17788dada803917b52b68e80fed3925b13e0464d7c2c8fdaac303a",
+    "N5120_loss-stress_deph-stress_disp-off_nearest.npz": "ff8d6f0e371cae9e23e5627f8f3c377f49f10948514f16589cf798ea4863d238",
+    "N5120_loss-stress_deph-stress_disp-off_bayes_matched.npz": "be6083020ad0c70672e1b4b25f9c0601f5afbab2b738984adbe9e49544446c8a",
+    "N5120_loss-stress_deph-stress_disp-off_bayes_mismatched.npz": "ae2ee789c76751b67765abfe45fc27b5c9ff79bdaa6e81e0a3724cff18d6e516",
+    "N5120_loss-stress_deph-stress_disp-off_lstm_256x3_s0.npz": "358d668f0d273fc39f7e86edf3d2cbac6194e860b41e41d6996850aa4b06702d",
+    "N5120_loss-stress_deph-stress_disp-ar1_stress_nearest.npz": "c67f1282fb419c5fdf08eba86f53f38565d33d9b1159f0ed10905ffb7476c260",
+    "N5120_loss-stress_deph-stress_disp-ar1_stress_bayes_matched.npz": "107306aef038132d9724ed527a38759f793b082cbc0abad9b38aafedd703e6ea",
+    "N5120_loss-stress_deph-stress_disp-ar1_stress_bayes_mismatched.npz": "a42bb33d740a61c23dfb0595a1df3c0053028f9f35d8d6d1a77c27f64735ecb7",
+    "N5120_loss-stress_deph-stress_disp-ar1_stress_lstm_256x3_s0.npz": "2bdbbb7064b9b5b106f6b2a670acedd30e88e0e2a5e0c008df6731fdabf994b5"
+  },
+  "metric": "six-state mean logical fidelity at final cycle; higher is better",
+  "cycle": 8,
+  "per_state": 64,
+  "trajectories_per_cell": 384,
+  "cutoffs": [
+    4096,
+    5120
+  ],
+  "decoders": [
+    "nearest",
+    "bayes_matched",
+    "bayes_mismatched",
+    "lstm_256x3_s0"
+  ],
+  "conditions": 14,
+  "interval": "95% normal, SE stratified by cardinal state; differences paired per trajectory",
+  "cutoff_band": 0.01,
+  "cutoff_check_note": "diagnostic, not a registered decision rule; unadjusted for multiplicity",
+  "cutoff_check_counts": {
+    "within_band": 16,
+    "inconclusive": 37,
+    "outside_band": 3
+  },
+  "all_stage_gates_pass": true,
+  "scope": "UNVALIDATED infrastructure output: no torch/CPU equivalence, mesolve, noise-free-limit or cutoff-convergence check has been run for this backend.",
+  "run_config": {
+    "schema": 1,
+    "profile": "production",
+    "status": "UNVALIDATED",
+    "seed": 26113001,
+    "data_delta": 0.3,
+    "logical_bins": 192,
+    "per_state": 64,
+    "rounds": 8,
+    "cutoffs": [
+      4096,
+      5120
+    ],
+    "sigma_m_over_L": 0.05,
+    "conditions": [
+      [
+        "off",
+        "off"
+      ],
+      [
+        "hw_sivak",
+        "off"
+      ],
+      [
+        "stress",
+        "off"
+      ],
+      [
+        "off",
+        "stress_low"
+      ],
+      [
+        "off",
+        "stress"
+      ],
+      [
+        "hw_sivak",
+        "stress_low"
+      ],
+      [
+        "stress",
+        "stress"
+      ]
+    ],
+    "displacement": [
+      "off",
+      "ar1_stress"
+    ],
+    "decoders": [
+      "nearest",
+      "bayes_matched",
+      "bayes_mismatched",
+      "lstm_256x3_s0"
+    ],
+    "measurement_resource": "smooth",
+    "gate_backend": "lumped",
+    "time_unit": "one QEC cycle (cycle_time=1)",
+    "loss_values": {
+      "off": 0.0,
+      "hw_sivak": 0.01614426229508197,
+      "stress": 0.1
+    },
+    "dephasing_values": {
+      "off": 0.0,
+      "stress_low": 0.001,
+      "stress": 0.01
+    },
+    "displacement_values": {
+      "off": [
+        0.0,
+        0.0
+      ],
+      "ar1_stress": [
+        0.05,
+        0.9
+      ]
+    },
+    "checkpoint_sha256": "5f4486abe6368d0e071722923c85cfee829b0583b75e0655da2c52e891a115af",
+    "device": "cuda",
+    "device_name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "dtype": "complex128",
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "qutip": "5.3.1",
+    "torch": "2.11.0+cu128"
+  },
+  "run_source_hashes": {
+    "experiments/open_system_decoders.py": "fdf398550ddde8404e7113a30e1ebf3c87adb708d626d78e0e966787e10d390f",
+    "quantum/torch_reference.py": "26c35b75b88dad08e9f2e1437ea103f7b61172e78297ddbaa4a2ae5c4f9c85b2",
+    "quantum/qutip_reference.py": "c01d7112d3a47f1e68970ed374b25811d4f28463dfbf56983b6bc38e24545de5",
+    "quantum/continuous_ancilla.py": "32a50a47a8ba8bb90686920a7fd0aa9cd0fdeb861d79367c406da234b8299616",
+    "quantum/reference_noise.py": "110f966222e8075f026300c5968eb4b0bfd3763b34c0ce85d50dd1741382ec6d",
+    "quantum/quality.py": "7620dd543356ef14fe93f2c805bc308aa727a1e25e0cc000110c849709c6546e",
+    "experiments/qutip_reference.py": "f4c3639de84f148b075e3437df0a034b6e5f3a8accfe16df41ea92da2c8abd4e",
+    "decoders/bayesian/grid_filter.py": "3a6befd5377552089d0b633a0689f043cd2dab9514d05cc0d6fa5acd877d7e06",
+    "simulator/sim.py": "90cf8a88cd14fe7f75e5bea7c64b8cedf98a8c7621d9d3487f699e55ac01d89e"
+  }
+}

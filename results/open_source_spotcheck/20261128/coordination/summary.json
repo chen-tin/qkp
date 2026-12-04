@@ -1,0 +1,329 @@
+{
+  "status": "completed_bounded_spotchecks",
+  "finished_at": "2026-11-28T21:16:33.142932+00:00",
+  "study": "open_source_engine_component_verification",
+  "subruns": [
+    {
+      "run": "strawberryfields/b9cb2b77503dd440",
+      "status": "complete",
+      "sealed_artifacts": 18,
+      "manifest_sha256": "29a27eb5b90b02cf90440e5b899b3628817bdb4b62574ae49af3536048d4a3fa",
+      "plan_sha256": "3adea87525c57de2dea7263b60dd337a03b3180e77d748b48e458c740bb98e9c",
+      "result_sha256": "8d71b22275139346c7ebcf594368d969c7232b0d5b3b3d82308a9cbca9539a85"
+    },
+    {
+      "run": "gqf/4fc5da1c7a55d74c",
+      "status": "complete",
+      "sealed_artifacts": 68,
+      "manifest_sha256": "d5f998c775309a9bb770d0a6d1ebc386cb280c8470677f1647712f0fa649ea66",
+      "plan_sha256": "680b2c6d36fc4f4eedb407f6d9771833e9a3e93021515154c7f22585f9777458",
+      "result_sha256": "2ea37585b3fae0904cdb18e71b8e81ea70121d510d5ee69b65537aeee21ead87"
+    },
+    {
+      "run": "native/9238d31fa20529ad",
+      "status": "complete",
+      "sealed_artifacts": 11,
+      "manifest_sha256": "4bf373e2ad27f774c94c411238c9d7abe20af25ebdbfbec06c6b62de1794c268",
+      "plan_sha256": "5f34e25d481c82b8bbf79f9247dded5cfcb085fda8677a6087705ddd7545add4",
+      "result_sha256": "bcff851934922850649cb9a9ac868b1fa0c5b4e38fdb23bd810986e8b6b83465"
+    },
+    {
+      "run": "native/ac71c636ea6a5280",
+      "status": "complete",
+      "sealed_artifacts": 20,
+      "manifest_sha256": "f10ae7dc92cb8f6c705ad8a47723c53f3fac5cd18320f61aae96697ff63fb21e",
+      "plan_sha256": "4771f057d362d9b951164cf7a42484ef4982d7c3126e6aa640e97ee45fa24f5b",
+      "result_sha256": "b581000360e8f161340db91d4f630044d1535e37eed6a39477d403a1d606c682"
+    },
+    {
+      "run": "native/b604b3d171aa7dfa",
+      "status": "complete",
+      "sealed_artifacts": 11,
+      "manifest_sha256": "3cd98d937053620ef9d9780c6c59375591cdbd9c50a1df51496991dc287a0969",
+      "plan_sha256": "6be817625389b3dd15b490344dbb730456dde322adde1d6066f3ce2afd2a739a",
+      "result_sha256": "2cac35ba3f9411f7bfe825d060751beacd1b5ad4ee06707b1d405ef73997fe29"
+    },
+    {
+      "run": "native/cd5d70b8e57e37ff",
+      "status": "complete",
+      "sealed_artifacts": 11,
+      "manifest_sha256": "0a1c2e859c9bd5093a8ab15c4160d07417de9a38338ff2acb3d672da32cc337e",
+      "plan_sha256": "54de9d099b96cf322f1d973f2963bc7d327957acfa5d207997d2bc92f19e80c8",
+      "result_sha256": "f98af6424e7dc0bddeddc961285bd4cd977d4fd00dfd74ae34c0dee3c26bf765"
+    },
+    {
+      "run": "native/refine_0d6142f7a2d40636",
+      "status": "complete",
+      "sealed_artifacts": 35,
+      "manifest_sha256": "01d9ccdb4e4a78089e677259d7ac78ecb4fc5798d96f0efb8ba9504edcf43521",
+      "plan_sha256": "eb36ef9b2bd636bfe1c7567c7a769e1cc0f046bb6132d19aaad4af7f681c4202",
+      "result_sha256": "7549df0c2b8306d94485b9dc7d92242ce0625adc2ba0660f6c5241d562a223fd"
+    }
+  ],
+  "external": {
+    "strawberryfields": {
+      "gkp_cases": 24,
+      "gaussian_cases": 2,
+      "registered_checks_pass": true,
+      "refinement_pass": true,
+      "metrics": {
+        "max_marginal_absolute_error": 8.675525753565339e-06,
+        "max_window_tv": 3.211410558327039e-06,
+        "max_coherent_overlap_error": 9.330636041582352e-09,
+        "density_relative_error": 2.4813132191984786e-08,
+        "gaussian_conditional_trace_distances": [
+          0.0006404952285598397,
+          0.0006416714770455907
+        ]
+      },
+      "readback": {
+        "status": "readback_complete",
+        "sealed_files_verified": 18,
+        "source_files_verified": 5,
+        "external_source_files_verified": 3,
+        "sealed_mismatches": [],
+        "local_source_mismatches": [],
+        "external_source_mismatches": [],
+        "metric_replay_mismatches": [],
+        "scope": "No new evolution; recompute saved metric/SE summaries and seals only",
+        "gaussian_seed_coupling": {
+          "within_case_unique_seeds": 1024,
+          "seed_overlap_between_cutoffs": 1023,
+          "unique_integer_seeds_union": 1025,
+          "interpretation": "two cutoffs are coupled through overlapping seed integers, not2048 independent replicates. Per-case MC intervals use1024 independent paths; no cross-cutoff independence assumed"
+        },
+        "outcome_conditioning": "unnormalized projected path outer products averaged then normalized; no average of individually normalized conditional paths",
+        "result_sha256": "8d71b22275139346c7ebcf594368d969c7232b0d5b3b3d82308a9cbca9539a85",
+        "original_artifact_manifest_sha256": "29a27eb5b90b02cf90440e5b899b3628817bdb4b62574ae49af3536048d4a3fa",
+        "setup_failures": "../setup/failures.json"
+      },
+      "report": "strawberryfields/b9cb2b77503dd440/report.md"
+    },
+    "gqf": {
+      "deterministic_cases": 36,
+      "refinement_cases": 20,
+      "mc_ensembles": 12,
+      "mc_trajectories": 196608,
+      "deterministic_pass": true,
+      "refinement_pass": true,
+      "observable_checks_pass": true,
+      "max_trace_distance_author_qutip": 1.6497033913359566e-07,
+      "max_trace_distance_empirical_author": 0.00454354286193831,
+      "readback": {
+        "status": "verified",
+        "sealed_files_verified": 68,
+        "sealed_hash_mismatches": [],
+        "raw_metric_replay_mismatches": [],
+        "active_source_mismatches": [],
+        "deterministic_rows_replayed": 36,
+        "mc_ensembles_replayed": 12,
+        "mc_trajectories_total": 196608,
+        "zero_standard_error_observables": 18,
+        "zero_se_note": "18 symmetry-fixed observables have zero sampled variance; finite interval width0 does not establish global state/channel certainty. Registered2e-5 deterministic floor applies to decisions.",
+        "results_sha256": "2ea37585b3fae0904cdb18e71b8e81ea70121d510d5ee69b65537aeee21ead87",
+        "artifact_manifest_sha256": "d5f998c775309a9bb770d0a6d1ebc386cb280c8470677f1647712f0fa649ea66",
+        "import_and_execution_log_created_at": "2026-11-28T21:04:43.725298+00:00",
+        "numerical_wall_s_excluding_imports": 4.9261773329926655,
+        "scientific_scope": "shared idle cavity photon-loss component; not full GKP/sBs protocol",
+        "mc_density_replay_max_abs_difference": 0.0,
+        "readback_python_numpy": "Python3.11,NumPy1.26.4",
+        "cross_environment_initial_receipt": "completion_receipt_cross_environment_initial.json",
+        "cross_environment_note": "Initial diagnostic readback used main Python3.13/NumPy2 and flagged differences up to2.084e-13 against an overly strict1e-14 diagnostic threshold. That initial receipt status was premature. Repeating with frozen scientific Python3.11/NumPy1.26.4 environment reproduces all12MC density matrices bitwise. Original results, raw data and scientific thresholds unchanged."
+      },
+      "report": "gqf/4fc5da1c7a55d74c/report.md"
+    }
+  },
+  "native_evidence": "native/native_evidence.json",
+  "native": {
+    "schema": "native_open_system_spotcheck/1",
+    "status": "complete_after_explicit_numerical_refinement",
+    "comparison": "actual nativeFiniteGate.evolve and batchedsame-operator MC trajectories vs QuTiP mesolve density; sharedlibrary/operators, not independent externalengine",
+    "final_run": "results/open_source_spotcheck/20261128/native/refine_0d6142f7a2d40636",
+    "final_result": "results/open_source_spotcheck/20261128/native/refine_0d6142f7a2d40636/result.json",
+    "completed_density_jobs": 10,
+    "all_registered_final_checks_pass": true,
+    "zero_new_MCshots": true,
+    "reanalysis_new_MCshots": 0,
+    "final_reused_noisy_MC_trajectories": 8192,
+    "deterministic_ideal_calls": 2,
+    "actual_native_calls_final_dataset": 514,
+    "batched_same_operator_independent_paths": 7680,
+    "same_seed_plumbing_repeats_not_added_shots": 64,
+    "physical_scope": {
+      "hbar": 1,
+      "rounds": 1,
+      "data_states": [
+        "coherent alpha=.35+.2i",
+        "normalized |0>+.6i|2>"
+      ],
+      "ancilla": "finite-energy GKPplus, sigma=.5absolute quadratureunits; not additive readoutSD",
+      "coupling": 1,
+      "gate_duration": 0.2,
+      "data_loss_rate": 0.1,
+      "data_number_dephasing_rate": 0.03,
+      "rates_unit": "per declared common arbitrarytimeunit",
+      "ancilla_loss_rate": 0,
+      "ancilla_dephasing_rate": 0,
+      "classical_displacements": "none",
+      "cutoffs": [
+        [
+          24,
+          32
+        ],
+        [
+          32,
+          40
+        ]
+      ],
+      "seed_namespace": 813,
+      "training": "none"
+    },
+    "statistics": {
+      "mc_trace_distance_range": [
+        0.0005360552966263456,
+        0.008492886558347179
+      ],
+      "max_mc_frobenius": 0.010304344665505366,
+      "max_mc_frobenius_to_99percent_bound_ratio": 0.18324408260484376,
+      "max_ode_refinement_frobenius": 5.097188807602139e-09,
+      "min_candidate_eigenvalue": -1.4328031935372077e-09,
+      "min_finer_eigenvalue": -1.6016007755046572e-10,
+      "max_cutoff_trace_distance": 0.0003873206123300657,
+      "max_analytic_first_moment_difference": 5.784598363645088e-07
+    },
+    "uncertainty": "No MC interval for ODE/cutoff/refinement. Pointwise normal MC intervals for linearmeans and conservative per-job99percentFrobeniusMarkov checks only on1024path noisyjobs. IdealN=1arms have no MC uncertainty; legacyzero-widthCI/bound fields notapplicable.",
+    "prior_coarse_failed_jobs": [
+      {
+        "key": "coherent_p_noisy_Nd24_Na32",
+        "gates": [
+          "reference_positive"
+        ]
+      },
+      {
+        "key": "superposition_q_noisy_Nd24_Na32",
+        "gates": [
+          "reference_positive"
+        ]
+      },
+      {
+        "key": "superposition_p_noisy_Nd24_Na32",
+        "gates": [
+          "reference_positive"
+        ]
+      },
+      {
+        "key": "coherent_q_ideal_Nd32_Na40",
+        "gates": [
+          "reference_positive"
+        ]
+      },
+      {
+        "key": "coherent_q_noisy_Nd32_Na40",
+        "gates": [
+          "reference_positive"
+        ]
+      }
+    ],
+    "prior_coarse_failed_job_count": 5,
+    "all_original_failures_preserved": true,
+    "original_negative_controls": {
+      "initial_lowcutoff_run": "ac71c636ea6a5280",
+      "lower_cutoff_trace_distance_range": [
+        0.010777364564693182,
+        0.018528502862482442
+      ],
+      "same_seed_adapter": "initial int-versus-list semantics mismatched; spawnedchildfix independently tested",
+      "resource_interruption": "467fb7e3616b4cc7 stoppedafter7/10 at4GiBRSSwatchdog",
+      "failed_analysis_attempts": [
+        "2820: zero-collapse ketreturnbeforemetrics/raw",
+        "26db: successfuljob0raw+JSON then NumPybool stdoutfailure; data inherited by finalanalysis"
+      ],
+      "prepared_no_launch": "a549supersededpreparedtoinheritjob0ratherthanrepeatdeterministicsolve"
+    },
+    "charged_resources": {
+      "measured_stage_wall_s": 331.6597269169288,
+      "startup_analysis_allowance_s": 10.0,
+      "conservative_total_s": 341.6597269169288,
+      "total_budget_s": 600,
+      "within_budget": true,
+      "ledger": [
+        {
+          "stage": "initial lower-cutoff failedcontrols",
+          "seconds": 17.14784350001719
+        },
+        {
+          "stage": "higher-cutoff interruptedprocess",
+          "seconds": 109.8841037080274
+        },
+        {
+          "stage": "9238d31fa20529ad",
+          "seconds": 22.220467416977044
+        },
+        {
+          "stage": "cd5d70b8e57e37ff",
+          "seconds": 24.26237895898521
+        },
+        {
+          "stage": "b604b3d171aa7dfa",
+          "seconds": 26.373411207983736
+        },
+        {
+          "stage": "refine_2820ff82dae3345e",
+          "seconds": 1.0217899170238525
+        },
+        {
+          "stage": "refine_26db838736ee5076",
+          "seconds": 5.624616957968101
+        },
+        {
+          "stage": "nine final fresh densityrefinements",
+          "seconds": 118.83397749997675
+        },
+        {
+          "stage": "final cutoff summary",
+          "seconds": 6.291137749969494
+        }
+      ],
+      "initial_sampled_RSS_guard_failure_bytes": 4296507392,
+      "rss_cap_bytes": 4294967296,
+      "successful_continuation_peak_RSS_bytes": 2273034240,
+      "final_refinement_peak_RSS_bytes": 1714094080
+    },
+    "integrity": {
+      "verified_file_count": 70,
+      "mismatches": [],
+      "input_raw_hashes": "frozenfinalplan",
+      "source_snapshots": "eachrun/source_snapshot oranalysis_source.py",
+      "final_artifact_manifest_sha256": "01d9ccdb4e4a78089e677259d7ac78ecb4fc5798d96f0efb8ba9504edcf43521"
+    },
+    "software_tests": {
+      "passed": 5,
+      "elapsed_s": 0.98,
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m pytest -q tests/test_spotcheck_open_system_native.py",
+      "test_source_sha256": "6d4b8c4b40153a037a62a84a835ac8c1cbe665b70265757f2f074868aa5df96a"
+    },
+    "limitations": [
+      "sameQuTiPlibrary/sharedHamiltonian/collapseoperators",
+      "single lowenergyextractiononly,notfullGKPdatamemory",
+      "endpointboundarychecksnotcontinuous-timecertificate",
+      "nohardwarevalidation",
+      "reusedMCobservationsnotindependentconfirmation"
+    ]
+  },
+  "integrity": {
+    "sealed_files_verified": 174,
+    "mismatches": []
+  },
+  "limitations": [
+    "Component checks at registered finite states, cutoffs, rates and single-extraction horizon only.",
+    "SF GKP checks use a raw filtered logical-zero input and filtered-plus ancilla, with two marginal distributions and four coherent-overlap probes; they are not full-state or full-logical-channel tomography.",
+    "SF Gaussian CPTP X,Y matrices are supplied by the declared analytic Van-Loan bridge; the backend independently applies the map/measurement, not the generator derivation.",
+    "SF noisy cutoffs share 1023 of 1024 integer seed identities; no pooling as 2048 independent paths.",
+    "GQF comparison covers idle cavity loss with stationary qubit only; constructor docstring indentation was repaired in a separate audited copy.",
+    "Native consistency shares QuTiP/operators and retains initial cutoff, seed-adapter, positivity and resource failures.",
+    "Native ideal zero-noise jobs have no Monte Carlo uncertainty; any noisy-job 99% Markov bound is per job, not simultaneous across the suite.",
+    "Deterministic discrepancy/refinement has no Monte Carlo CI; ensemble uncertainty is reported only for appropriate sampled observables.",
+    "No full GKP protocol, hardware, logical-fidelity convention, long-memory, or decoder-performance validation."
+  ],
+  "analysis_source_sha256": "62d89a0eff46f4039d17a215a604d5e2228f4835d9cc794e3f79748d33c1e259"
+}

@@ -1,0 +1,9 @@
+{
+  "n_x": 64,
+  "block": 32,
+  "device": "cpu",
+  "numerical_resets": 0,
+  "physical_experts": "independent full-history wrapped Gaussian grid filters",
+  "transition_approximation": "fixed expert states; aggregate regime weights only",
+  "grid_convergence": "not certified by cache extraction"
+}

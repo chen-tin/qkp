@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "scope": "three separately executed targeted unit suites; no new physical evolution",
+  "tests_passed": 10,
+  "suites": {
+    "sf": "3 passed in 0.22s",
+    "gqf": "2 passed in 0.05s",
+    "native": "5 passed in 3.72s"
+  },
+  "environments": {
+    "sf": "isolated Python3.11 Strawberry Fields env",
+    "gqf": "main Python3.13 for pure adapter/analytic tests; actual TensorFlow science/readback separately uses frozenPython3.11",
+    "native": "mainPython3.13 QuTiP5.3.1"
+  },
+  "test_sha256": {
+    "tests/test_spotcheck_strawberryfields.py": "0a313bdd71fbf6e61cb3b354b443914421174d663083f1e561b8a482e4a867d3",
+    "tests/test_spotcheck_gqf.py": "66d94499859076212da962e952df388d5bac29f653a8dbf3d7a3357a60587bd7",
+    "tests/test_spotcheck_open_system_native.py": "6d4b8c4b40153a037a62a84a835ac8c1cbe665b70265757f2f074868aa5df96a"
+  },
+  "negative_infrastructure_control": "validation_gqf_missing_pytest.log: frozen TensorFlow environment has no pytest; no package change, pure adapter tests executed in main env instead"
+}

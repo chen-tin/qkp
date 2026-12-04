@@ -1,0 +1,1608 @@
+{
+  "status": "complete",
+  "scope": "shared idle cavity photon-loss component; not full GKP/sBs protocol",
+  "deterministic": [
+    {
+      "state": "coherent",
+      "cutoff": 8,
+      "integrated_loss": 0.05,
+      "time": 30.5,
+      "rk4_steps": 32,
+      "trace_distance_vs_qutip": 6.76687765071309e-08,
+      "trace_distance_vs_analytic": null,
+      "rhs_max_abs_error": 2.8620026809729337e-11,
+      "mean_photon_error": 1.0340839018407877e-08,
+      "diagnostics": {
+        "trace_error": 1.1920928955078125e-07,
+        "hermiticity_error": 1.2573147792347858e-17,
+        "minimum_eigenvalue": -4.283294074980404e-08,
+        "edge_population": 1.4652691282535102e-09
+      },
+      "raw_file": "raw/coherent_N8_loss0.05_steps32.npz",
+      "passes": true
+    },
+    {
+      "state": "coherent",
+      "cutoff": 8,
+      "integrated_loss": 0.05,
+      "time": 30.5,
+      "rk4_steps": 64,
+      "trace_distance_vs_qutip": 1.6495694260769208e-07,
+      "trace_distance_vs_analytic": null,
+      "rhs_max_abs_error": 2.8620026809729337e-11,
+      "mean_photon_error": 6.319050877001686e-08,
+      "diagnostics": {
+        "trace_error": 1.1920928955078125e-07,
+        "hermiticity_error": 1.2573147792347858e-17,
+        "minimum_eigenvalue": -2.2191746218425124e-09,
+        "edge_population": 1.4652693502981151e-09
+      },
+      "raw_file": "raw/coherent_N8_loss0.05_steps64.npz",
+      "passes": true
+    },
+    {
+      "state": "coherent",
+      "cutoff": 8,
+      "integrated_loss": 0.05,
+      "time": 30.5,
+      "rk4_steps": 128,
+      "trace_distance_vs_qutip": 9.934496425409396e-08,
+      "trace_distance_vs_analytic": null,
+      "rhs_max_abs_error": 2.8620026809729337e-11,
+      "mean_photon_error": 5.519494028494165e-09,
+      "diagnostics": {
+        "trace_error": 1.1920928955078125e-07,
+        "hermiticity_error": 1.2573146965167246e-17,
+        "minimum_eigenvalue": -8.528049377787283e-09,
+        "edge_population": 1.4652701274542324e-09
+      },
+      "raw_file": "raw/coherent_N8_loss0.05_steps128.npz",
+      "passes": true
+    },
+    {
+      "state": "coherent",
+      "cutoff": 8,
+      "integrated_loss": 0.2,
+      "time": 122.0,
+      "rk4_steps": 32,
+      "trace_distance_vs_qutip": 4.79394963830228e-08,
+      "trace_distance_vs_analytic": null,
+      "rhs_max_abs_error": 2.8620026809729337e-11,
+      "mean_photon_error": 6.676101005353985e-09,
+      "diagnostics": {
+        "trace_error": 5.960464477539063e-08,
+        "hermiticity_error": 1.0558222674133001e-17,
+        "minimum_eigenvalue": -6.482993253342784e-09,
+        "edge_population": 5.127531732540547e-10
+      },
+      "raw_file": "raw/coherent_N8_loss0.2_steps32.npz",
+      "passes": true
+    },
+    {
+      "state": "coherent",
+      "cutoff": 8,
+      "integrated_loss": 0.2,
+      "time": 122.0,
+      "rk4_steps": 64,
+      "trace_distance_vs_qutip": 4.193418376519577e-08,
+      "trace_distance_vs_analytic": null,
+      "rhs_max_abs_error": 2.8620026809729337e-11,
+      "mean_photon_error": 6.202015456757692e-09,
+      "diagnostics": {
+        "trace_error": 1.1920928955078125e-07,
+        "hermiticity_error": 4.547473508864641e-13,
+        "minimum_eigenvalue": -1.6936512636789303e-08,
+        "edge_population": 5.127530622317522e-10
+      },
+      "raw_file": "raw/coherent_N8_loss0.2_steps64.npz",
+      "passes": true
+    },
+    {
+      "state": "coherent",
+      "cutoff": 8,
+      "integrated_loss": 0.2,
+      "time": 122.0,
+      "rk4_steps": 128,
+      "trace_distance_vs_qutip": 5.194534809224222e-08,
+      "trace_distance_vs_analytic": null,
+      "rhs_max_abs_error": 2.8620026809729337e-11,
+      "mean_photon_error": 9.462527539305654e-09,
+      "diagnostics": {
+        "trace_error": 1.1920928955078125e-07,
+        "hermiticity_error": 1.0558220192591163e-17,
+        "minimum_eigenvalue": -3.2634983604395984e-09,
+        "edge_population": 5.127528401871473e-10
+      },
+      "raw_file": "raw/coherent_N8_loss0.2_steps128.npz",
+      "passes": true
+    },
+    {
+      "state": "superposition",
+      "cutoff": 8,
+      "integrated_loss": 0.05,
+      "time": 30.5,
+      "rk4_steps": 32,
+      "trace_distance_vs_qutip": 4.7117429345122164e-08,
+      "trace_distance_vs_analytic": 4.7117933165058115e-08,
+      "rhs_max_abs_error": 1.1794208036423892e-10,
+      "mean_photon_error": 4.9644957034189474e-08,
+      "diagnostics": {
+        "trace_error": 5.960464477539063e-08,
+        "hermiticity_error": 0.0,
+        "minimum_eigenvalue": 0.0,
+        "edge_population": 0.0
+      },
+      "raw_file": "raw/superposition_N8_loss0.05_steps32.npz",
+      "passes": true
+    },
+    {
+      "state": "superposition",
+      "cutoff": 8,
+      "integrated_loss": 0.05,
+      "time": 30.5,
+      "rk4_steps": 64,
+      "trace_distance_vs_qutip": 1.3843651764966414e-07,
+      "trace_distance_vs_analytic": 1.3843601772859748e-07,
+      "rhs_max_abs_error": 1.1794208036423892e-10,
+      "mean_photon_error": 1.9622420266429685e-07,
+      "diagnostics": {
+        "trace_error": 2.384185791015625e-07,
+        "hermiticity_error": 0.0,
+        "minimum_eigenvalue": 0.0,
+        "edge_population": 0.0
+      },
+      "raw_file": "raw/superposition_N8_loss0.05_steps64.npz",
+      "passes": true
+    },
+    {
+      "state": "superposition",
+      "cutoff": 8,
+      "integrated_loss": 0.05,
+      "time": 30.5,
+      "rk4_steps": 128,
+      "trace_distance_vs_qutip": 1.539137599929677e-07,
+      "trace_distance_vs_analytic": 1.539142371518965e-07,
+      "rhs_max_abs_error": 1.1794208036423892e-10,
+      "mean_photon_error": 2.396347622557471e-07,
+      "diagnostics": {
+        "trace_error": 1.1920928955078125e-07,
+        "hermiticity_error": 0.0,
+        "minimum_eigenvalue": 0.0,
+        "edge_population": 0.0
+      },
+      "raw_file": "raw/superposition_N8_loss0.05_steps128.npz",
+      "passes": true
+    },
+    {
+      "state": "superposition",
+      "cutoff": 8,
+      "integrated_loss": 0.2,
+      "time": 122.0,
+      "rk4_steps": 32,
+      "trace_distance_vs_qutip": 6.773431400486363e-08,
+      "trace_distance_vs_analytic": 6.772505627139491e-08,
+      "rhs_max_abs_error": 1.1794208036423892e-10,
+      "mean_photon_error": 5.604219210919581e-08,
+      "diagnostics": {
+        "trace_error": 1.1920928955078125e-07,
+        "hermiticity_error": 0.0,
+        "minimum_eigenvalue": 0.0,
+        "edge_population": 0.0
+      },
+      "raw_file": "raw/superposition_N8_loss0.2_steps32.npz",
+      "passes": true
+    },
+    {
+      "state": "superposition",
+      "cutoff": 8,
+      "integrated_loss": 0.2,
+      "time": 122.0,
+      "rk4_steps": 64,
+      "trace_distance_vs_qutip": 5.900197090047489e-08,
+      "trace_distance_vs_analytic": 5.8997301918996736e-08,
+      "rhs_max_abs_error": 1.1794208036423892e-10,
+      "mean_photon_error": 1.2277174221697607e-07,
+      "diagnostics": {
+        "trace_error": 1.1920928955078125e-07,
+        "hermiticity_error": 0.0,
+        "minimum_eigenvalue": 0.0,
+        "edge_population": 0.0
+      },
+      "raw_file": "raw/superposition_N8_loss0.2_steps64.npz",
+      "passes": true
+    },
+    {
+      "state": "superposition",
+      "cutoff": 8,
+      "integrated_loss": 0.2,
+      "time": 122.0,
+      "rk4_steps": 128,
+      "trace_distance_vs_qutip": 1.5968937849542188e-07,
+      "trace_distance_vs_analytic": 1.596939727864504e-07,
+      "rhs_max_abs_error": 1.1794208036423892e-10,
+      "mean_photon_error": 4.1141030915348153e-08,
+      "diagnostics": {
+        "trace_error": 2.384185791015625e-07,
+        "hermiticity_error": 0.0,
+        "minimum_eigenvalue": 0.0,
+        "edge_population": 0.0
+      },
+      "raw_file": "raw/superposition_N8_loss0.2_steps128.npz",
+      "passes": true
+    },
+    {
+      "state": "coherent",
+      "cutoff": 12,
+      "integrated_loss": 0.05,
+      "time": 30.5,
+      "rk4_steps": 32,
+      "trace_distance_vs_qutip": 6.764895585261771e-08,
+      "trace_distance_vs_analytic": null,
+      "rhs_max_abs_error": 2.861045390105334e-11,
+      "mean_photon_error": 1.0330935856783796e-08,
+      "diagnostics": {
+        "trace_error": 1.1920928955078125e-07,
+        "hermiticity_error": 5.820766091346741e-11,
+        "minimum_eigenvalue": -4.283300114593658e-08,
+        "edge_population": 1.4392029980422015e-14
+      },
+      "raw_file": "raw/coherent_N12_loss0.05_steps32.npz",
+      "passes": true
+    },
+    {
+      "state": "coherent",
+      "cutoff": 12,
+      "integrated_loss": 0.05,
+      "time": 30.5,
+      "rk4_steps": 64,
+      "trace_distance_vs_qutip": 1.6496955994709082e-07,
+      "trace_distance_vs_analytic": null,
+      "rhs_max_abs_error": 2.861045390105334e-11,
+      "mean_photon_error": 6.317898626484464e-08,
+      "diagnostics": {
+        "trace_error": 1.1920928955078125e-07,
+        "hermiticity_error": 1.1368683772161603e-13,
+        "minimum_eigenvalue": -2.2171684488370147e-09,
+        "edge_population": 1.439203167448791e-14
+      },
+      "raw_file": "raw/coherent_N12_loss0.05_steps64.npz",
+      "passes": true
+    },
+    {
+      "state": "coherent",
+      "cutoff": 12,
+      "integrated_loss": 0.05,
+      "time": 30.5,
+      "rk4_steps": 128,
+      "trace_distance_vs_qutip": 9.93685170509548e-08,
+      "trace_distance_vs_analytic": null,
+      "rhs_max_abs_error": 2.861045390105334e-11,
+      "mean_photon_error": 5.509096623335097e-09,
+      "diagnostics": {
+        "trace_error": 1.1920928955078125e-07,
+        "hermiticity_error": 1.6186944378636876e-18,
+        "minimum_eigenvalue": -8.527696770954662e-09,
+        "edge_population": 1.4392029980422015e-14
+      },
+      "raw_file": "raw/coherent_N12_loss0.05_steps128.npz",
+      "passes": true
+    },
+    {
+      "state": "coherent",
+      "cutoff": 12,
+      "integrated_loss": 0.2,
+      "time": 122.0,
+      "rk4_steps": 32,
+      "trace_distance_vs_qutip": 4.792981522175358e-08,
+      "trace_distance_vs_analytic": null,
+      "rhs_max_abs_error": 2.861045390105334e-11,
+      "mean_photon_error": 6.697887994233653e-09,
+      "diagnostics": {
+        "trace_error": 5.960464477539063e-08,
+        "hermiticity_error": 1.101410734551481e-18,
+        "minimum_eigenvalue": -6.46982334373547e-09,
+        "edge_population": 3.2866214547941147e-15
+      },
+      "raw_file": "raw/coherent_N12_loss0.2_steps32.npz",
+      "passes": true
+    },
+    {
+      "state": "coherent",
+      "cutoff": 12,
+      "integrated_loss": 0.2,
+      "time": 122.0,
+      "rk4_steps": 64,
+      "trace_distance_vs_qutip": 4.196046173016943e-08,
+      "trace_distance_vs_analytic": null,
+      "rhs_max_abs_error": 2.861045390105334e-11,
+      "mean_photon_error": 6.2168016012886795e-09,
+      "diagnostics": {
+        "trace_error": 1.1920928955078125e-07,
+        "hermiticity_error": 1.1014109413466342e-18,
+        "minimum_eigenvalue": -1.6937535818328797e-08,
+        "edge_population": 3.28661976072822e-15
+      },
+      "raw_file": "raw/coherent_N12_loss0.2_steps64.npz",
+      "passes": true
+    },
+    {
+      "state": "coherent",
+      "cutoff": 12,
+      "integrated_loss": 0.2,
+      "time": 122.0,
+      "rk4_steps": 128,
+      "trace_distance_vs_qutip": 5.194270526127063e-08,
+      "trace_distance_vs_analytic": null,
+      "rhs_max_abs_error": 2.861045390105334e-11,
+      "mean_photon_error": 9.463363342954167e-09,
+      "diagnostics": {
+        "trace_error": 1.1920928955078125e-07,
+        "hermiticity_error": 5.820766091346741e-11,
+        "minimum_eigenvalue": -3.2653737491727952e-09,
+        "edge_population": 3.28661976072822e-15
+      },
+      "raw_file": "raw/coherent_N12_loss0.2_steps128.npz",
+      "passes": true
+    },
+    {
+      "state": "superposition",
+      "cutoff": 12,
+      "integrated_loss": 0.05,
+      "time": 30.5,
+      "rk4_steps": 32,
+      "trace_distance_vs_qutip": 4.711758390706635e-08,
+      "trace_distance_vs_analytic": 4.7117933165058115e-08,
+      "rhs_max_abs_error": 1.1794208036423892e-10,
+      "mean_photon_error": 4.9644957034189474e-08,
+      "diagnostics": {
+        "trace_error": 5.960464477539063e-08,
+        "hermiticity_error": 0.0,
+        "minimum_eigenvalue": 0.0,
+        "edge_population": 0.0
+      },
+      "raw_file": "raw/superposition_N12_loss0.05_steps32.npz",
+      "passes": true
+    },
+    {
+      "state": "superposition",
+      "cutoff": 12,
+      "integrated_loss": 0.05,
+      "time": 30.5,
+      "rk4_steps": 64,
+      "trace_distance_vs_qutip": 1.3843635913669787e-07,
+      "trace_distance_vs_analytic": 1.3843601772859748e-07,
+      "rhs_max_abs_error": 1.1794208036423892e-10,
+      "mean_photon_error": 1.9622420266429685e-07,
+      "diagnostics": {
+        "trace_error": 2.384185791015625e-07,
+        "hermiticity_error": 0.0,
+        "minimum_eigenvalue": 0.0,
+        "edge_population": 0.0
+      },
+      "raw_file": "raw/superposition_N12_loss0.05_steps64.npz",
+      "passes": true
+    },
+    {
+      "state": "superposition",
+      "cutoff": 12,
+      "integrated_loss": 0.05,
+      "time": 30.5,
+      "rk4_steps": 128,
+      "trace_distance_vs_qutip": 1.539139420596225e-07,
+      "trace_distance_vs_analytic": 1.539142371518965e-07,
+      "rhs_max_abs_error": 1.1794208036423892e-10,
+      "mean_photon_error": 2.396347622557471e-07,
+      "diagnostics": {
+        "trace_error": 1.1920928955078125e-07,
+        "hermiticity_error": 0.0,
+        "minimum_eigenvalue": 0.0,
+        "edge_population": 0.0
+      },
+      "raw_file": "raw/superposition_N12_loss0.05_steps128.npz",
+      "passes": true
+    },
+    {
+      "state": "superposition",
+      "cutoff": 12,
+      "integrated_loss": 0.2,
+      "time": 122.0,
+      "rk4_steps": 32,
+      "trace_distance_vs_qutip": 6.773710667373756e-08,
+      "trace_distance_vs_analytic": 6.772505627139491e-08,
+      "rhs_max_abs_error": 1.1794208036423892e-10,
+      "mean_photon_error": 5.604219210919581e-08,
+      "diagnostics": {
+        "trace_error": 1.1920928955078125e-07,
+        "hermiticity_error": 0.0,
+        "minimum_eigenvalue": 0.0,
+        "edge_population": 0.0
+      },
+      "raw_file": "raw/superposition_N12_loss0.2_steps32.npz",
+      "passes": true
+    },
+    {
+      "state": "superposition",
+      "cutoff": 12,
+      "integrated_loss": 0.2,
+      "time": 122.0,
+      "rk4_steps": 64,
+      "trace_distance_vs_qutip": 5.9003383439842665e-08,
+      "trace_distance_vs_analytic": 5.8997301918996736e-08,
+      "rhs_max_abs_error": 1.1794208036423892e-10,
+      "mean_photon_error": 1.2277174221697607e-07,
+      "diagnostics": {
+        "trace_error": 1.1920928955078125e-07,
+        "hermiticity_error": 0.0,
+        "minimum_eigenvalue": 0.0,
+        "edge_population": 0.0
+      },
+      "raw_file": "raw/superposition_N12_loss0.2_steps64.npz",
+      "passes": true
+    },
+    {
+      "state": "superposition",
+      "cutoff": 12,
+      "integrated_loss": 0.2,
+      "time": 122.0,
+      "rk4_steps": 128,
+      "trace_distance_vs_qutip": 1.596879960888268e-07,
+      "trace_distance_vs_analytic": 1.596939727864504e-07,
+      "rhs_max_abs_error": 1.1794208036423892e-10,
+      "mean_photon_error": 4.1141030915348153e-08,
+      "diagnostics": {
+        "trace_error": 2.384185791015625e-07,
+        "hermiticity_error": 0.0,
+        "minimum_eigenvalue": 0.0,
+        "edge_population": 0.0
+      },
+      "raw_file": "raw/superposition_N12_loss0.2_steps128.npz",
+      "passes": true
+    },
+    {
+      "state": "coherent",
+      "cutoff": 16,
+      "integrated_loss": 0.05,
+      "time": 30.5,
+      "rk4_steps": 32,
+      "trace_distance_vs_qutip": 6.764813488369287e-08,
+      "trace_distance_vs_analytic": null,
+      "rhs_max_abs_error": 2.861045390105334e-11,
+      "mean_photon_error": 1.0330935856783796e-08,
+      "diagnostics": {
+        "trace_error": 1.1920928955078125e-07,
+        "hermiticity_error": 5.820766091346741e-11,
+        "minimum_eigenvalue": -4.283300114593658e-08,
+        "edge_population": 7.812375553813477e-22
+      },
+      "raw_file": "raw/coherent_N16_loss0.05_steps32.npz",
+      "passes": true
+    },
+    {
+      "state": "coherent",
+      "cutoff": 16,
+      "integrated_loss": 0.05,
+      "time": 30.5,
+      "rk4_steps": 64,
+      "trace_distance_vs_qutip": 1.6497033913359566e-07,
+      "trace_distance_vs_analytic": null,
+      "rhs_max_abs_error": 2.861045390105334e-11,
+      "mean_photon_error": 6.317898626484464e-08,
+      "diagnostics": {
+        "trace_error": 1.1920928955078125e-07,
+        "hermiticity_error": 1.1368683772161603e-13,
+        "minimum_eigenvalue": -2.2171684488370147e-09,
+        "edge_population": 7.812375553813477e-22
+      },
+      "raw_file": "raw/coherent_N16_loss0.05_steps64.npz",
+      "passes": true
+    },
+    {
+      "state": "coherent",
+      "cutoff": 16,
+      "integrated_loss": 0.05,
+      "time": 30.5,
+      "rk4_steps": 128,
+      "trace_distance_vs_qutip": 9.936863374765475e-08,
+      "trace_distance_vs_analytic": null,
+      "rhs_max_abs_error": 2.861045390105334e-11,
+      "mean_photon_error": 5.509096623335097e-09,
+      "diagnostics": {
+        "trace_error": 1.1920928955078125e-07,
+        "hermiticity_error": 1.6186944378636876e-18,
+        "minimum_eigenvalue": -8.527696770954662e-09,
+        "edge_population": 7.812374039200539e-22
+      },
+      "raw_file": "raw/coherent_N16_loss0.05_steps128.npz",
+      "passes": true
+    },
+    {
+      "state": "coherent",
+      "cutoff": 16,
+      "integrated_loss": 0.2,
+      "time": 122.0,
+      "rk4_steps": 32,
+      "trace_distance_vs_qutip": 4.793010612053144e-08,
+      "trace_distance_vs_analytic": null,
+      "rhs_max_abs_error": 2.861045390105334e-11,
+      "mean_photon_error": 6.697887994233653e-09,
+      "diagnostics": {
+        "trace_error": 5.960464477539063e-08,
+        "hermiticity_error": 1.4210854715202004e-14,
+        "minimum_eigenvalue": -6.46982334373547e-09,
+        "edge_population": 9.798186974994344e-23
+      },
+      "raw_file": "raw/coherent_N16_loss0.2_steps32.npz",
+      "passes": true
+    },
+    {
+      "state": "coherent",
+      "cutoff": 16,
+      "integrated_loss": 0.2,
+      "time": 122.0,
+      "rk4_steps": 64,
+      "trace_distance_vs_qutip": 4.196149476953748e-08,
+      "trace_distance_vs_analytic": null,
+      "rhs_max_abs_error": 2.861045390105334e-11,
+      "mean_photon_error": 6.216801629044255e-09,
+      "diagnostics": {
+        "trace_error": 1.1920928955078125e-07,
+        "hermiticity_error": 1.1014109413466342e-18,
+        "minimum_eigenvalue": -1.6937535818328797e-08,
+        "edge_population": 9.798179401929654e-23
+      },
+      "raw_file": "raw/coherent_N16_loss0.2_steps64.npz",
+      "passes": true
+    },
+    {
+      "state": "coherent",
+      "cutoff": 16,
+      "integrated_loss": 0.2,
+      "time": 122.0,
+      "rk4_steps": 128,
+      "trace_distance_vs_qutip": 5.194344607951844e-08,
+      "trace_distance_vs_analytic": null,
+      "rhs_max_abs_error": 2.861045390105334e-11,
+      "mean_photon_error": 9.463363342954167e-09,
+      "diagnostics": {
+        "trace_error": 1.1920928955078125e-07,
+        "hermiticity_error": 5.820766091346741e-11,
+        "minimum_eigenvalue": -3.2653737491727952e-09,
+        "edge_population": 9.798175615397309e-23
+      },
+      "raw_file": "raw/coherent_N16_loss0.2_steps128.npz",
+      "passes": true
+    },
+    {
+      "state": "superposition",
+      "cutoff": 16,
+      "integrated_loss": 0.05,
+      "time": 30.5,
+      "rk4_steps": 32,
+      "trace_distance_vs_qutip": 4.7117585278524526e-08,
+      "trace_distance_vs_analytic": 4.7117933165058115e-08,
+      "rhs_max_abs_error": 1.1794208036423892e-10,
+      "mean_photon_error": 4.9644957034189474e-08,
+      "diagnostics": {
+        "trace_error": 5.960464477539063e-08,
+        "hermiticity_error": 0.0,
+        "minimum_eigenvalue": 0.0,
+        "edge_population": 0.0
+      },
+      "raw_file": "raw/superposition_N16_loss0.05_steps32.npz",
+      "passes": true
+    },
+    {
+      "state": "superposition",
+      "cutoff": 16,
+      "integrated_loss": 0.05,
+      "time": 30.5,
+      "rk4_steps": 64,
+      "trace_distance_vs_qutip": 1.3843635294084268e-07,
+      "trace_distance_vs_analytic": 1.3843601772859748e-07,
+      "rhs_max_abs_error": 1.1794208036423892e-10,
+      "mean_photon_error": 1.9622420266429685e-07,
+      "diagnostics": {
+        "trace_error": 2.384185791015625e-07,
+        "hermiticity_error": 0.0,
+        "minimum_eigenvalue": 0.0,
+        "edge_population": 0.0
+      },
+      "raw_file": "raw/superposition_N16_loss0.05_steps64.npz",
+      "passes": true
+    },
+    {
+      "state": "superposition",
+      "cutoff": 16,
+      "integrated_loss": 0.05,
+      "time": 30.5,
+      "rk4_steps": 128,
+      "trace_distance_vs_qutip": 1.5391397707581538e-07,
+      "trace_distance_vs_analytic": 1.539142371518965e-07,
+      "rhs_max_abs_error": 1.1794208036423892e-10,
+      "mean_photon_error": 2.396347622557471e-07,
+      "diagnostics": {
+        "trace_error": 1.1920928955078125e-07,
+        "hermiticity_error": 0.0,
+        "minimum_eigenvalue": 0.0,
+        "edge_population": 0.0
+      },
+      "raw_file": "raw/superposition_N16_loss0.05_steps128.npz",
+      "passes": true
+    },
+    {
+      "state": "superposition",
+      "cutoff": 16,
+      "integrated_loss": 0.2,
+      "time": 122.0,
+      "rk4_steps": 32,
+      "trace_distance_vs_qutip": 6.774239148799044e-08,
+      "trace_distance_vs_analytic": 6.772505627139491e-08,
+      "rhs_max_abs_error": 1.1794208036423892e-10,
+      "mean_photon_error": 5.604219210919581e-08,
+      "diagnostics": {
+        "trace_error": 1.1920928955078125e-07,
+        "hermiticity_error": 0.0,
+        "minimum_eigenvalue": 0.0,
+        "edge_population": 0.0
+      },
+      "raw_file": "raw/superposition_N16_loss0.2_steps32.npz",
+      "passes": true
+    },
+    {
+      "state": "superposition",
+      "cutoff": 16,
+      "integrated_loss": 0.2,
+      "time": 122.0,
+      "rk4_steps": 64,
+      "trace_distance_vs_qutip": 5.900604970977597e-08,
+      "trace_distance_vs_analytic": 5.8997301918996736e-08,
+      "rhs_max_abs_error": 1.1794208036423892e-10,
+      "mean_photon_error": 1.2277174221697607e-07,
+      "diagnostics": {
+        "trace_error": 1.1920928955078125e-07,
+        "hermiticity_error": 0.0,
+        "minimum_eigenvalue": 0.0,
+        "edge_population": 0.0
+      },
+      "raw_file": "raw/superposition_N16_loss0.2_steps64.npz",
+      "passes": true
+    },
+    {
+      "state": "superposition",
+      "cutoff": 16,
+      "integrated_loss": 0.2,
+      "time": 122.0,
+      "rk4_steps": 128,
+      "trace_distance_vs_qutip": 1.596853746770868e-07,
+      "trace_distance_vs_analytic": 1.596939727864504e-07,
+      "rhs_max_abs_error": 1.1794208036423892e-10,
+      "mean_photon_error": 4.1141030915348153e-08,
+      "diagnostics": {
+        "trace_error": 2.384185791015625e-07,
+        "hermiticity_error": 0.0,
+        "minimum_eigenvalue": 0.0,
+        "edge_population": 0.0
+      },
+      "raw_file": "raw/superposition_N16_loss0.2_steps128.npz",
+      "passes": true
+    }
+  ],
+  "refinements": [
+    {
+      "kind": "RK4_32_to_128",
+      "state": "coherent",
+      "loss": 0.05,
+      "cutoff": 8,
+      "trace_distance": 1.5688817711634329e-07,
+      "passes": true
+    },
+    {
+      "kind": "RK4_32_to_128",
+      "state": "coherent",
+      "loss": 0.05,
+      "cutoff": 12,
+      "trace_distance": 1.568840843901853e-07,
+      "passes": true
+    },
+    {
+      "kind": "RK4_32_to_128",
+      "state": "coherent",
+      "loss": 0.05,
+      "cutoff": 16,
+      "trace_distance": 1.5688409860104002e-07,
+      "passes": true
+    },
+    {
+      "kind": "cutoff",
+      "state": "coherent",
+      "loss": 0.05,
+      "low": 8,
+      "high": 12,
+      "trace_distance": 6.0071402003814e-06,
+      "passes": true
+    },
+    {
+      "kind": "cutoff",
+      "state": "coherent",
+      "loss": 0.05,
+      "low": 12,
+      "high": 16,
+      "trace_distance": 1.99020266933303e-09,
+      "passes": true
+    },
+    {
+      "kind": "RK4_32_to_128",
+      "state": "coherent",
+      "loss": 0.2,
+      "cutoff": 8,
+      "trace_distance": 7.70365176094856e-08,
+      "passes": true
+    },
+    {
+      "kind": "RK4_32_to_128",
+      "state": "coherent",
+      "loss": 0.2,
+      "cutoff": 12,
+      "trace_distance": 7.704223037308111e-08,
+      "passes": true
+    },
+    {
+      "kind": "RK4_32_to_128",
+      "state": "coherent",
+      "loss": 0.2,
+      "cutoff": 16,
+      "trace_distance": 7.704223037308111e-08,
+      "passes": true
+    },
+    {
+      "kind": "cutoff",
+      "state": "coherent",
+      "loss": 0.2,
+      "low": 8,
+      "high": 12,
+      "trace_distance": 3.4306244742765557e-06,
+      "passes": true
+    },
+    {
+      "kind": "cutoff",
+      "state": "coherent",
+      "loss": 0.2,
+      "low": 12,
+      "high": 16,
+      "trace_distance": 8.542681007028818e-10,
+      "passes": true
+    },
+    {
+      "kind": "RK4_32_to_128",
+      "state": "superposition",
+      "loss": 0.05,
+      "cutoff": 8,
+      "trace_distance": 1.993030309677124e-07,
+      "passes": true
+    },
+    {
+      "kind": "RK4_32_to_128",
+      "state": "superposition",
+      "loss": 0.05,
+      "cutoff": 12,
+      "trace_distance": 1.993030309677124e-07,
+      "passes": true
+    },
+    {
+      "kind": "RK4_32_to_128",
+      "state": "superposition",
+      "loss": 0.05,
+      "cutoff": 16,
+      "trace_distance": 1.993030309677124e-07,
+      "passes": true
+    },
+    {
+      "kind": "cutoff",
+      "state": "superposition",
+      "loss": 0.05,
+      "low": 8,
+      "high": 12,
+      "trace_distance": 0.0,
+      "passes": true
+    },
+    {
+      "kind": "cutoff",
+      "state": "superposition",
+      "loss": 0.05,
+      "low": 12,
+      "high": 16,
+      "trace_distance": 0.0,
+      "passes": true
+    },
+    {
+      "kind": "RK4_32_to_128",
+      "state": "superposition",
+      "loss": 0.2,
+      "cutoff": 8,
+      "trace_distance": 2.1606683731079102e-07,
+      "passes": true
+    },
+    {
+      "kind": "RK4_32_to_128",
+      "state": "superposition",
+      "loss": 0.2,
+      "cutoff": 12,
+      "trace_distance": 2.1606683731079102e-07,
+      "passes": true
+    },
+    {
+      "kind": "RK4_32_to_128",
+      "state": "superposition",
+      "loss": 0.2,
+      "cutoff": 16,
+      "trace_distance": 2.1606683731079102e-07,
+      "passes": true
+    },
+    {
+      "kind": "cutoff",
+      "state": "superposition",
+      "loss": 0.2,
+      "low": 8,
+      "high": 12,
+      "trace_distance": 0.0,
+      "passes": true
+    },
+    {
+      "kind": "cutoff",
+      "state": "superposition",
+      "loss": 0.2,
+      "low": 12,
+      "high": 16,
+      "trace_distance": 0.0,
+      "passes": true
+    }
+  ],
+  "mc": [
+    {
+      "state": "coherent",
+      "integrated_loss": 0.05,
+      "seed": 262611280,
+      "trials": 16384,
+      "trace_distance_empirical_vs_author": 9.93680179705919e-08,
+      "observables": {
+        "n": {
+          "mean": 0.19024588490014288,
+          "se": 2.396323200951054e-19,
+          "simultaneous_ci95": [
+            0.19024588490014288,
+            0.19024588490014288
+          ],
+          "author_target": 0.19024587939104623,
+          "passes": true
+        },
+        "q": {
+          "mean": 0.5517186020429515,
+          "se": 2.4889118725377106e-19,
+          "simultaneous_ci95": [
+            0.5517186020429515,
+            0.5517186020429515
+          ],
+          "author_target": 0.551718628396328,
+          "passes": true
+        },
+        "p": {
+          "mean": 0.2758593010214758,
+          "se": 1.665413243359826e-19,
+          "simultaneous_ci95": [
+            0.2758593010214758,
+            0.2758593010214758
+          ],
+          "author_target": 0.275859314198164,
+          "passes": true
+        },
+        "X02": {
+          "mean": 0.13346235434677517,
+          "se": 2.246351381952252e-19,
+          "simultaneous_ci95": [
+            0.13346235434677517,
+            0.13346235434677517
+          ],
+          "author_target": 0.1334623396396637,
+          "passes": true
+        },
+        "Y02": {
+          "mean": 0.17794980579570024,
+          "se": 2.3135097157046194e-19,
+          "simultaneous_ci95": [
+            0.17794980579570024,
+            0.17794980579570024
+          ],
+          "author_target": 0.17794978618621826,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "raw_file": "raw/mc_coherent_loss0.05_seed262611280.npz"
+    },
+    {
+      "state": "coherent",
+      "integrated_loss": 0.05,
+      "seed": 262611281,
+      "trials": 16384,
+      "trace_distance_empirical_vs_author": 9.936801797069267e-08,
+      "observables": {
+        "n": {
+          "mean": 0.19024588490014288,
+          "se": 2.389126298520248e-19,
+          "simultaneous_ci95": [
+            0.19024588490014288,
+            0.19024588490014288
+          ],
+          "author_target": 0.19024587939104623,
+          "passes": true
+        },
+        "q": {
+          "mean": 0.5517186020429515,
+          "se": 2.447047165554377e-19,
+          "simultaneous_ci95": [
+            0.5517186020429515,
+            0.5517186020429515
+          ],
+          "author_target": 0.551718628396328,
+          "passes": true
+        },
+        "p": {
+          "mean": 0.2758593010214758,
+          "se": 1.637608063446291e-19,
+          "simultaneous_ci95": [
+            0.2758593010214758,
+            0.2758593010214758
+          ],
+          "author_target": 0.275859314198164,
+          "passes": true
+        },
+        "X02": {
+          "mean": 0.13346235434677517,
+          "se": 2.2437946415585907e-19,
+          "simultaneous_ci95": [
+            0.13346235434677517,
+            0.13346235434677517
+          ],
+          "author_target": 0.1334623396396637,
+          "passes": true
+        },
+        "Y02": {
+          "mean": 0.17794980579570024,
+          "se": 2.3088529503738737e-19,
+          "simultaneous_ci95": [
+            0.17794980579570024,
+            0.17794980579570024
+          ],
+          "author_target": 0.17794978618621826,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "raw_file": "raw/mc_coherent_loss0.05_seed262611281.npz"
+    },
+    {
+      "state": "coherent",
+      "integrated_loss": 0.05,
+      "seed": 262611282,
+      "trials": 16384,
+      "trace_distance_empirical_vs_author": 9.936801797067512e-08,
+      "observables": {
+        "n": {
+          "mean": 0.19024588490014288,
+          "se": 2.413508209006319e-19,
+          "simultaneous_ci95": [
+            0.19024588490014288,
+            0.19024588490014288
+          ],
+          "author_target": 0.19024587939104623,
+          "passes": true
+        },
+        "q": {
+          "mean": 0.5517186020429515,
+          "se": 2.59548546697023e-19,
+          "simultaneous_ci95": [
+            0.5517186020429515,
+            0.5517186020429515
+          ],
+          "author_target": 0.551718628396328,
+          "passes": true
+        },
+        "p": {
+          "mean": 0.2758593010214758,
+          "se": 1.73032364464682e-19,
+          "simultaneous_ci95": [
+            0.2758593010214758,
+            0.2758593010214758
+          ],
+          "author_target": 0.275859314198164,
+          "passes": true
+        },
+        "X02": {
+          "mean": 0.13346235434677517,
+          "se": 2.2531127127010147e-19,
+          "simultaneous_ci95": [
+            0.13346235434677517,
+            0.13346235434677517
+          ],
+          "author_target": 0.1334623396396637,
+          "passes": true
+        },
+        "Y02": {
+          "mean": 0.17794980579570024,
+          "se": 2.3246478925554586e-19,
+          "simultaneous_ci95": [
+            0.17794980579570024,
+            0.17794980579570024
+          ],
+          "author_target": 0.17794978618621826,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "raw_file": "raw/mc_coherent_loss0.05_seed262611282.npz"
+    },
+    {
+      "state": "coherent",
+      "integrated_loss": 0.2,
+      "seed": 262611280,
+      "trials": 16384,
+      "trace_distance_empirical_vs_author": 5.193956561257364e-08,
+      "observables": {
+        "n": {
+          "mean": 0.16374615061559644,
+          "se": 2.934933445338625e-19,
+          "simultaneous_ci95": [
+            0.16374615061559644,
+            0.16374615061559644
+          ],
+          "author_target": 0.16374616007895973,
+          "passes": true
+        },
+        "q": {
+          "mean": 0.5118533393316431,
+          "se": 8.673882089797572e-19,
+          "simultaneous_ci95": [
+            0.5118533393316431,
+            0.5118533393316431
+          ],
+          "author_target": 0.5118532840062368,
+          "passes": true
+        },
+        "p": {
+          "mean": 0.25592666966582156,
+          "se": 4.2620443335679553e-19,
+          "simultaneous_ci95": [
+            0.25592666966582156,
+            0.25592666966582156
+          ],
+          "author_target": 0.2559266420031184,
+          "passes": true
+        },
+        "X02": {
+          "mean": 0.11795688572009405,
+          "se": 3.417533226411827e-19,
+          "simultaneous_ci95": [
+            0.11795688572009405,
+            0.11795688572009405
+          ],
+          "author_target": 0.11795692890882492,
+          "passes": true
+        },
+        "Y02": {
+          "mean": 0.1572758476267921,
+          "se": 4.554246897546832e-19,
+          "simultaneous_ci95": [
+            0.1572758476267921,
+            0.1572758476267921
+          ],
+          "author_target": 0.15727585554122925,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "raw_file": "raw/mc_coherent_loss0.2_seed262611280.npz"
+    },
+    {
+      "state": "coherent",
+      "integrated_loss": 0.2,
+      "seed": 262611281,
+      "trials": 16384,
+      "trace_distance_empirical_vs_author": 5.1939565612579426e-08,
+      "observables": {
+        "n": {
+          "mean": 0.16374615061559644,
+          "se": 2.962817460001213e-19,
+          "simultaneous_ci95": [
+            0.16374615061559644,
+            0.16374615061559644
+          ],
+          "author_target": 0.16374616007895973,
+          "passes": true
+        },
+        "q": {
+          "mean": 0.5118533393316431,
+          "se": 8.673882089797572e-19,
+          "simultaneous_ci95": [
+            0.5118533393316431,
+            0.5118533393316431
+          ],
+          "author_target": 0.5118532840062368,
+          "passes": true
+        },
+        "p": {
+          "mean": 0.25592666966582156,
+          "se": 4.258406454235786e-19,
+          "simultaneous_ci95": [
+            0.25592666966582156,
+            0.25592666966582156
+          ],
+          "author_target": 0.2559266420031184,
+          "passes": true
+        },
+        "X02": {
+          "mean": 0.11795688572009405,
+          "se": 3.424339303022133e-19,
+          "simultaneous_ci95": [
+            0.11795688572009405,
+            0.11795688572009405
+          ],
+          "author_target": 0.11795692890882492,
+          "passes": true
+        },
+        "Y02": {
+          "mean": 0.1572758476267921,
+          "se": 4.564444535677929e-19,
+          "simultaneous_ci95": [
+            0.1572758476267921,
+            0.1572758476267921
+          ],
+          "author_target": 0.15727585554122925,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "raw_file": "raw/mc_coherent_loss0.2_seed262611281.npz"
+    },
+    {
+      "state": "coherent",
+      "integrated_loss": 0.2,
+      "seed": 262611282,
+      "trials": 16384,
+      "trace_distance_empirical_vs_author": 5.1939565612579784e-08,
+      "observables": {
+        "n": {
+          "mean": 0.16374615061559644,
+          "se": 2.9542321662174005e-19,
+          "simultaneous_ci95": [
+            0.16374615061559644,
+            0.16374615061559644
+          ],
+          "author_target": 0.16374616007895973,
+          "passes": true
+        },
+        "q": {
+          "mean": 0.5118533393316431,
+          "se": 8.673882089797572e-19,
+          "simultaneous_ci95": [
+            0.5118533393316431,
+            0.5118533393316431
+          ],
+          "author_target": 0.5118532840062368,
+          "passes": true
+        },
+        "p": {
+          "mean": 0.25592666966582156,
+          "se": 4.2594846683192083e-19,
+          "simultaneous_ci95": [
+            0.25592666966582156,
+            0.25592666966582156
+          ],
+          "author_target": 0.2559266420031184,
+          "passes": true
+        },
+        "X02": {
+          "mean": 0.11795688572009405,
+          "se": 3.4222433417398045e-19,
+          "simultaneous_ci95": [
+            0.11795688572009405,
+            0.11795688572009405
+          ],
+          "author_target": 0.11795692890882492,
+          "passes": true
+        },
+        "Y02": {
+          "mean": 0.1572758476267921,
+          "se": 4.561425390025788e-19,
+          "simultaneous_ci95": [
+            0.1572758476267921,
+            0.1572758476267921
+          ],
+          "author_target": 0.15727585554122925,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "raw_file": "raw/mc_coherent_loss0.2_seed262611282.npz"
+    },
+    {
+      "state": "superposition",
+      "integrated_loss": 0.05,
+      "seed": 262611280,
+      "trials": 16384,
+      "trace_distance_empirical_vs_author": 0.000264414195793861,
+      "observables": {
+        "n": {
+          "mean": 0.9512451004200715,
+          "se": 0.0002661390926709437,
+          "simultaneous_ci95": [
+            0.9503558022425324,
+            0.9521343985976106
+          ],
+          "author_target": 0.9512291848659515,
+          "passes": true
+        },
+        "q": {
+          "mean": 0.0,
+          "se": 0.0,
+          "simultaneous_ci95": [
+            0.0,
+            0.0
+          ],
+          "author_target": 0.0,
+          "passes": true
+        },
+        "p": {
+          "mean": 0.0,
+          "se": 0.0,
+          "simultaneous_ci95": [
+            0.0,
+            0.0
+          ],
+          "author_target": 0.0,
+          "passes": true
+        },
+        "X02": {
+          "mean": 0.0,
+          "se": 0.0,
+          "simultaneous_ci95": [
+            0.0,
+            0.0
+          ],
+          "author_target": 0.0,
+          "passes": true
+        },
+        "Y02": {
+          "mean": 0.9515081209458442,
+          "se": 0.001656452911537954,
+          "simultaneous_ci95": [
+            0.9459731184002713,
+            0.9570431234914172
+          ],
+          "author_target": 0.9512291550636292,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "raw_file": "raw/mc_superposition_loss0.05_seed262611280.npz"
+    },
+    {
+      "state": "superposition",
+      "integrated_loss": 0.05,
+      "seed": 262611281,
+      "trials": 16384,
+      "trace_distance_empirical_vs_author": 0.00016031442336335533,
+      "observables": {
+        "n": {
+          "mean": 0.9510223043156224,
+          "se": 0.00029040990303196305,
+          "simultaneous_ci95": [
+            0.9500519057360158,
+            0.951992702895229
+          ],
+          "author_target": 0.9512291848659515,
+          "passes": true
+        },
+        "q": {
+          "mean": 0.0,
+          "se": 0.0,
+          "simultaneous_ci95": [
+            0.0,
+            0.0
+          ],
+          "author_target": 0.0,
+          "passes": true
+        },
+        "p": {
+          "mean": 0.0,
+          "se": 0.0,
+          "simultaneous_ci95": [
+            0.0,
+            0.0
+          ],
+          "author_target": 0.0,
+          "passes": true
+        },
+        "X02": {
+          "mean": 0.0,
+          "se": 0.0,
+          "simultaneous_ci95": [
+            0.0,
+            0.0
+          ],
+          "author_target": 0.0,
+          "passes": true
+        },
+        "Y02": {
+          "mean": 0.9510814083539664,
+          "se": 0.0016635437091856717,
+          "simultaneous_ci95": [
+            0.945522712057272,
+            0.9566401046506607
+          ],
+          "author_target": 0.9512291550636292,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "raw_file": "raw/mc_superposition_loss0.05_seed262611281.npz"
+    },
+    {
+      "state": "superposition",
+      "integrated_loss": 0.05,
+      "seed": 262611282,
+      "trials": 16384,
+      "trace_distance_empirical_vs_author": 0.002582074298809006,
+      "observables": {
+        "n": {
+          "mean": 0.951248251260931,
+          "se": 0.0002525081534512617,
+          "simultaneous_ci95": [
+            0.9504045005799455,
+            0.9520920019419166
+          ],
+          "author_target": 0.9512291848659515,
+          "passes": true
+        },
+        "q": {
+          "mean": 0.0,
+          "se": 0.0,
+          "simultaneous_ci95": [
+            0.0,
+            0.0
+          ],
+          "author_target": 0.0,
+          "passes": true
+        },
+        "p": {
+          "mean": 0.0,
+          "se": 0.0,
+          "simultaneous_ci95": [
+            0.0,
+            0.0
+          ],
+          "author_target": 0.0,
+          "passes": true
+        },
+        "X02": {
+          "mean": 0.0,
+          "se": 0.0,
+          "simultaneous_ci95": [
+            0.0,
+            0.0
+          ],
+          "author_target": 0.0,
+          "passes": true
+        },
+        "Y02": {
+          "mean": 0.9538855196720206,
+          "se": 0.0016162518273606825,
+          "simultaneous_ci95": [
+            0.948484848203236,
+            0.9592861911408053
+          ],
+          "author_target": 0.9512291550636292,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "raw_file": "raw/mc_superposition_loss0.05_seed262611282.npz"
+    },
+    {
+      "state": "superposition",
+      "integrated_loss": 0.2,
+      "seed": 262611280,
+      "trials": 16384,
+      "trace_distance_empirical_vs_author": 0.001674890518188199,
+      "observables": {
+        "n": {
+          "mean": 0.8194618911405589,
+          "se": 0.0009828446846518789,
+          "simultaneous_ci95": [
+            0.8161777363097402,
+            0.8227460459713776
+          ],
+          "author_target": 0.8187307119369507,
+          "passes": true
+        },
+        "q": {
+          "mean": 0.0,
+          "se": 0.0,
+          "simultaneous_ci95": [
+            0.0,
+            0.0
+          ],
+          "author_target": 0.0,
+          "passes": true
+        },
+        "p": {
+          "mean": 0.0,
+          "se": 0.0,
+          "simultaneous_ci95": [
+            0.0,
+            0.0
+          ],
+          "author_target": 0.0,
+          "passes": true
+        },
+        "X02": {
+          "mean": 0.0,
+          "se": 0.0,
+          "simultaneous_ci95": [
+            0.0,
+            0.0
+          ],
+          "author_target": 0.0,
+          "passes": true
+        },
+        "Y02": {
+          "mean": 0.8175782324107375,
+          "se": 0.002849890212338168,
+          "simultaneous_ci95": [
+            0.808055384239189,
+            0.8271010805822859
+          ],
+          "author_target": 0.8187308311462402,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "raw_file": "raw/mc_superposition_loss0.2_seed262611280.npz"
+    },
+    {
+      "state": "superposition",
+      "integrated_loss": 0.2,
+      "seed": 262611281,
+      "trials": 16384,
+      "trace_distance_empirical_vs_author": 0.003490755003290831,
+      "observables": {
+        "n": {
+          "mean": 0.8183760741472732,
+          "se": 0.0009803277415621277,
+          "simultaneous_ci95": [
+            0.8151003296288225,
+            0.8216518186657239
+          ],
+          "author_target": 0.8187307119369507,
+          "passes": true
+        },
+        "q": {
+          "mean": 0.0,
+          "se": 0.0,
+          "simultaneous_ci95": [
+            0.0,
+            0.0
+          ],
+          "author_target": 0.0,
+          "passes": true
+        },
+        "p": {
+          "mean": 0.0,
+          "se": 0.0,
+          "simultaneous_ci95": [
+            0.0,
+            0.0
+          ],
+          "author_target": 0.0,
+          "passes": true
+        },
+        "X02": {
+          "mean": 0.0,
+          "se": 0.0,
+          "simultaneous_ci95": [
+            0.0,
+            0.0
+          ],
+          "author_target": 0.0,
+          "passes": true
+        },
+        "Y02": {
+          "mean": 0.8223649902117373,
+          "se": 0.0028158744536328486,
+          "simultaneous_ci95": [
+            0.8129558049820763,
+            0.8317741754413982
+          ],
+          "author_target": 0.8187308311462402,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "raw_file": "raw/mc_superposition_loss0.2_seed262611281.npz"
+    },
+    {
+      "state": "superposition",
+      "integrated_loss": 0.2,
+      "seed": 262611282,
+      "trials": 16384,
+      "trace_distance_empirical_vs_author": 0.00454354286193831,
+      "observables": {
+        "n": {
+          "mean": 0.8198811273472999,
+          "se": 0.000989511284274633,
+          "simultaneous_ci95": [
+            0.8165746962141335,
+            0.8231875584804663
+          ],
+          "author_target": 0.8187307119369507,
+          "passes": true
+        },
+        "q": {
+          "mean": 0.0,
+          "se": 0.0,
+          "simultaneous_ci95": [
+            0.0,
+            0.0
+          ],
+          "author_target": 0.0,
+          "passes": true
+        },
+        "p": {
+          "mean": 0.0,
+          "se": 0.0,
+          "simultaneous_ci95": [
+            0.0,
+            0.0
+          ],
+          "author_target": 0.0,
+          "passes": true
+        },
+        "X02": {
+          "mean": 0.0,
+          "se": 0.0,
+          "simultaneous_ci95": [
+            0.0,
+            0.0
+          ],
+          "author_target": 0.0,
+          "passes": true
+        },
+        "Y02": {
+          "mean": 0.8145865087851129,
+          "se": 0.002870698013522834,
+          "simultaneous_ci95": [
+            0.8049941317837844,
+            0.8241788857864413
+          ],
+          "author_target": 0.8187308311462402,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "raw_file": "raw/mc_superposition_loss0.2_seed262611282.npz"
+    }
+  ],
+  "all_deterministic_pass": true,
+  "all_refinement_pass": true,
+  "all_mc_observable_checks_pass": true,
+  "simultaneous_normal_critical_value": 3.3414789560386264,
+  "mc_family_size": 60,
+  "elapsed_s": 4.9261773329926655,
+  "finished_at": "2026-11-28T21:05:26.440727+00:00",
+  "limitations": [
+    "idle cavity loss only; qubit held in author stationary |1>",
+    "author code uses complex64; deterministic differences have no Monte Carlo CI",
+    "MC normal intervals are finite-sample approximations; density trace distance has no claimed CI",
+    "no number-dephasing-on-cavity or complete sBs/SUM protocol comparison",
+    "no logical-state fidelity or hardware validation"
+  ]
+}

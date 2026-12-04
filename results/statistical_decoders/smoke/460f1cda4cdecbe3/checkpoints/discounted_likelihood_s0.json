@@ -1,0 +1,52 @@
+{
+  "class_name": "DiscountedLikelihoodDecoder",
+  "models": [
+    {
+      "sigma_q": 0.24814353912677226,
+      "sigma_m": 0.0886226925452758,
+      "rho": 0.3
+    },
+    {
+      "sigma_q": 0.24814353912677226,
+      "sigma_m": 0.0886226925452758,
+      "rho": 0.9
+    },
+    {
+      "sigma_q": 0.3544907701811032,
+      "sigma_m": 0.0886226925452758,
+      "rho": 0.3
+    },
+    {
+      "sigma_q": 0.3544907701811032,
+      "sigma_m": 0.0886226925452758,
+      "rho": 0.9
+    },
+    {
+      "sigma_q": 0.4962870782535445,
+      "sigma_m": 0.0886226925452758,
+      "rho": 0.3
+    },
+    {
+      "sigma_q": 0.4962870782535445,
+      "sigma_m": 0.0886226925452758,
+      "rho": 0.9
+    }
+  ],
+  "n_x": 32,
+  "block": 32,
+  "device": "cpu",
+  "approximation": "switching weights over independent fixed-model filters",
+  "discount": 0.8,
+  "train_predictive_log_likelihoods": {
+    "0.8": -94.06588530842052,
+    "0.95": -95.77747984426097,
+    "0.995": -97.19985305741693,
+    "1.0": -97.39253228255473
+  },
+  "candidates": [
+    0.8,
+    0.95,
+    0.995,
+    1.0
+  ]
+}

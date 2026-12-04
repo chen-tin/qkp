@@ -1,0 +1,1861 @@
+{
+  "rows": {
+    "sivak": {
+      "nearest": {
+        "gamma": {
+          "X": 0.08628681795589595,
+          "Y": 0.1472082049665536,
+          "Z": 0.0581409321327562,
+          "mean": 0.09721198501840193
+        },
+        "valid": true
+      },
+      "bayes_matched": {
+        "gamma": {
+          "X": 0.08432935491823405,
+          "Y": 0.12452270509440537,
+          "Z": 0.08952497491111612,
+          "mean": 0.09945901164125186
+        },
+        "valid": true
+      },
+      "bayes_mismatched": {
+        "gamma": {
+          "X": 0.09869987640549759,
+          "Y": 0.16274120080402432,
+          "Z": 0.07918637267866444,
+          "mean": 0.11354248329606213
+        },
+        "valid": true
+      },
+      "lstm_256x3_s0": {
+        "gamma": {
+          "X": 0.11116132000934165,
+          "Y": 0.3088291967154931,
+          "Z": 0.10572662579371866,
+          "mean": 0.17523904750618446
+        },
+        "valid": true
+      }
+    },
+    "sivak_nojump": {
+      "nearest": {
+        "gamma": {
+          "X": 0.08323106241182739,
+          "Y": 0.14153131070510727,
+          "Z": 0.06291734281321108,
+          "mean": 0.09589323864338191
+        },
+        "valid": true
+      },
+      "bayes_matched": {
+        "gamma": {
+          "X": 0.07284972138648,
+          "Y": 0.12994238964374163,
+          "Z": 0.0881569905824586,
+          "mean": 0.09698303387089341
+        },
+        "valid": true
+      },
+      "bayes_mismatched": {
+        "gamma": {
+          "X": 0.08446893552260237,
+          "Y": 0.16752269346303567,
+          "Z": 0.06911313030363266,
+          "mean": 0.10703491976309022
+        },
+        "valid": true
+      },
+      "lstm_256x3_s0": {
+        "gamma": {
+          "X": 0.10868977532721336,
+          "Y": 0.30907518930775546,
+          "Z": 0.11035971347158612,
+          "mean": 0.17604155936885166
+        },
+        "valid": true
+      }
+    },
+    "brock": {
+      "nearest": {
+        "gamma": {
+          "X": 0.14365002057388235,
+          "Y": 0.1923773969368178,
+          "Z": 0.1099494102713553,
+          "mean": 0.1486589425940185
+        },
+        "valid": true
+      },
+      "bayes_matched": {
+        "gamma": {
+          "X": 0.11048922648567605,
+          "Y": 0.15649998333396845,
+          "Z": 0.10531328656263121,
+          "mean": 0.12410083212742523
+        },
+        "valid": true
+      },
+      "bayes_mismatched": {
+        "gamma": {
+          "X": 0.13782789255299238,
+          "Y": 0.24161343809085514,
+          "Z": 0.1386675438619554,
+          "mean": 0.17270295816860096
+        },
+        "valid": true
+      },
+      "lstm_256x3_s0": {
+        "gamma": {
+          "X": 0.15643812050548567,
+          "Y": 0.33331306574138125,
+          "Z": 0.14065080195433802,
+          "mean": 0.2101339960670683
+        },
+        "valid": true
+      }
+    },
+    "campagne_ibarcq": {
+      "nearest": {
+        "gamma": {
+          "X": 0.04299846585246096,
+          "Y": 0.09699787940184464,
+          "Z": 0.05072437337537745,
+          "mean": 0.06357357287656101
+        },
+        "valid": true
+      },
+      "bayes_matched": {
+        "gamma": {
+          "X": 0.045616017045224486,
+          "Y": 0.08660120832871318,
+          "Z": 0.05981043382993724,
+          "mean": 0.06400921973462496
+        },
+        "valid": true
+      },
+      "bayes_mismatched": {
+        "gamma": {
+          "X": 0.07967976429277092,
+          "Y": 0.10902164939189593,
+          "Z": 0.0660276854886967,
+          "mean": 0.08490969972445452
+        },
+        "valid": true
+      },
+      "lstm_256x3_s0": {
+        "gamma": {
+          "X": 0.1205338074788162,
+          "Y": 0.19640782532830103,
+          "Z": 0.0747629080491366,
+          "mean": 0.13056818028541795
+        },
+        "valid": true
+      }
+    },
+    "future": {
+      "nearest": {
+        "gamma": {
+          "X": 0.011013508417593552,
+          "Y": 0.03578682179324023,
+          "Z": 0.025997928148231736,
+          "mean": 0.024266086119688505
+        },
+        "valid": true
+      },
+      "bayes_matched": {
+        "gamma": {
+          "X": 0.014718377281629806,
+          "Y": 0.03250266858725203,
+          "Z": 0.014982747826856569,
+          "mean": 0.020734597898579468
+        },
+        "valid": true
+      },
+      "bayes_mismatched": {
+        "gamma": {
+          "X": 0.01634723283589784,
+          "Y": 0.021912003199767764,
+          "Z": 0.01895016642352599,
+          "mean": 0.01906980081973053
+        },
+        "valid": true
+      },
+      "lstm_256x3_s0": {
+        "gamma": {
+          "X": 0.04734484646615299,
+          "Y": 0.23747113299567665,
+          "Z": 0.05402558855077892,
+          "mean": 0.11294718933753618
+        },
+        "valid": true
+      }
+    },
+    "sweep_loss_0.001": {
+      "nearest": {
+        "gamma": {
+          "X": 0.10637373600167031,
+          "Y": 0.18883016570736597,
+          "Z": 0.08402422431122503,
+          "mean": 0.1264093753400871
+        },
+        "valid": true
+      },
+      "bayes_matched": {
+        "gamma": {
+          "X": 0.09668438943182009,
+          "Y": 0.17143755535486582,
+          "Z": 0.08045049349627709,
+          "mean": 0.11619081276098768
+        },
+        "valid": true
+      },
+      "bayes_mismatched": {
+        "gamma": {
+          "X": 0.10880041836637203,
+          "Y": 0.2833429156885573,
+          "Z": 0.10622276559037984,
+          "mean": 0.16612203321510305
+        },
+        "valid": true
+      },
+      "lstm_256x3_s0": {
+        "gamma": {
+          "X": 0.12449369689652039,
+          "Y": 0.39698662286553654,
+          "Z": 0.16588438394661276,
+          "mean": 0.22912156790288987
+        },
+        "valid": true
+      }
+    },
+    "sweep_loss_0.005": {
+      "nearest": {
+        "gamma": {
+          "X": 0.09938751186970146,
+          "Y": 0.15566037932203255,
+          "Z": 0.08300362453404778,
+          "mean": 0.11268383857526058
+        },
+        "valid": true
+      },
+      "bayes_matched": {
+        "gamma": {
+          "X": 0.1137456532320946,
+          "Y": 0.18499382059559846,
+          "Z": 0.07774146882124854,
+          "mean": 0.1254936475496472
+        },
+        "valid": true
+      },
+      "bayes_mismatched": {
+        "gamma": {
+          "X": 0.1384371797020448,
+          "Y": 0.20007586451765677,
+          "Z": 0.07862125388731712,
+          "mean": 0.1390447660356729
+        },
+        "valid": true
+      },
+      "lstm_256x3_s0": {
+        "gamma": {
+          "X": 0.20032580850051895,
+          "Y": 0.44954301555889403,
+          "Z": 0.12937189981396416,
+          "mean": 0.2597469079577924
+        },
+        "valid": true
+      }
+    },
+    "sweep_loss_0.03": {
+      "nearest": {
+        "gamma": {
+          "X": 0.08768233480680855,
+          "Y": 0.19103586046166177,
+          "Z": 0.07177125785607226,
+          "mean": 0.11682981770818085
+        },
+        "valid": true
+      },
+      "bayes_matched": {
+        "gamma": {
+          "X": 0.06716110685898306,
+          "Y": 0.15653535140630173,
+          "Z": 0.069880235808633,
+          "mean": 0.09785889802463926
+        },
+        "valid": true
+      },
+      "bayes_mismatched": {
+        "gamma": {
+          "X": 0.12822939076260864,
+          "Y": 0.2949872951820005,
+          "Z": 0.12371756307646983,
+          "mean": 0.18231141634035966
+        },
+        "valid": true
+      },
+      "lstm_256x3_s0": {
+        "gamma": {
+          "X": 0.1756943242257384,
+          "Y": 0.3034392845436615,
+          "Z": 0.15485558035509664,
+          "mean": 0.21132972970816552
+        },
+        "valid": true
+      }
+    },
+    "sweep_loss_0.05": {
+      "nearest": {
+        "gamma": {
+          "X": 0.11428045993271958,
+          "Y": 0.29316053149449073,
+          "Z": 0.12786295972390296,
+          "mean": 0.17843465038370443
+        },
+        "valid": true
+      },
+      "bayes_matched": {
+        "gamma": {
+          "X": 0.11036481018585852,
+          "Y": 0.15186616109046036,
+          "Z": 0.12312525650708661,
+          "mean": 0.12845207592780183
+        },
+        "valid": true
+      },
+      "bayes_mismatched": {
+        "gamma": {
+          "X": 0.17423317227108903,
+          "Y": 0.28451936606940986,
+          "Z": 0.16147475442152642,
+          "mean": 0.20674243092067512
+        },
+        "valid": true
+      },
+      "lstm_256x3_s0": {
+        "gamma": {
+          "X": 0.15282630853356108,
+          "Y": 0.3618331973131884,
+          "Z": 0.21484065902190877,
+          "mean": 0.24316672162288608
+        },
+        "valid": true
+      }
+    },
+    "sweep_dephasing_0.0001": {
+      "nearest": {
+        "gamma": {
+          "X": 0.006496441796323975,
+          "Y": 0.032310102093226246,
+          "Z": 0.009802903609156541,
+          "mean": 0.016203149166235588
+        },
+        "valid": true
+      },
+      "bayes_matched": {
+        "gamma": {
+          "X": 0.004743248833023745,
+          "Y": 0.018859176191320718,
+          "Z": 0.001745430999713099,
+          "mean": 0.008449285341352522
+        },
+        "valid": true
+      },
+      "bayes_mismatched": {
+        "gamma": {
+          "X": 0.031909517563305,
+          "Y": 0.06014444215048888,
+          "Z": 0.024806986631367985,
+          "mean": 0.03895364878172062
+        },
+        "valid": true
+      },
+      "lstm_256x3_s0": {
+        "gamma": {
+          "X": 0.0468799528830613,
+          "Y": 0.17540471167076518,
+          "Z": 0.05322714932552193,
+          "mean": 0.09183727129311614
+        },
+        "valid": true
+      }
+    },
+    "sweep_dephasing_0.001": {
+      "nearest": {
+        "gamma": {
+          "X": 0.024675944812485237,
+          "Y": 0.06158859204183768,
+          "Z": 0.03001189524175646,
+          "mean": 0.03875881069869313
+        },
+        "valid": true
+      },
+      "bayes_matched": {
+        "gamma": {
+          "X": 0.027453324087217432,
+          "Y": 0.04664515793957865,
+          "Z": 0.031552223053271225,
+          "mean": 0.03521690169335577
+        },
+        "valid": true
+      },
+      "bayes_mismatched": {
+        "gamma": {
+          "X": 0.035714160328498085,
+          "Y": 0.097057778731252,
+          "Z": 0.04085615381270751,
+          "mean": 0.05787603095748587
+        },
+        "valid": true
+      },
+      "lstm_256x3_s0": {
+        "gamma": {
+          "X": 0.07491470290504698,
+          "Y": 0.15140349496038644,
+          "Z": 0.07333797932137659,
+          "mean": 0.09988539239560335
+        },
+        "valid": true
+      }
+    },
+    "sweep_dephasing_0.01": {
+      "nearest": {
+        "gamma": {
+          "X": 0.2003175782224599,
+          "Y": 0.35657300987322205,
+          "Z": 0.17798368685171143,
+          "mean": 0.2449580916491311
+        },
+        "valid": true
+      },
+      "bayes_matched": {
+        "gamma": {
+          "X": 0.17585983016524392,
+          "Y": 0.35086043436264436,
+          "Z": 0.17476891393930966,
+          "mean": 0.23382972615573264
+        },
+        "valid": true
+      },
+      "bayes_mismatched": {
+        "gamma": {
+          "X": 0.24414668452930813,
+          "Y": 0.36362366755826164,
+          "Z": 0.2108062349191162,
+          "mean": 0.272858862335562
+        },
+        "valid": true
+      },
+      "lstm_256x3_s0": {
+        "gamma": {
+          "X": 0.2660849125022482,
+          "Y": 0.5696585760634253,
+          "Z": 0.2821382031636523,
+          "mean": 0.3726272305764419
+        },
+        "valid": true
+      }
+    },
+    "sweep_dephasing_0.03": {
+      "nearest": {
+        "gamma": {
+          "X": 0.45988370545294405,
+          "Y": 0.5763791652155872,
+          "Z": 0.46693004780797637,
+          "mean": 0.5010643061588359
+        },
+        "valid": true
+      },
+      "bayes_matched": {
+        "gamma": {
+          "X": 0.411193820241412,
+          "Y": 0.7193636028429267,
+          "Z": 0.34704503913171525,
+          "mean": 0.492534154072018
+        },
+        "valid": true
+      },
+      "bayes_mismatched": {
+        "gamma": {
+          "X": 0.4744074757346513,
+          "Y": 0.9018701580384902,
+          "Z": 0.4551289582657827,
+          "mean": 0.6104688640129747
+        },
+        "valid": true
+      },
+      "lstm_256x3_s0": {
+        "gamma": {
+          "X": 0.5591104035767751,
+          "Y": 0.7305269337137857,
+          "Z": 0.4826244021857326,
+          "mean": 0.5907539131587645
+        },
+        "valid": true
+      }
+    },
+    "sweep_sigma_m_0.08": {
+      "nearest": {
+        "gamma": {
+          "X": 0.10084887860863459,
+          "Y": 0.1292047274287138,
+          "Z": 0.10809936478156514,
+          "mean": 0.11271765693963785
+        },
+        "valid": true
+      },
+      "bayes_matched": {
+        "gamma": {
+          "X": 0.07278218036583563,
+          "Y": 0.1334600295555506,
+          "Z": 0.12169512873144282,
+          "mean": 0.1093124462176097
+        },
+        "valid": true
+      },
+      "bayes_mismatched": {
+        "gamma": {
+          "X": 0.12144196580658627,
+          "Y": 0.17572222437065924,
+          "Z": 0.1271933924281376,
+          "mean": 0.1414525275351277
+        },
+        "valid": true
+      },
+      "lstm_256x3_s0": {
+        "gamma": {
+          "X": 0.16084157831770768,
+          "Y": 0.2839684637493631,
+          "Z": 0.15006906714103568,
+          "mean": 0.19829303640270216
+        },
+        "valid": true
+      }
+    },
+    "sweep_sigma_m_0.136": {
+      "nearest": {
+        "gamma": {
+          "X": 0.14430922382716732,
+          "Y": 0.24528187420520117,
+          "Z": 0.12780343654220322,
+          "mean": 0.17246484485819055
+        },
+        "valid": true
+      },
+      "bayes_matched": {
+        "gamma": {
+          "X": 0.09647474522143151,
+          "Y": 0.17869126916065906,
+          "Z": 0.13462905066227404,
+          "mean": 0.1365983550147882
+        },
+        "valid": true
+      },
+      "bayes_mismatched": {
+        "gamma": {
+          "X": 0.1753458057571527,
+          "Y": 0.3488124571117875,
+          "Z": 0.1544443669614605,
+          "mean": 0.22620087661013355
+        },
+        "valid": true
+      },
+      "lstm_256x3_s0": {
+        "gamma": {
+          "X": 0.23072079633584655,
+          "Y": 0.5032659943050614,
+          "Z": 0.23672725847037882,
+          "mean": 0.3235713497037622
+        },
+        "valid": true
+      }
+    },
+    "sweep_flip_0": {
+      "nearest": {
+        "gamma": {
+          "X": 0.0821220228932987,
+          "Y": 0.14105519529405444,
+          "Z": 0.058791470781353994,
+          "mean": 0.09398956298956905
+        },
+        "valid": true
+      },
+      "bayes_matched": {
+        "gamma": {
+          "X": 0.07879454833568768,
+          "Y": 0.11874063536134984,
+          "Z": 0.0873048513568048,
+          "mean": 0.09494667835128077
+        },
+        "valid": true
+      },
+      "bayes_mismatched": {
+        "gamma": {
+          "X": 0.1008825986052487,
+          "Y": 0.15925771826695068,
+          "Z": 0.08135722375464723,
+          "mean": 0.1138325135422822
+        },
+        "valid": true
+      },
+      "lstm_256x3_s0": {
+        "gamma": {
+          "X": 0.10868977532721336,
+          "Y": 0.30907518930775546,
+          "Z": 0.1048743623579548,
+          "mean": 0.1742131089976412
+        },
+        "valid": true
+      }
+    },
+    "sweep_flip_0.005": {
+      "nearest": {
+        "gamma": {
+          "X": 0.08511916027824791,
+          "Y": 0.15166818089009412,
+          "Z": 0.06919931612275315,
+          "mean": 0.10199555243036507
+        },
+        "valid": true
+      },
+      "bayes_matched": {
+        "gamma": {
+          "X": 0.0804564831815028,
+          "Y": 0.13125049502394395,
+          "Z": 0.07871791085129129,
+          "mean": 0.09680829635224601
+        },
+        "valid": true
+      },
+      "bayes_mismatched": {
+        "gamma": {
+          "X": 0.09854931597319029,
+          "Y": 0.16978455825897923,
+          "Z": 0.07983689496524522,
+          "mean": 0.11605692306580491
+        },
+        "valid": true
+      },
+      "lstm_256x3_s0": {
+        "gamma": {
+          "X": 0.11091346687485741,
+          "Y": 0.31005074917071074,
+          "Z": 0.11173818367368216,
+          "mean": 0.17756746657308345
+        },
+        "valid": true
+      }
+    },
+    "sweep_flip_0.01": {
+      "nearest": {
+        "gamma": {
+          "X": 0.07120417826649901,
+          "Y": 0.14549225183082531,
+          "Z": 0.11107635763520894,
+          "mean": 0.10925759591084443
+        },
+        "valid": true
+      },
+      "bayes_matched": {
+        "gamma": {
+          "X": 0.0765326198392785,
+          "Y": 0.11791557653055565,
+          "Z": 0.07662672719949998,
+          "mean": 0.09035830785644472
+        },
+        "valid": true
+      },
+      "bayes_mismatched": {
+        "gamma": {
+          "X": 0.09806155904813468,
+          "Y": 0.15017053361918176,
+          "Z": 0.08443980470812928,
+          "mean": 0.11089063245848191
+        },
+        "valid": true
+      },
+      "lstm_256x3_s0": {
+        "gamma": {
+          "X": 0.15990362403795275,
+          "Y": 0.32032399320366645,
+          "Z": 0.10350557056907947,
+          "mean": 0.1945777292702329
+        },
+        "valid": true
+      }
+    },
+    "sweep_misassign_0": {
+      "nearest": {
+        "gamma": {
+          "X": 0.0861107458213804,
+          "Y": 0.1506781941929552,
+          "Z": 0.0629543034362491,
+          "mean": 0.09991441448352822
+        },
+        "valid": true
+      },
+      "bayes_matched": {
+        "gamma": {
+          "X": 0.07777812288868623,
+          "Y": 0.13499444791517717,
+          "Z": 0.08865840213249762,
+          "mean": 0.100476990978787
+        },
+        "valid": true
+      },
+      "bayes_mismatched": {
+        "gamma": {
+          "X": 0.0832573691941573,
+          "Y": 0.16501800774286843,
+          "Z": 0.07003169179581356,
+          "mean": 0.10610235624427977
+        },
+        "valid": true
+      },
+      "lstm_256x3_s0": {
+        "gamma": {
+          "X": 0.11116132000934165,
+          "Y": 0.3088291967154931,
+          "Z": 0.11123091640406083,
+          "mean": 0.17707381104296518
+        },
+        "valid": true
+      }
+    },
+    "sweep_misassign_0.005": {
+      "nearest": {
+        "gamma": {
+          "X": 0.08525585357183234,
+          "Y": 0.15618724607906112,
+          "Z": 0.05930000023177477,
+          "mean": 0.1002476999608894
+        },
+        "valid": true
+      },
+      "bayes_matched": {
+        "gamma": {
+          "X": 0.07084361562524233,
+          "Y": 0.14310338569139516,
+          "Z": 0.08055452188909937,
+          "mean": 0.09816717440191229
+        },
+        "valid": true
+      },
+      "bayes_mismatched": {
+        "gamma": {
+          "X": 0.11604429148156885,
+          "Y": 0.18920481287474655,
+          "Z": 0.10559206175390519,
+          "mean": 0.13694705537007354
+        },
+        "valid": true
+      },
+      "lstm_256x3_s0": {
+        "gamma": {
+          "X": 0.1374292200051779,
+          "Y": 0.2870137656015333,
+          "Z": 0.11896315822010395,
+          "mean": 0.18113538127560505
+        },
+        "valid": true
+      }
+    },
+    "sweep_disp_white": {
+      "nearest": {
+        "gamma": {
+          "X": 0.07908659186994839,
+          "Y": 0.1733176702450913,
+          "Z": 0.0919782735017739,
+          "mean": 0.11479417853893786
+        },
+        "valid": true
+      },
+      "bayes_matched": {
+        "gamma": {
+          "X": 0.07420688532681374,
+          "Y": 0.1768795151850049,
+          "Z": 0.09111440491028039,
+          "mean": 0.11406693514069967
+        },
+        "valid": true
+      },
+      "bayes_mismatched": {
+        "gamma": {
+          "X": 0.10986918052449011,
+          "Y": 0.21130201558528977,
+          "Z": 0.08031965499154108,
+          "mean": 0.13383028370044034
+        },
+        "valid": true
+      },
+      "lstm_256x3_s0": {
+        "gamma": {
+          "X": 0.1565535713136043,
+          "Y": 0.23020466019697092,
+          "Z": 0.12412964518162797,
+          "mean": 0.17029595889740104
+        },
+        "valid": true
+      }
+    },
+    "sweep_disp_drift": {
+      "nearest": {
+        "gamma": {
+          "X": 0.08297789162471882,
+          "Y": 0.1731137492853123,
+          "Z": 0.0703865017807089,
+          "mean": 0.10882604756358001
+        },
+        "valid": true
+      },
+      "bayes_matched": {
+        "gamma": {
+          "X": 0.07867181572923379,
+          "Y": 0.17720808198348148,
+          "Z": 0.09671813931470205,
+          "mean": 0.11753267900913911
+        },
+        "valid": true
+      },
+      "bayes_mismatched": {
+        "gamma": {
+          "X": 0.17564872006040894,
+          "Y": 0.1803038985560026,
+          "Z": 0.08751554296350798,
+          "mean": 0.14782272052663983
+        },
+        "valid": true
+      },
+      "lstm_256x3_s0": {
+        "gamma": {
+          "X": 0.17982347437241059,
+          "Y": 0.2674532691012066,
+          "Z": 0.10640904368666651,
+          "mean": 0.18456192905342791
+        },
+        "valid": true
+      }
+    },
+    "sivak_stark": {
+      "nearest": {
+        "gamma": {
+          "X": 0.0886342551578271,
+          "Y": 0.15283742865824057,
+          "Z": 0.06976585657484685,
+          "mean": 0.1037458467969715
+        },
+        "valid": true
+      },
+      "bayes_matched": {
+        "gamma": {
+          "X": 0.08255495231501965,
+          "Y": 0.15619548288542884,
+          "Z": 0.07689912719028154,
+          "mean": 0.10521652079691
+        },
+        "valid": true
+      },
+      "bayes_mismatched": {
+        "gamma": {
+          "X": 0.09849761959438759,
+          "Y": 0.16332797664847748,
+          "Z": 0.07459822542393572,
+          "mean": 0.11214127388893359
+        },
+        "valid": true
+      },
+      "lstm_256x3_s0": {
+        "gamma": {
+          "X": 0.11080484576820235,
+          "Y": 0.30933834237560626,
+          "Z": 0.10572667905652787,
+          "mean": 0.1752899557334455
+        },
+        "valid": true
+      }
+    }
+  },
+  "comparisons": {
+    "sivak|bayes_matched": {
+      "condition": "sivak",
+      "decoder": "bayes_matched",
+      "delta_gamma_mean": 0.0022470266228499236,
+      "ci95": [
+        -0.02099664506485953,
+        0.025783965944201435
+      ],
+      "p_bootstrap": 0.8336,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sivak|bayes_mismatched": {
+      "condition": "sivak",
+      "decoder": "bayes_mismatched",
+      "delta_gamma_mean": 0.0163304982776602,
+      "ci95": [
+        -0.011140363072690302,
+        0.04548832683837339
+      ],
+      "p_bootstrap": 0.2512,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sivak|lstm_256x3_s0": {
+      "condition": "sivak",
+      "decoder": "lstm_256x3_s0",
+      "delta_gamma_mean": 0.07802706248778253,
+      "ci95": [
+        0.03702166447389799,
+        0.13232019362654046
+      ],
+      "p_bootstrap": 0.0002,
+      "tested": true,
+      "nonfinite_bootstrap": 1,
+      "holm_reject": true,
+      "verdict": "worse"
+    },
+    "sivak_nojump|bayes_matched": {
+      "condition": "sivak_nojump",
+      "decoder": "bayes_matched",
+      "delta_gamma_mean": 0.0010897952275115003,
+      "ci95": [
+        -0.02277791164422602,
+        0.024632290663090067
+      ],
+      "p_bootstrap": 0.9172,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sivak_nojump|bayes_mismatched": {
+      "condition": "sivak_nojump",
+      "decoder": "bayes_mismatched",
+      "delta_gamma_mean": 0.011141681119708313,
+      "ci95": [
+        -0.01363483045291297,
+        0.03716224449232084
+      ],
+      "p_bootstrap": 0.396,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sivak_nojump|lstm_256x3_s0": {
+      "condition": "sivak_nojump",
+      "decoder": "lstm_256x3_s0",
+      "delta_gamma_mean": 0.08014832072546975,
+      "ci95": [
+        0.040054050864266486,
+        0.13448931329524405
+      ],
+      "p_bootstrap": 0.0002,
+      "tested": true,
+      "nonfinite_bootstrap": 1,
+      "holm_reject": true,
+      "verdict": "worse"
+    },
+    "brock|bayes_matched": {
+      "condition": "brock",
+      "decoder": "bayes_matched",
+      "delta_gamma_mean": -0.024558110466593258,
+      "ci95": [
+        -0.056076257589129604,
+        0.004024323571395593
+      ],
+      "p_bootstrap": 0.0992,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "brock|bayes_mismatched": {
+      "condition": "brock",
+      "decoder": "bayes_mismatched",
+      "delta_gamma_mean": 0.024044015574582467,
+      "ci95": [
+        -0.01531475110229621,
+        0.06850809476979858
+      ],
+      "p_bootstrap": 0.24,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "brock|lstm_256x3_s0": {
+      "condition": "brock",
+      "decoder": "lstm_256x3_s0",
+      "delta_gamma_mean": 0.06147505347304982,
+      "ci95": [
+        0.015059034827842531,
+        0.12729547712597225
+      ],
+      "p_bootstrap": 0.0088,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "campagne_ibarcq|bayes_matched": {
+      "condition": "campagne_ibarcq",
+      "decoder": "bayes_matched",
+      "delta_gamma_mean": 0.0004356468580639511,
+      "ci95": [
+        -0.016140765804161104,
+        0.017759933033845304
+      ],
+      "p_bootstrap": 0.9288,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "campagne_ibarcq|bayes_mismatched": {
+      "condition": "campagne_ibarcq",
+      "decoder": "bayes_mismatched",
+      "delta_gamma_mean": 0.021336126847893502,
+      "ci95": [
+        0.001068904758649304,
+        0.04335126079534153
+      ],
+      "p_bootstrap": 0.0364,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "campagne_ibarcq|lstm_256x3_s0": {
+      "condition": "campagne_ibarcq",
+      "decoder": "lstm_256x3_s0",
+      "delta_gamma_mean": 0.06699460740885693,
+      "ci95": [
+        0.03728844314912525,
+        0.10227710205289402
+      ],
+      "p_bootstrap": 0.0002,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": true,
+      "verdict": "worse"
+    },
+    "future|bayes_matched": {
+      "condition": "future",
+      "decoder": "bayes_matched",
+      "delta_gamma_mean": -0.0035314882211090366,
+      "ci95": [
+        -0.0161352049299616,
+        0.008688430114716728
+      ],
+      "p_bootstrap": 0.5668,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "future|bayes_mismatched": {
+      "condition": "future",
+      "decoder": "bayes_mismatched",
+      "delta_gamma_mean": -0.0051962852999579735,
+      "ci95": [
+        -0.012815872376536646,
+        0.0017006951706814424
+      ],
+      "p_bootstrap": 0.146,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "future|lstm_256x3_s0": {
+      "condition": "future",
+      "decoder": "lstm_256x3_s0",
+      "delta_gamma_mean": 0.08868110321784768,
+      "ci95": [
+        0.05935417595870718,
+        0.1342858074598942
+      ],
+      "p_bootstrap": 0.0002,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": true,
+      "verdict": "worse"
+    },
+    "sweep_loss_0.001|bayes_matched": {
+      "condition": "sweep_loss_0.001",
+      "decoder": "bayes_matched",
+      "delta_gamma_mean": -0.010218562579099408,
+      "ci95": [
+        -0.03479635219378966,
+        0.012794700327858219
+      ],
+      "p_bootstrap": 0.392,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_loss_0.001|bayes_mismatched": {
+      "condition": "sweep_loss_0.001",
+      "decoder": "bayes_mismatched",
+      "delta_gamma_mean": 0.03971265787501596,
+      "ci95": [
+        0.010653893760397218,
+        0.07881053086218565
+      ],
+      "p_bootstrap": 0.0068,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_loss_0.001|lstm_256x3_s0": {
+      "condition": "sweep_loss_0.001",
+      "decoder": "lstm_256x3_s0",
+      "delta_gamma_mean": 0.10271219256280278,
+      "ci95": [
+        0.05306033005773832,
+        0.1946671676056333
+      ],
+      "p_bootstrap": 0.0002,
+      "tested": true,
+      "nonfinite_bootstrap": 10,
+      "holm_reject": true,
+      "verdict": "worse"
+    },
+    "sweep_loss_0.005|bayes_matched": {
+      "condition": "sweep_loss_0.005",
+      "decoder": "bayes_matched",
+      "delta_gamma_mean": 0.012809808974386619,
+      "ci95": [
+        -0.013017963069059384,
+        0.040718848098353466
+      ],
+      "p_bootstrap": 0.346,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_loss_0.005|bayes_mismatched": {
+      "condition": "sweep_loss_0.005",
+      "decoder": "bayes_mismatched",
+      "delta_gamma_mean": 0.02636092746041231,
+      "ci95": [
+        0.0001692505328140954,
+        0.0558924751427714
+      ],
+      "p_bootstrap": 0.048,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_loss_0.005|lstm_256x3_s0": {
+      "condition": "sweep_loss_0.005",
+      "decoder": "lstm_256x3_s0",
+      "delta_gamma_mean": 0.14706306938253177,
+      "ci95": [
+        0.09014070132065521,
+        0.2730592180356701
+      ],
+      "p_bootstrap": 0.0002,
+      "tested": true,
+      "nonfinite_bootstrap": 61,
+      "holm_reject": true,
+      "verdict": "worse"
+    },
+    "sweep_loss_0.03|bayes_matched": {
+      "condition": "sweep_loss_0.03",
+      "decoder": "bayes_matched",
+      "delta_gamma_mean": -0.018970919683541587,
+      "ci95": [
+        -0.04885876824172623,
+        0.009032080421026984
+      ],
+      "p_bootstrap": 0.184,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_loss_0.03|bayes_mismatched": {
+      "condition": "sweep_loss_0.03",
+      "decoder": "bayes_mismatched",
+      "delta_gamma_mean": 0.06548159863217881,
+      "ci95": [
+        0.024908855865639554,
+        0.11946024622194307
+      ],
+      "p_bootstrap": 0.0004,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": true,
+      "verdict": "worse"
+    },
+    "sweep_loss_0.03|lstm_256x3_s0": {
+      "condition": "sweep_loss_0.03",
+      "decoder": "lstm_256x3_s0",
+      "delta_gamma_mean": 0.09449991199998467,
+      "ci95": [
+        0.047418026528165784,
+        0.15712386680277046
+      ],
+      "p_bootstrap": 0.0004,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": true,
+      "verdict": "worse"
+    },
+    "sweep_loss_0.05|bayes_matched": {
+      "condition": "sweep_loss_0.05",
+      "decoder": "bayes_matched",
+      "delta_gamma_mean": -0.049982574455902595,
+      "ci95": [
+        -0.10191916869220893,
+        -0.012172796084092823
+      ],
+      "p_bootstrap": 0.01,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_loss_0.05|bayes_mismatched": {
+      "condition": "sweep_loss_0.05",
+      "decoder": "bayes_mismatched",
+      "delta_gamma_mean": 0.028307780536970695,
+      "ci95": [
+        -0.032787302626457786,
+        0.08702962094692827
+      ],
+      "p_bootstrap": 0.3188,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_loss_0.05|lstm_256x3_s0": {
+      "condition": "sweep_loss_0.05",
+      "decoder": "lstm_256x3_s0",
+      "delta_gamma_mean": 0.06473207123918165,
+      "ci95": [
+        0.0020179156020118053,
+        0.14694194366447474
+      ],
+      "p_bootstrap": 0.04441776710684274,
+      "tested": true,
+      "nonfinite_bootstrap": 2,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_dephasing_0.0001|bayes_matched": {
+      "condition": "sweep_dephasing_0.0001",
+      "decoder": "bayes_matched",
+      "delta_gamma_mean": -0.007753863824883066,
+      "ci95": [
+        -0.015988408777814687,
+        -0.0008463781259084922
+      ],
+      "p_bootstrap": 0.0232,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_dephasing_0.0001|bayes_mismatched": {
+      "condition": "sweep_dephasing_0.0001",
+      "decoder": "bayes_mismatched",
+      "delta_gamma_mean": 0.02275049961548503,
+      "ci95": [
+        0.011593222764048583,
+        0.03555351046494157
+      ],
+      "p_bootstrap": 0.0002,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": true,
+      "verdict": "worse"
+    },
+    "sweep_dephasing_0.0001|lstm_256x3_s0": {
+      "condition": "sweep_dephasing_0.0001",
+      "decoder": "lstm_256x3_s0",
+      "delta_gamma_mean": 0.07563412212688056,
+      "ci95": [
+        0.052506415661820065,
+        0.10681821096112813
+      ],
+      "p_bootstrap": 0.0002,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": true,
+      "verdict": "worse"
+    },
+    "sweep_dephasing_0.001|bayes_matched": {
+      "condition": "sweep_dephasing_0.001",
+      "decoder": "bayes_matched",
+      "delta_gamma_mean": -0.0035419090053373584,
+      "ci95": [
+        -0.01665375397129011,
+        0.009859779873604103
+      ],
+      "p_bootstrap": 0.5876,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_dephasing_0.001|bayes_mismatched": {
+      "condition": "sweep_dephasing_0.001",
+      "decoder": "bayes_mismatched",
+      "delta_gamma_mean": 0.01911722025879274,
+      "ci95": [
+        0.0018884245199350226,
+        0.037432545581570234
+      ],
+      "p_bootstrap": 0.0312,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_dephasing_0.001|lstm_256x3_s0": {
+      "condition": "sweep_dephasing_0.001",
+      "decoder": "lstm_256x3_s0",
+      "delta_gamma_mean": 0.061126581696910216,
+      "ci95": [
+        0.03557346894653551,
+        0.09224768491842171
+      ],
+      "p_bootstrap": 0.0002,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": true,
+      "verdict": "worse"
+    },
+    "sweep_dephasing_0.01|bayes_matched": {
+      "condition": "sweep_dephasing_0.01",
+      "decoder": "bayes_matched",
+      "delta_gamma_mean": -0.011128365493398462,
+      "ci95": [
+        -0.06389024771304348,
+        0.04080573084282712
+      ],
+      "p_bootstrap": 0.66,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_dephasing_0.01|bayes_mismatched": {
+      "condition": "sweep_dephasing_0.01",
+      "decoder": "bayes_mismatched",
+      "delta_gamma_mean": 0.027900770686430904,
+      "ci95": [
+        -0.02907986301575369,
+        0.09168885485648284
+      ],
+      "p_bootstrap": 0.328,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_dephasing_0.01|lstm_256x3_s0": {
+      "condition": "sweep_dephasing_0.01",
+      "decoder": "lstm_256x3_s0",
+      "delta_gamma_mean": 0.12766913892731083,
+      "ci95": [
+        0.053890755744635664,
+        0.30696608231891304
+      ],
+      "p_bootstrap": 0.0008406893652795292,
+      "tested": true,
+      "nonfinite_bootstrap": 242,
+      "holm_reject": true,
+      "verdict": "worse"
+    },
+    "sweep_dephasing_0.03|bayes_matched": {
+      "condition": "sweep_dephasing_0.03",
+      "decoder": "bayes_matched",
+      "delta_gamma_mean": -0.0085301520868179,
+      "ci95": [
+        -0.15737548916194297,
+        0.16804285989993892
+      ],
+      "p_bootstrap": 0.8135223555070883,
+      "tested": true,
+      "nonfinite_bootstrap": 415,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_dephasing_0.03|bayes_mismatched": {
+      "condition": "sweep_dephasing_0.03",
+      "decoder": "bayes_mismatched",
+      "delta_gamma_mean": 0.10940455785413883,
+      "ci95": [
+        -0.08967631999012383,
+        0.3341684395904113
+      ],
+      "p_bootstrap": 0.3417687074829932,
+      "tested": true,
+      "nonfinite_bootstrap": 1325,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_dephasing_0.03|lstm_256x3_s0": {
+      "condition": "sweep_dephasing_0.03",
+      "decoder": "lstm_256x3_s0",
+      "delta_gamma_mean": 0.08968960699992856,
+      "ci95": [
+        -0.07806307975157876,
+        0.3299904331007696
+      ],
+      "p_bootstrap": 0.28525787311729806,
+      "tested": true,
+      "nonfinite_bootstrap": 618,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_sigma_m_0.08|bayes_matched": {
+      "condition": "sweep_sigma_m_0.08",
+      "decoder": "bayes_matched",
+      "delta_gamma_mean": -0.0034052107220281513,
+      "ci95": [
+        -0.024796587383789023,
+        0.01842758477282744
+      ],
+      "p_bootstrap": 0.758,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_sigma_m_0.08|bayes_mismatched": {
+      "condition": "sweep_sigma_m_0.08",
+      "decoder": "bayes_mismatched",
+      "delta_gamma_mean": 0.028734870595489834,
+      "ci95": [
+        -2.7317012286040355e-05,
+        0.06109571008303498
+      ],
+      "p_bootstrap": 0.0504,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_sigma_m_0.08|lstm_256x3_s0": {
+      "condition": "sweep_sigma_m_0.08",
+      "decoder": "lstm_256x3_s0",
+      "delta_gamma_mean": 0.0855753794630643,
+      "ci95": [
+        0.04700181710710365,
+        0.1365935157570452
+      ],
+      "p_bootstrap": 0.0002,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": true,
+      "verdict": "worse"
+    },
+    "sweep_sigma_m_0.136|bayes_matched": {
+      "condition": "sweep_sigma_m_0.136",
+      "decoder": "bayes_matched",
+      "delta_gamma_mean": -0.03586648984340235,
+      "ci95": [
+        -0.06835545287534484,
+        -0.007013089449177623
+      ],
+      "p_bootstrap": 0.0184,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_sigma_m_0.136|bayes_mismatched": {
+      "condition": "sweep_sigma_m_0.136",
+      "decoder": "bayes_mismatched",
+      "delta_gamma_mean": 0.053736031751943,
+      "ci95": [
+        0.012718243460446418,
+        0.10963254837785397
+      ],
+      "p_bootstrap": 0.0088,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_sigma_m_0.136|lstm_256x3_s0": {
+      "condition": "sweep_sigma_m_0.136",
+      "decoder": "lstm_256x3_s0",
+      "delta_gamma_mean": 0.15110650484557167,
+      "ci95": [
+        0.087651812773691,
+        0.29382264564488914
+      ],
+      "p_bootstrap": 0.0002,
+      "tested": true,
+      "nonfinite_bootstrap": 71,
+      "holm_reject": true,
+      "verdict": "worse"
+    },
+    "sweep_flip_0|bayes_matched": {
+      "condition": "sweep_flip_0",
+      "decoder": "bayes_matched",
+      "delta_gamma_mean": 0.0009571153617117245,
+      "ci95": [
+        -0.021834709302043464,
+        0.023715231173123665
+      ],
+      "p_bootstrap": 0.9092,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_flip_0|bayes_mismatched": {
+      "condition": "sweep_flip_0",
+      "decoder": "bayes_mismatched",
+      "delta_gamma_mean": 0.01984295055271315,
+      "ci95": [
+        -0.006312430687652968,
+        0.04767899524023412
+      ],
+      "p_bootstrap": 0.1368,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_flip_0|lstm_256x3_s0": {
+      "condition": "sweep_flip_0",
+      "decoder": "lstm_256x3_s0",
+      "delta_gamma_mean": 0.08022354600807215,
+      "ci95": [
+        0.04031532614878325,
+        0.1342364648551346
+      ],
+      "p_bootstrap": 0.0002,
+      "tested": true,
+      "nonfinite_bootstrap": 1,
+      "holm_reject": true,
+      "verdict": "worse"
+    },
+    "sweep_flip_0.005|bayes_matched": {
+      "condition": "sweep_flip_0.005",
+      "decoder": "bayes_matched",
+      "delta_gamma_mean": -0.005187256078119054,
+      "ci95": [
+        -0.027341937578031533,
+        0.016378834757309443
+      ],
+      "p_bootstrap": 0.6644,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_flip_0.005|bayes_mismatched": {
+      "condition": "sweep_flip_0.005",
+      "decoder": "bayes_mismatched",
+      "delta_gamma_mean": 0.014061370635439843,
+      "ci95": [
+        -0.013042604022889183,
+        0.04249313572885657
+      ],
+      "p_bootstrap": 0.332,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_flip_0.005|lstm_256x3_s0": {
+      "condition": "sweep_flip_0.005",
+      "decoder": "lstm_256x3_s0",
+      "delta_gamma_mean": 0.07557191414271838,
+      "ci95": [
+        0.03566308921152873,
+        0.1291442794728849
+      ],
+      "p_bootstrap": 0.0002,
+      "tested": true,
+      "nonfinite_bootstrap": 1,
+      "holm_reject": true,
+      "verdict": "worse"
+    },
+    "sweep_flip_0.01|bayes_matched": {
+      "condition": "sweep_flip_0.01",
+      "decoder": "bayes_matched",
+      "delta_gamma_mean": -0.018899288054399707,
+      "ci95": [
+        -0.045057441941507986,
+        0.0066259949908555275
+      ],
+      "p_bootstrap": 0.1508,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_flip_0.01|bayes_mismatched": {
+      "condition": "sweep_flip_0.01",
+      "decoder": "bayes_mismatched",
+      "delta_gamma_mean": 0.0016330365476374814,
+      "ci95": [
+        -0.027417808183212537,
+        0.03115647031298887
+      ],
+      "p_bootstrap": 0.9104,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_flip_0.01|lstm_256x3_s0": {
+      "condition": "sweep_flip_0.01",
+      "decoder": "lstm_256x3_s0",
+      "delta_gamma_mean": 0.08532013335938847,
+      "ci95": [
+        0.040520644991138784,
+        0.1499928809136492
+      ],
+      "p_bootstrap": 0.0002,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": true,
+      "verdict": "worse"
+    },
+    "sweep_misassign_0|bayes_matched": {
+      "condition": "sweep_misassign_0",
+      "decoder": "bayes_matched",
+      "delta_gamma_mean": 0.0005625764952587736,
+      "ci95": [
+        -0.023930615545327546,
+        0.024887123588072983
+      ],
+      "p_bootstrap": 0.9476,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_misassign_0|bayes_mismatched": {
+      "condition": "sweep_misassign_0",
+      "decoder": "bayes_mismatched",
+      "delta_gamma_mean": 0.0061879417607515474,
+      "ci95": [
+        -0.01945975699611325,
+        0.032314999644824954
+      ],
+      "p_bootstrap": 0.6516,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_misassign_0|lstm_256x3_s0": {
+      "condition": "sweep_misassign_0",
+      "decoder": "lstm_256x3_s0",
+      "delta_gamma_mean": 0.07715939655943696,
+      "ci95": [
+        0.03627178278351047,
+        0.1312512935191852
+      ],
+      "p_bootstrap": 0.0002,
+      "tested": true,
+      "nonfinite_bootstrap": 1,
+      "holm_reject": true,
+      "verdict": "worse"
+    },
+    "sweep_misassign_0.005|bayes_matched": {
+      "condition": "sweep_misassign_0.005",
+      "decoder": "bayes_matched",
+      "delta_gamma_mean": -0.0020805255589771143,
+      "ci95": [
+        -0.02487062866477106,
+        0.021209856767135386
+      ],
+      "p_bootstrap": 0.8672,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_misassign_0.005|bayes_mismatched": {
+      "condition": "sweep_misassign_0.005",
+      "decoder": "bayes_mismatched",
+      "delta_gamma_mean": 0.036699355409184134,
+      "ci95": [
+        0.005345072205863008,
+        0.07040444227333044
+      ],
+      "p_bootstrap": 0.02,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_misassign_0.005|lstm_256x3_s0": {
+      "condition": "sweep_misassign_0.005",
+      "decoder": "lstm_256x3_s0",
+      "delta_gamma_mean": 0.08088768131471565,
+      "ci95": [
+        0.04263267514934405,
+        0.13185045851149574
+      ],
+      "p_bootstrap": 0.0002,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": true,
+      "verdict": "worse"
+    },
+    "sweep_disp_white|bayes_matched": {
+      "condition": "sweep_disp_white",
+      "decoder": "bayes_matched",
+      "delta_gamma_mean": -0.0007272433982381948,
+      "ci95": [
+        -0.027578297093210406,
+        0.026301644526152097
+      ],
+      "p_bootstrap": 0.9624,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_disp_white|bayes_mismatched": {
+      "condition": "sweep_disp_white",
+      "decoder": "bayes_mismatched",
+      "delta_gamma_mean": 0.019036105161502476,
+      "ci95": [
+        -0.01226577772423265,
+        0.053236973883985836
+      ],
+      "p_bootstrap": 0.2252,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_disp_white|lstm_256x3_s0": {
+      "condition": "sweep_disp_white",
+      "decoder": "lstm_256x3_s0",
+      "delta_gamma_mean": 0.055501780358463176,
+      "ci95": [
+        0.017551599124254604,
+        0.10152657435884671
+      ],
+      "p_bootstrap": 0.0052,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_disp_drift|bayes_matched": {
+      "condition": "sweep_disp_drift",
+      "decoder": "bayes_matched",
+      "delta_gamma_mean": 0.008706631445559096,
+      "ci95": [
+        -0.012872348426162587,
+        0.03084003351284346
+      ],
+      "p_bootstrap": 0.4232,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_disp_drift|bayes_mismatched": {
+      "condition": "sweep_disp_drift",
+      "decoder": "bayes_mismatched",
+      "delta_gamma_mean": 0.03899667296305982,
+      "ci95": [
+        0.005856351853078482,
+        0.0764604186701358
+      ],
+      "p_bootstrap": 0.0184,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sweep_disp_drift|lstm_256x3_s0": {
+      "condition": "sweep_disp_drift",
+      "decoder": "lstm_256x3_s0",
+      "delta_gamma_mean": 0.0757358814898479,
+      "ci95": [
+        0.036248738082572805,
+        0.12634455989826276
+      ],
+      "p_bootstrap": 0.0002,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": true,
+      "verdict": "worse"
+    },
+    "sivak_stark|bayes_matched": {
+      "condition": "sivak_stark",
+      "decoder": "bayes_matched",
+      "delta_gamma_mean": 0.0014706739999384988,
+      "ci95": [
+        -0.021174148521176144,
+        0.02481008886243777
+      ],
+      "p_bootstrap": 0.8768,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sivak_stark|bayes_mismatched": {
+      "condition": "sivak_stark",
+      "decoder": "bayes_mismatched",
+      "delta_gamma_mean": 0.008395427091962088,
+      "ci95": [
+        -0.018573304973097546,
+        0.03659773483366504
+      ],
+      "p_bootstrap": 0.5508,
+      "tested": true,
+      "nonfinite_bootstrap": 0,
+      "holm_reject": false,
+      "verdict": "no detected difference"
+    },
+    "sivak_stark|lstm_256x3_s0": {
+      "condition": "sivak_stark",
+      "decoder": "lstm_256x3_s0",
+      "delta_gamma_mean": 0.07154410893647399,
+      "ci95": [
+        0.03131839545154456,
+        0.12536793198487683
+      ],
+      "p_bootstrap": 0.0008001600320064013,
+      "tested": true,
+      "nonfinite_bootstrap": 1,
+      "holm_reject": true,
+      "verdict": "worse"
+    }
+  },
+  "family_size": 69,
+  "descriptive": {
+    "jump_share_mean_gamma": {
+      "nearest": 0.0013187463750200246,
+      "bayes_matched": 0.002475977770358448,
+      "bayes_mismatched": 0.006507563532971911,
+      "lstm_256x3_s0": -0.0008025118626671934
+    },
+    "sivak_model_over_hardware": {
+      "nearest": 17.96565929462749,
+      "bayes_matched": 18.38093025863915,
+      "bayes_mismatched": 20.98368395601473,
+      "lstm_256x3_s0": 32.38577035552962
+    }
+  }
+}

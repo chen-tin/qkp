@@ -1,0 +1,16 @@
+{
+  "python": "3.13.13 | packaged by conda-forge | (main, Apr  8 2026, 02:29:07) [Clang 19.1.7 ]",
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "executable": "/Users/christopherbabayan/programs/QUANTUM/qkp/.venv/bin/python",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.15.0",
+    "matplotlib": "3.11.2"
+  },
+  "device": "CPU",
+  "math_threads": 1,
+  "git_head": "d01386014847cf0be5c7b4ee01fa068b302daf40",
+  "git_status": " M RESEARCH_NOTES.md\n M experiments/common.py\n M experiments/run_binary.py\n M experiments/run_continuous.py\n?? decoders/statistical_adaptive.py\n?? decoders/statistical_mixture.py\n?? decoders/statistical_particle.py\n?? decoders/statistical_regression.py\n?? docs/e9_e15_audit_2026-11-28.md\n?? docs/statistical_decoder_benchmark.md\n?? experiments/statistical_benchmark.py\n?? results/statistical_decoders/\n?? tests/test_statistical_adaptive.py\n?? tests/test_statistical_benchmark.py\n?? tests/test_statistical_mixture.py\n?? tests/test_statistical_particle.py\n?? tests/test_statistical_regression.py\n",
+  "command": "/Users/christopherbabayan/programs/QUANTUM/qkp/experiments/statistical_benchmark.py --prepare --profile smoke"
+}

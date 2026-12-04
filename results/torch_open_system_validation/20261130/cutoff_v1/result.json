@@ -1,0 +1,208 @@
+{
+  "status": "complete",
+  "phase": "cutoff",
+  "seconds": 58.62234729202464,
+  "process_peak_rss_bytes": 4589535232,
+  "max_sampled_rss_bytes": 4551901184,
+  "interruption_reason": null,
+  "summary": {
+    "observations": 12,
+    "comparisons": [
+      {
+        "case": "off",
+        "mean_high_minus_low": [
+          -7.401486830834377e-17,
+          1.2076564721780666e-05,
+          -5.974426863462427e-06
+        ],
+        "paired_stratified_se": [
+          0.0,
+          2.3865669572378468e-05,
+          3.583054237250262e-05
+        ],
+        "simultaneous_interval": [
+          [
+            -7.401486830834377e-17,
+            -7.401486830834377e-17
+          ],
+          [
+            -9.546583790908269e-05,
+            0.00011961896735264401
+          ],
+          [
+            -0.00016743239906155246,
+            0.00015548354533462762
+          ]
+        ],
+        "status": "equivalent",
+        "numerical_gates_pass": true,
+        "df": 7,
+        "multiplicity": 18,
+        "critical": 4.506154847435341
+      },
+      {
+        "case": "loss",
+        "mean_high_minus_low": [
+          -7.401486830834377e-17,
+          0.0033946641785930418,
+          -0.00672520467940061
+        ],
+        "paired_stratified_se": [
+          0.0,
+          0.004341116736882404,
+          0.01267281022395635
+        ],
+        "simultaneous_interval": [
+          [
+            -7.401486830834377e-17,
+            -7.401486830834377e-17
+          ],
+          [
+            -0.016167080048592294,
+            0.022956408405778377
+          ],
+          [
+            -0.06383084990070965,
+            0.05038044054190844
+          ]
+        ],
+        "status": "inconclusive",
+        "numerical_gates_pass": true,
+        "df": 7,
+        "multiplicity": 18,
+        "critical": 4.506154847435341
+      },
+      {
+        "case": "dephasing",
+        "mean_high_minus_low": [
+          -7.401486830834377e-17,
+          0.0006514112339557296,
+          -0.03765234747907521
+        ],
+        "paired_stratified_se": [
+          0.0,
+          0.0004481052527115393,
+          0.023702770653548002
+        ],
+        "simultaneous_interval": [
+          [
+            -7.401486830834377e-17,
+            -7.401486830834377e-17
+          ],
+          [
+            -0.0013678204227116119,
+            0.002670642890623071
+          ],
+          [
+            -0.1444607023572087,
+            0.06915600739905826
+          ]
+        ],
+        "status": "inconclusive",
+        "numerical_gates_pass": true,
+        "df": 7,
+        "multiplicity": 18,
+        "critical": 4.506154847435341
+      },
+      {
+        "case": "combined",
+        "mean_high_minus_low": [
+          -7.401486830834377e-17,
+          -0.003876127929329278,
+          0.05741130474805207
+        ],
+        "paired_stratified_se": [
+          0.0,
+          0.003268668810204186,
+          0.03193565597961761
+        ],
+        "simultaneous_interval": [
+          [
+            -7.401486830834377e-17,
+            -7.401486830834377e-17
+          ],
+          [
+            -0.018605255733091578,
+            0.010852999874433023
+          ],
+          [
+            -0.08649570625052927,
+            0.2013183157466334
+          ]
+        ],
+        "status": "inconclusive",
+        "numerical_gates_pass": true,
+        "df": 7,
+        "multiplicity": 18,
+        "critical": 4.506154847435341
+      },
+      {
+        "case": "bayes",
+        "mean_high_minus_low": [
+          -7.401486830834377e-17,
+          -4.11047532692226e-05,
+          0.004110372852196119
+        ],
+        "paired_stratified_se": [
+          0.0,
+          0.0014438977886321403,
+          0.010819912675649931
+        ],
+        "simultaneous_interval": [
+          [
+            -7.401486830834377e-17,
+            -7.401486830834377e-17
+          ],
+          [
+            -0.00654753177271511,
+            0.006465322266176666
+          ],
+          [
+            -0.04464582910001091,
+            0.05286657480440315
+          ]
+        ],
+        "status": "inconclusive",
+        "numerical_gates_pass": true,
+        "df": 7,
+        "multiplicity": 18,
+        "critical": 4.506154847435341
+      },
+      {
+        "case": "lstm",
+        "mean_high_minus_low": [
+          -7.401486830834377e-17,
+          0.0007993903573604843,
+          -0.007040968925121356
+        ],
+        "paired_stratified_se": [
+          0.0,
+          0.00485144713509432,
+          0.03191216982541328
+        ],
+        "simultaneous_interval": [
+          [
+            -7.401486830834377e-17,
+            -7.401486830834377e-17
+          ],
+          [
+            -0.021061981667521084,
+            0.022660762382242055
+          ],
+          [
+            -0.1508421476760872,
+            0.1367602098258445
+          ]
+        ],
+        "status": "inconclusive",
+        "numerical_gates_pass": true,
+        "df": 7,
+        "multiplicity": 18,
+        "critical": 4.506154847435341
+      }
+    ],
+    "all_numerical_gates_pass": true,
+    "all_cutoff_intervals_equivalent": false
+  },
+  "scope": "CPU lumped-backend validation only; no CUDA or hardware certificate"
+}

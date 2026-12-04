@@ -1,6 +1,6 @@
 # GKP decoding and simulator research notes
 
-Last consolidated: **2026-11-24**, America/Los_Angeles. This is the canonical notebook for a future paper, maintained under [AGENTS.md](AGENTS.md).
+Last consolidated: **2026-11-30**, America/Los_Angeles. This is the canonical notebook for a future paper, maintained under [AGENTS.md](AGENTS.md).
 
 This first consolidation is retrospective: it summarizes the available code, saved artifacts, protocols and historical findings. It does not assert that all historical experiments were independently rerun today. Dates below follow the source records; run timestamps ending in Z or +00:00 are UTC. New work should be logged as it happens.
 
@@ -20,13 +20,21 @@ Question: how do syndrome-history decoders fail under correlated displacement no
 | Wan 2020 | Tracking/posterior components pass; scoring audit completed; full Figure 3 reproduction incomplete | [components](docs/wan2020_reproduction.md), [audit](docs/wan2020_fidelity_audit.md) |
 | Other research-backed architectures | Eleven reproduction workspaces; selected software smokes and author-data reanalysis; not eleven completed reproductions | [catalog](misc%20methods/README.md), [validation](misc%20methods/VALIDATION.md) |
 | Finite-energy decoder reference | Bounded two-cycle comparison saved; validity depends on point/controller; later eight-cycle intervention covers nearest-lattice at nominal noise only | [reference](docs/qutip_reference.md), [follow-ups](docs/qutip_reference_next_stage.md) |
+| Open-system QuTiP availability | Rechecked28November: explicit finite-duration SUM gates use mcsolve with data/ancilla loss/dephasing; default scalable backend remains lumped.24November two-cycle GKP numerical controls completed; lumped/explicit logical-fidelity equivalence remains inconclusive | [Explicit gate](quantum/finite_gate.py), [runner/backend settings](quantum/quality.py), [bounded accuracy evidence](docs/local_finite_gate_accuracy_2026-11-24.md) |
+| Torch open-system backend and decoder grid | 30 November bounded CPU validation complete: 18/18 channel and 18/18 port checks pass; 12/12 large-cutoff numerical gates pass; only no-added-noise cutoff equivalence passes, five noisy/controller comparisons inconclusive. 3 December CUDA equivalence: 30/30 registered checks pass (max difference 3.1e-12). 1 December 8-cycle CUDA grid (cd461e42e8cdf5a8) summarized 3 December as provisional only: 16/56 cells converge across cutoffs, none under dephasing or stress loss; no decoder finding. complex64 norm gate fails | [Validation report](results/torch_open_system_validation/20261130/review_v1/report.md), [completion/integrity receipt](results/torch_open_system_validation/20261130/completion_receipt.json), [backend limits](docs/open_system_gpu.md), [CUDA protocol](docs/torch_cuda_equivalence_2026-12-03.md) |
+| Noisy cutoff convergence by record replay | 4 December: study complete (study_v1 interrupted by host hang, superseded). N6144−N5120: 6 equivalent, 50 support violations from mean weights ≈1−1e-12 with tiny SE; fidelity differences ≤7.6e-8. Registered outcome not all-equivalent; grid P1 not met as registered, amendment pending | [protocol](docs/cutoff_convergence_replay_2026-12-03.md), [decisions](results/cutoff_convergence_replay/20261203/study_v2/decisions.json) |
+| External open-system validation targets |28November parallel spot checks complete: SF24GKPprobe+2Gaussian dissipative cases, GQF36deterministic/20refinement/12MCensembles, and native10refined-reference jobs+5cutoffcomparisons pass scoped final checks. Original cutoff, adapter, coarsepositivity and resource failures retained. No full-protocol/hardware certificate | [Combined report](results/open_source_spotcheck/20261128/coordination/report.md), [completion/seal receipt](results/open_source_spotcheck/20261128/coordination/completion_receipt.json), [native disposition](results/open_source_spotcheck/20261128/native/report.md), dated outcomes below |
 | Explicit QuTiP versus local measurement | Complete within finite-operator, single-extraction scope | [results](docs/qutip_engine_benchmark_results.md) |
 | Smooth-resource/sampler decision | Complete; adopted for new reference runs; nominal eight-cycle checks pass at 4,096/5,120 levels | [decision](docs/smooth_ancilla_results.md), [HTML review](results/smooth_ancilla_experiment/main/06c34206dd1a1b00/review/index.html) |
 | Simulation-quality infrastructure | Implemented and verified; production subsequently launched on EC2 | [runbook](docs/simulation_quality.md), [verification](docs/simulation_quality_validation.md) |
 | Production EC2 execution | Checked23November: stopped after recovery-only session; all16 saved physics jobs now archived and refined (last refinement local). Numerical2/2 and noise14/14 pass registered checks; four physics cutoff comparisons inconclusive; coverage0/250 and rare0/300; finite-gate8/8 invalid. Historical handoff failure fixed locally, undeployed | [EC2 run record](docs/ec2_production.md), [review](results/ec2_runs/production_20261119/review_20261120/index.html), [live status](results/ec2_runs/production_20261119/metrics/status.json) |
 | Simulator accuracy source-directed repairs | Historical local fixes:121 tests passed in9.41s; original raw spot check/recovery passed.24November targeted work is complete locally:263 integrated tests pass; both full-spectrum measurement gains/audits and all four direct-CDF cutoff comparisons pass. Physical-model limits and one passive4096stage failure remain explicit | [repair summary](results/simulator_accuracy_actions/20261123/summary.json), [directed evidence](results/simulator_accuracy_actions/20261123/) |
 |24November local accuracy completion |263fresh integration tests pass; targeted runs complete: both measurement gains/audits pass; all four direct-CDF cutoff comparisons pass; four physics jobs observed/refined with one preserved stage failure; low-energy density controls pass; GKP lumping equivalence inconclusive;550full-grid jobs storage-blocked | [Local issue ledger](docs/simulator_accuracy_local_20261124.md), [completion summary](results/simulator_accuracy_completion/20261124/summary.json) |
-| E9–E13 and RL extensions | Infrastructure and some historical runs/checkpoints exist, but completion varies; requires per-artifact audit before a paper-wide completion claim | [historical findings](docs/findings.md), [nonstationary](docs/nonstationary.md), [learned](docs/learned.md), [hardware](docs/hardware.md) |
+| E9–E15 and RL extensions | Audited 28 November (read-only). E9 interrupted (≈1/6 points partly logged); E10, E11, E13 not run in full mode; E12 1/16 points (LSTM-hw rows deferred); E14 complete for 5 non-learned decoders, bit-LSTM not run; E15 complete for NL/Bayes, DQN not run. Separate 16-schedule Bayes stress benchmark complete on dev streams. No raw cache survives locally | [E9–E15 audit](docs/e9_e15_audit_2026-11-28.md), [historical findings](docs/findings.md) |
+| Transmon jump channels (ancilla flip, readout misassignment) | 4 December: implemented in lumped torch/NumPy backends; 14 new tests pass; default path bit-identical to c369568; step 0 QuTiP ECD check rejects loss growth with ECD amplitude; calibration against Sivak Fig. S22 registered, not yet run | [protocol](docs/transmon_jumps_2026-12-04.md), [step 0](results/ecd_error_model/20261204/v1/result.json) |
+| Hardware-anchored decoder grid | 4 December: protocol registered (22 conditions × 4 decoders); not run; runner written and smoke-tested (P3 met); gated on cutoff study (P1) and jump calibration (P2) | [protocol](docs/hardware_anchored_grid_2026-12-04.md) |
+| Agentic/RL benchmark direction | Exploratory design only, 28 November; proposed controller-development benchmark and active binary sensing task; no implementation, training or evaluation launched | Dated brainstorming entry below; [existing RL environment](rl/env.py), [binary model](decoders/bayesian/binary_filter.py) |
+| Statistical/quant-finance decoder alternatives | 28 November: completed local exploratory200/200cells,0failed arms;42targeted checks pass. Gaussian-sum matches nominal Bayes on saved nominal outcomes; narrow switching gains depend on support/seed and model averaging is competitive. Readout mismatch harms adaptation; robust beam/particles under-resolved; Markov fits iteration-capped | [Audited report](results/statistical_decoders/local/e2352f69bed4e9a3/review/report.md), [completion/integrity receipt](results/statistical_decoders/local/e2352f69bed4e9a3/completion_receipt.json), dated outcome below |
 
 Older overview files contain launch-time phrases such as “not run” or “running.” The dated entries and run artifacts below supersede those phrases only for the specific completed targets. A later LSTM size sweep does not automatically complete all of E13.
 
@@ -885,6 +893,424 @@ The four unresolved completed physics comparisons are nearest-lattice loss, loss
 
 **Validation / provenance / limitations:** Published staged Python sources matched all138hashes from the recorded263-test local run; staged whitespace and size/raw/lock/credential-pattern checks passed. No tests or scientific experiments were rerun merely for publication. Used the existing personal account through a command-scoped credential helper; no default account/global credential setting changed. Raw arrays/checkpoints/logs remain local or in the existing private archive. The pre-publication notebook bytes remain available for the earlier sealed audit hash. Scientific failures, inconclusive comparisons and all550storage-blocked unrun jobs remain explicit; this Git operation does not change measured results or complete those experiments.
 
+### 2026-11-28 — E9–E15 per-study completion audit
+
+**Question / purpose:** User requested an audit of E9–E15. Paper-gap item 2: replace stale "built/not run/running" phrases with an artifact-backed completion table.
+
+**Status:** **Completed audit (read-only)**. No experiment, training or test was executed. [Audit table and flags](docs/e9_e15_audit_2026-11-28.md).
+
+**Method / data provenance:** Inspected committed logs (`results/logs/`, added in 4152d25 on 2026-11-16), `results/E14_summary.json` with its meta sidecar (full mode, digest c8a1119aec0f, git 19b6f1e, written 2026-11-15 18:23:28), `results/E15_summary.json` (no sidecar), `results/benchmarks/stress_bayes.json`, and the checkpoint meta sidecars in `checkpoints/`. The gitignored `results/cache/` is absent; the logs show `device=cuda`, i.e. a GPU host other than this machine, and no archive location is recorded. No `rerun_*.log` exists, so the [re-run driver](results/logs/rerun.sh) has no evidence of execution.
+
+**Result:**
+
+- **E9** is interrupted: run f7cf3d2f3018 logged only the control point (7 non-learned decoders, oracle N=5,000, 1,000 rounds).
+- **E10 and E11** were not run in full mode. Drift LSTM s0–s2 checkpoints exist but were never evaluated.
+- **E12** has 1/16 points (σ_m 0.08L, ρ 0), with its LSTM-hw rows deferred.
+- **E13** has a quick-mode smoke only, in which the variants reproduce NL exactly, consistent with untrained models. There are no `var_*` checkpoints.
+- **E14** has all 24 points × 5 non-learned decoders. The bit-LSTM was never trained.
+- **E15** has 5 points × 3 decoders (20,000 trials, horizon 200). The DQN was never trained.
+- The 16-schedule stress benchmark is complete (2,000 trials × 1,000 rounds, IMM 1,000; dev streams; NL / fixed-nominal / oracle / IMM only). It is a separate study, not E9–E11 completion.
+
+**Flags:**
+
+- No raw data, so no E9–E15 number can be re-scored here.
+- `lstm_hw_s0` stopped on the time cap after 34,635 s against a 1,800 s cap and chose head k4. It is suspect and likely under-trained; `lstm_hw_s2` is absent.
+- The E14 summary lacks a trial-count field. The 4,000-trial figure appears only in findings prose.
+- E14 horizons span 15–200 rounds, so compare points by ε per round.
+- E12's preliminary ratios cover one white-noise point.
+
+**Interpretation / limits:** E14 and E15 support non-learned decoder claims only, at their own points and models. E9–E12 decoder-robustness claims currently rest on the dev-stream stress benchmark and a single E12 point. The LSTM size sweep does not complete E13.
+
+**Decision / next step:** The current-status row is updated, and RESULTS.md is left as a historical overview. Completing any study needs a GPU host, an agreed raw-cache archive and user authorization. Alternatively, scope the paper to the completed arms.
+
+### 2026-11-28 — Brainstorm RL and an agentic noise-decoding benchmark
+
+**Question / purpose:** User requested ideas for reinforcement learning, ideally an agentic benchmark, for this project's noise-decoding problem. Consider both a controller acting during a memory episode and a coding/research agent developing that controller. An optional clarification about these meanings was requested; the combined design below is an AI-generated starting point, not an agreed research question or frozen experiment plan.
+
+**Status:** Completed exploratory source/code investigation and proposal; all proposed experiments remain unrun. No simulator changes, training, new trajectories, cloud operations or publication. AI assisted this brainstorming and source selection; this is a targeted scan, not a systematic literature review or novelty determination.
+
+**Method and sources:** Read this notebook's status/corrections/gaps, [E9–E15 audit](docs/e9_e15_audit_2026-11-28.md), [continuous RL notes](docs/continuous_rl.md), [historical findings, E15](docs/findings.md), [binary notes](docs/binary.md), and active rl/env.py, decoders/bayesian/continuous.py, binary_filter.py and adaptive.py. Primary sources checked on 28 November: Sivak et al., [Real-time quantum error correction beyond break-even](https://arxiv.org/abs/2211.09116v1), abstract and publisher-linked identity (Nature 616, 50–55, 2023; DOI 10.1038/s41586-023-05782-6); Puviani et al., [Non-Markovian feedback for optimized quantum error correction](https://arxiv.org/html/2312.07391v2), abstract, introduction and Figs. 1–2 (PRL 134, 020601, 2025); Google Quantum AI and Google DeepMind, [Reinforcement learning control of quantum error correction](https://arxiv.org/html/2511.08493v4), abstract/main-text opening and section index, v4 dated 19 June 2026, with publisher DOI [10.1038/s41586-026-10759-2](https://doi.org/10.1038/s41586-026-10759-2). The latter updates publication/version awareness relative to the earlier v3 notebook reference; frozen references/results are unchanged. These sources establish prior GKP RL optimization, recurrent measurement-feedback control, and detector-driven calibration respectively; they do not demonstrate our proposed benchmark. Puviani uses model-based Feedback-GRAPE, not a local model-free RL reproduction. Also checked [Guatto et al. v2 abstract/version metadata](https://arxiv.org/abs/2509.03974v2): v3 now exists (24 November); no v3 quantitative claims assessed. [Harbor overview](https://docs.harborframework.com/) and [separate verifier documentation](https://docs.harborframework.com/tasks/separate-verifier) support its consideration as an outer agent-evaluation harness; no installation/integration was performed.
+
+**Configuration and data provenance:** Read-only inspection of active code at git HEAD d01386014847cf0be5c7b4ee01fa068b302daf40 with pre-existing uncommitted notebook/audit changes preserved. Existing classical reference: L=sqrt(pi), dimensionless quadratures with hbar=1; stationary Gaussian displacement increments epsilon_t=rho epsilon_(t-1)+sigma_q sqrt(1-rho^2) z_t, stationary initialization, independent Gaussian readout nu_t with SD sigma_m. Nominal sigma_q/L=.20, sigma_m/L=.05, rho=.90. Existing heatmaps use 50 rounds; E15 summaries use 200 rounds and 20,000 trials/point. These are historical inputs, not new proposed-run results. Binary likelihood is P(b=1|x,nu,phi)=[1-v cos(2pi(x+nu)/L-phi)]/2, followed by readout flips. Current phases/counts are configured ahead of the measurement; agent-selected per-step phases/budgets require a new causal interface. Exact new drift schedules/ranges/units, bit visibility/flip rates, horizons, trials, independent training and agent-run seeds, split identities, latency/compute budgets and source/config/checkpoint/environment manifests remain undecided. No run identity, reproduction command, new dataset, trained checkpoint or device result exists for this proposal.
+
+**Model diagnosis / limits:** In parity-only analog decoding, action history can be removed from observations by known lattice shifts; the task lacks an exploration/information-gathering incentive. A correctly matched, converged full-belief Bayes MAP rule is the relevant reference under the same observation/action/objective assumptions. Fine analog corrections are largely information-neutral in the historical E15 summaries, which lack surviving raw observations; this is not a proof of equivalence or an RL negative result. In the additive analog model, wrap(s_t+C_(t-1)) removes the known correction offset, suggesting that changing displacement alone does not create an active-sensing problem. By contrast, phase-dependent binary likelihoods provide a candidate information-control action. Whether this produces a useful multi-step gain is untested. Existing binary Bayes uses a specified one-step lookahead correction policy; it is not a certified globally optimal active-measurement planner.
+
+**Dated documentation caution:** rl/env.py and docs/continuous_rl.md describe an eight-syndrome window plus cumulative parity as Markov for parity actions. For a correlated hidden AR(1) process this finite window is not in general an exact sufficient statistic; a full posterior is a sufficient belief state, while a recurrent state is a learned approximation. This qualifies the current prose without changing code or historical evidence. The E15 audit already supersedes the older notebook statement that RL completion was unaudited: its DQN arm did not run. Reward and info expose hidden parity inside the training environment; final inference must not receive hidden error/state, future noise, true schedule or evaluator rewards. Any online adaptation from outcomes must be explicitly designated as simulation-privileged or based on an observable measurement/calibration signal.
+
+**AI-generated candidate designs:**
+
+1. **Robust decoder development:** An outer agent inspects development trajectories, queries a budgeted training simulator, edits decoder code, runs validation and submits a frozen causal artifact. Hidden evaluation covers new trajectories, unseen drift shapes and separately held-out parameter ranges/time scales. This is a useful agent benchmark even if the winning decoder uses supervised learning or Bayesian inference. RL-training the outer tool-using agent is a separate optional study; evaluation alone does not establish that it was trained with RL.
+2. **Active binary sensing and recovery (preferred first sequential RL task):** Before each readout, choose a measurement phase from a small fixed menu using previous outcomes/actions; after that readout, choose a bounded displacement. Begin with one fixed bit budget per cycle so phase selection cannot buy extra information. Compare fixed alternating phases, greedy information selection, a belief-based lookahead controller, recurrent supervised/imitation policies and recurrent RL. Only later vary measurement counts or timing, with explicit resource costs and noise evolution during the extra time. Current multi-bit model takes every bit at the same displacement and has no physical measurement back-action; these extensions cannot silently be labeled hardware-realistic.
+3. **Hierarchical adaptation:** A slow controller selects forgetting/window/hazard/calibration settings for a fast Bayesian or neural decoder under hidden drift. Compare against tuned fixed settings, IMM/windowed Bayes, change-point methods and bandit/greedy tuning to establish whether sequential planning contributes. Identifying an exogenous noise process does not by itself require RL; a new sensing/calibration action must have a stated effect/cost.
+4. **Later finite-energy control:** Learn bounded correction gains/measurement controls in the q/p reference with loss/dephasing or energy costs, only after policy-specific cutoff and measurement validation. Existing numerical validity is controller/point/horizon dependent; an optimizer may visit states outside it. No transfer or hardware advantage follows from the classical task.
+
+**Metric and decision rule (proposed, not registered):** For the initial classical task, primary P_L(T)=number of episodes with wrong final cumulative logical parity divided by total evaluated episodes, lower better, at a fixed common T and fixed measurement/inference budget. Keep mean-over-rounds error as a distinct secondary objective. Terminal reward -1[wrong at T] matches terminal P_L; dense wrong-parity reward optimizes an accumulated occupancy objective, and discounted dense reward changes its time weighting. Neither parity-flip counts nor detector rates substitute for logical error. Use simulation ground truth only for training/evaluation; observable-only adaptation needs its own validated surrogate and logical-error audit. Report per-regime outcomes and a predeclared weighted aggregate, worst-regime performance, measurement count, latency, training cost, and adaptation after a hidden change. Compare episode-level paired outcomes under shared exogenous noise/uniform streams; action-dependent measurement probabilities mean outcomes/histories need not match. Resample whole episodes for paired uncertainty, not rounds; report independent training/outer-agent seed spread separately. Candidate support criterion is a paired confidence interval showing lower P_L(T) than the strongest deployable same-information baseline at matched resources on unseen regimes, plus ablations for memory, active sensing and online adaptation. The exact practical margin, intervals/multiplicity and failure handling must be fixed before a confirmatory run. True-schedule Bayes is an informed reference; a numerical grid implementation is not an absolute mathematical bound without convergence checks and matched objectives.
+
+**Agent benchmark / reward integrity:** Keep development feedback separate from an external hidden evaluator, inaccessible to the agent workspace. Grade the submitted controller by replayed physical outcomes, causal inputs, fixed resource limits and numerical validity; freeze artifact/hash before test access. A scalar physical score can train an outer agent across development tasks, but retain decomposed scientific metrics. Hold out task families across agent training/validation/test, not only random seeds. No LLM is required in the per-round inference loop. Constrained adversarial noise generation is a possible later stress-test generator with fixed variance/correlation/burst budgets and independent evaluation; an unconstrained adversary can make decoding uninformative and cannot define a meaningful leaderboard.
+
+**Result / uncertainty / checks actually executed:** No numerical performance result. Repository/source/status inspection, primary-source web retrieval and documentation whitespace review only; no software tests rerun for this prose-only work. Prior E14/E15 and finite-energy failures/coverage retain their existing status. Proposed advantages, sample efficiency, novelty and RL necessity are open hypotheses. Read scopes above do not support full-paper reproductions or exhaustive literature claims.
+
+**Decision / next step:** Recommend designing the outer controller-development benchmark around a minimal fixed-budget active binary measurement task, with the existing analog parity task as a control and adaptive Bayesian methods as mandatory comparators. Resolve the desired meaning of “agentic,” freeze the causal interface and evaluator/splits/budgets, then seek any needed compute authorization for implementation/training. This entry records brainstorming only and does not authorize runs.
+
+### 2026-11-28 — Statistical and quantitative-finance alternatives to RL decoding
+
+**Question / purpose:** User asked about other noise-decoding techniques, including Markov chains, multivariate regression and quantitative-finance methods. Compare their roles and likely applicability with the actual scalar wrapped-observation model, rather than treating every forecasting method as a distinct decoder.
+
+**Status:** Completed exploratory comparison and targeted primary-source scan; proposed transfers are AI-generated hypotheses, not demonstrated improvements or a registered experiment. No implementation, training, simulation, benchmark, publication or external write occurred apart from this notebook update.
+
+**Method and sources:** Re-read current notebook status, noise equations, decoder methods and preceding RL proposal. Inspected grid_filter.py and adaptive.py plus targeted searches of decoders/ and active nonstationary/benchmark/learned documentation. The existing grid filter already implements an HMM over (cumulative displacement mod 2L, current AR(1) increment); IMM/regime-bank and windowed likelihood weighting also already exist. Primary sources retrieved/checked: Hamilton, [Regime-Switching Models](https://econweb.ucsd.edu/~jhamilto/palgrav1.pdf), 18 May 2005, pp. 1–6, especially Eqs. (3)–(12), for latent Markov regimes/filtering/likelihood estimation; Adams and MacKay, [Bayesian Online Changepoint Detection](https://arxiv.org/abs/0710.3742v1), abstract, for posterior over run length; Doucet and Johansen, [A Tutorial on Particle Filtering and Smoothing: Fifteen years later](https://www.stats.ox.ac.uk/~doucet/doucet_johansen_tutorialPF.pdf), abstract and introductory filtering recursion, for sequential Monte Carlo. Engle's [GARCH 101 author-hosted paper](https://web-static.stern.nyu.edu/rengle/GARCH101.PDF) and [ARCH/GARCH overview](https://pages.stern.nyu.edu/~rengle/ARCHGARCH.pdf) were located through primary-host search excerpts supporting volatility forecasting; full texts not reviewed. Logistic regression reference located in the authors' [Introduction to Statistical Learning, Sec. 4.3](https://www.statlearning.com/s/ISLRSeventhPrinting.pdf), search excerpt only. These are method precedents, not GKP performance evidence. Some attempted Nobel/Stanford/Kalman full-text endpoints were inaccessible; no numerical or detailed method claim relies on inaccessible text. Targeted scan, not an exhaustive review or novelty assessment.
+
+**Configuration and data provenance:** Same active code context as preceding entry; existing uncommitted notebook/audit changes preserved. Classical scalar q-displacement model, L=sqrt(pi), [q,p]=i, stationary Gaussian AR(1) increments with nominal marginal SD sigma_q=.20L, rho=.90, independent Gaussian observation noise SD sigma_m=.05L. Reference horizon 50 rounds; historical continuous-arm horizon 200 is a separate comparison. GKP observation s_t=wrap(X_t-C_(t-1)+nu_t) hides integer multiples of L. No new data/splits/checkpoints, training seeds, trial counts, parameter schedules, final model configurations, hashes or device runs were produced. New training/evaluation budgets and manifests remain unspecified; no reproduction command or new run identity exists.
+
+**Candidate methods / reconstruction choices:**
+
+- **Learned HMM / switching autoregression:** Extend existing known-grid regime models by fitting transition probabilities and regime-specific correlation/noise parameters using training likelihood/EM or Bayesian parameter inference. Preserve the periodic observation likelihood and uncertainty about logical parity. This is closely related to Hamilton-style financial regime switching; current IMM is already a baseline, not a new proposed invention. Only causal filtering is admissible online; full-sequence smoothing is a separately scored offline task.
+- **Regression:** Use regularized logistic regression on causal lagged syndrome/circular features, action history and interactions to predict logical parity directly; use ridge regression/recursive least squares for continuous prediction only where an unwrapping/posterior construction makes the target meaningful. A scalar parity response with many predictors is multiple-predictor classification; true multivariate output/VAR becomes relevant for q/p or multiple oscillators. Sin/cos features respect the wrap boundary but cannot alone resolve the missing logical lattice class. Include behavior-policy coverage for action-dependent data. Supervised simulation labels are allowed during training only.
+- **GARCH or stochastic volatility:** Introduce a latent time-varying innovation variance or a likelihood-driven variance estimator, then pass its distribution/estimate into a parity-aware decoder. This targets volatility clustering, not the stationary constant-variance AR(1) nominal model. GARCH and latent stochastic volatility are related alternatives, not identical processes. Do not interpret the hidden innovation variance as the nominal marginal displacement variance, or square wrapped syndromes as though they were observed financial returns. Readout noise versus displacement volatility can be confounded; compare estimability and held-out logical error.
+- **Change-point detection:** Maintain a posterior over time since the last change, or a causal residual-likelihood alarm, to reset/reweight a noise estimator after steps. Preserve the displacement/parity posterior across recalibration; resetting a parameter estimate does not justify erasing logical history. Compare against existing IMM/windowed weighting, gradual drift and isolated bursts to measure false alarms.
+- **Mixture Kalman / Gaussian-sum or particle inference:** Treat candidate lattice lifts as competing hypotheses; linear-Gaussian components can be tracked conditionally, or a particle filter can track displacement/increment/regime/volatility jointly using the wrapped likelihood. These are proposed numerical approximations to Bayesian inference. A single Gaussian may merge distinct logical classes; particle resampling or mixture pruning can discard rare but important parity mass. Check convergence versus the existing grid at tractable points before using a larger state space. No speed/accuracy gain is asserted.
+- **Robust/jump innovations and vector factors:** Student-t/contamination mixtures or explicit rare-jump indicators could distinguish bursty displacement from readout outliers, provided those causes appear separately in the likelihood. Robustly ignoring a large event can miss a real logical slip. VAR/dynamic factors and time-varying cross-covariance models become plausible with multiple jointly observed oscillators/q-p channels and shared noise; the present scalar model cannot validate that advantage. No observed non-Gaussian or multivariate robustness result is added.
+
+**Metric and decision rule (exploratory proposal):** Compare error counts/trials for P_L(T), lower better, at a common fixed T and matched observation/compute budgets; separate stationary known-model accuracy, unknown-parameter adaptation, abrupt-change recovery and heavy-tail robustness. Use fresh held-out trajectories/noise regimes, paired episode outcomes with episode-level uncertainty and independent training-seed spread, and inference latency. Forecast RMSE, likelihood, volatility error, calibration and detection delay are diagnostics, not substitutes for logical error. For parity decoding sum posterior mass over every compatible hypothesis in each logical class; a best continuous estimate or Viterbi best path does not generally minimize class error. A matched converged Bayes rule under the same correct model/information/loss is the reference; alternative methods may improve estimation under mismatch or resources, not automatically beat that reference. No decision threshold, sample size, superiority margin or confirmatory multiplicity rule is frozen.
+
+**Result / uncertainty / checks actually executed:** Code/document inspection and source retrieval only; no fresh numerical result or software-test claim. Existing HMM/IMM infrastructure is verified by reading source, not rerunning its historical experiments. Comparison suggests prioritizing a cheap circular-feature logistic baseline, learned switching HMM, and volatility/change-point adaptation around the existing filter; mixture/particle methods are candidates when the latent state becomes richer. Applicability rankings are judgments pending measurement. Classical results would not establish finite-energy/hardware accuracy.
+
+**Decision / next step:** Broaden the proposed agentic benchmark to permit statistical, supervised and RL solutions under the same causal inputs, hidden evaluation and resource accounting. First identify the failure family (unknown fixed parameters, abrupt changes, clustered volatility, bursts, or common-mode channels) and select a method that changes the corresponding assumption. No runs authorized or launched by this brainstorming entry.
+
+### 2026-11-28 — E9–E15 gaps classified: code defects versus infrastructure
+
+**Question / status:** Which audit findings need code fixes? **Completed read-only inspection**; no code changed and nothing run. [Addendum](docs/e9_e15_audit_2026-11-28.md#addendum-2026-11-28-code-defects-versus-infrastructure-gaps).
+
+**Result:**
+
+- **Code defects:**
+  - E15 summary bypasses `save_json` (`experiments/run_continuous.py:145`), so it has no provenance sidecar.
+  - E14 rows omit `trials`.
+  - Training sidecars lack epoch history, and the time cap is checked only at epoch end.
+- **Not code defects:**
+  - The `lstm_hw_s0` 34,635 s overrun is inconsistent with ≈35 s epochs (s1). It is likely a stalled host, which is unverified, and the checkpoint is still unusable without retraining.
+  - E13 variants matching NL in quick mode is expected, because the targets are NL jump parities.
+- **Everything else is compute/authorization:** unrun or interrupted studies, untrained agents, and the unexecuted re-run.
+
+**Decision / next step:** The small local code fixes are pending the user's go-ahead. Existing evidence stays unchanged, and fixing the code does not add provenance to the recorded E15 summary.
+
+### 2026-11-28 — Parallel statistical decoder implementation and local benchmark registration
+
+**Question / purpose / authorization:** User explicitly requested building the proposed methods in parallel and obtaining results against our noise model. Three parallel workers owned regression, Gaussian mixtures and adaptive expert aggregation respectively; root implemented the particle filter, shared runner/protocol and evidence handling. Existing notebook/audit edits are preserved. This authorizes the bounded local comparison below; it does not launch cloud or finite-energy work.
+
+**Status:** Implementation and initial targeted software validation complete; a small end-to-end infrastructure smoke is now registered at [smoke b2a0980b6a1e7094](results/statistical_decoders/smoke/b2a0980b6a1e7094/). Scientific local profile remains pending. Smoke: 32 evaluation episodes × 12 rounds for nominal and sigma-step controls, one training seed, 96 training/32 validation episodes, adaptive fit subset32; it is not a completed scientific benchmark.
+
+**Method / configuration / evidence:** [Pre-run protocol](docs/statistical_decoder_benchmark.md), [runner](experiments/statistical_benchmark.py), [regression](decoders/statistical_regression.py), [adaptive mixtures](decoders/statistical_adaptive.py), [Gaussian-sum](decoders/statistical_mixture.py), [particle approximation](decoders/statistical_particle.py). Primary method precedents/read scopes are in the immediately preceding alternatives entry; these are project implementations, not reproduced finance-paper results. The registered smoke config/source/environment snapshots contain exact noise SDs/units/schedules, data sizes, disjoint train/validation/evaluation SeedSequence identities, code hashes, CPU/device/software and constructor settings. Main proposed profile: eight scenarios, 2,048 test episodes/scenario ×100rounds, three independent training-data seeds with2,048training/512validation episodes each; adaptive fitting first512training episodes; main grid64, refinement96, nominal Gaussian-sum12/24components and particle512/2048populations. Full exact distributions/temporal structure and scopes are in the protocol; actual realized noise/schedules will be saved, rather than reconstructed from summary plots.
+
+**Metric / decision rule:** P_L(T)=terminal wrong logical parity episodes divided by episodes, lower better; per-seed counts/pointwise Wilson intervals, whole-episode paired differences versus nominal Bayes with conservative discordance intervals and registered-family Holm-adjusted McNemar tests. Shared evaluation episodes do not multiply with training seeds. Keep training/inference seed spread, deterministic approximation sensitivity and sampling uncertainty distinct. Compare inference with expert-extraction cost included. No physical/hardware or universal-superiority claim is implied. Approximate regime weighting is not full switching-state inference; discount/CUSUM is not GARCH or exact Bayesian change-point inference; Gaussian contamination describes readout rather than displacement bursts.
+
+**Checks actually executed / limitations:** Root fresh combined new-method tests:37passed in1.18s (regression, mixture, adaptive, particle and runner statistics/split checks). This predates final runner timing/metadata fixes and the forthcoming smoke; it is not the historical263-test integration. Two workers' read-only cross-review found no physical-target/causal leakage in filters and identified runner issues: unequal timing costs, adaptive grid metadata, float32threshold reproducibility, missing failed comparisons in multiplicity family, and thread enforcement. Those are corrected before smoke registration. A separate short existing-filter runtime probe returned no captured output; it supplies no timing or scientific result. New raw evidence/checkpoints will be retained locally. No scientific result yet.
+
+**Decision / next step:** Execute the frozen smoke and inspect all failures, then freeze a fresh local scientific identity after any necessary source repairs. Log the exact launch while it is active and append measured outcomes/uncertainty. Do not relabel a smoke or partial run as a completed benchmark.
+
+### 2026-11-28 — Smoke dependency preflight correction
+
+**Status / evidence / result:** The first registered smoke b2a0980b6a1e7094 failed before training/simulation because threadpoolctl, already declared in requirements.txt, was absent. Its execution log and failed_preflight status are preserved; zero scientific launches/results. pip was also absent from this uv-created venv; installed threadpoolctl3.8.0 with `uv pip install --python .venv/bin/python threadpoolctl`. No global environment changed. Added explicit dependency version capture and process-local wall-budget timer, preserving old snapshots.
+
+**Next launch / configuration / limits:** Fresh frozen infrastructure smoke [460f1cda4cdecbe3](results/statistical_decoders/smoke/460f1cda4cdecbe3/) now starts with the same32×12two-scenario smoke budget, new source/environment identity and180s limit. Exact noise/seeds/config/manifests remain in its directory. This supersedes only the pending smoke launch, not any scientific result. No production/cloud run occurred.
+
+### 2026-11-28 — Statistical-decoder local comparison launched
+
+**Status / launch identity:** Frozen local exploratory run [e2352f69bed4e9a3](results/statistical_decoders/local/e2352f69bed4e9a3/) now launches under the user's parallel-build/results authorization. [Config](results/statistical_decoders/local/e2352f69bed4e9a3/config.json), [source hashes](results/statistical_decoders/local/e2352f69bed4e9a3/source_manifest.json), [environment](results/statistical_decoders/local/e2352f69bed4e9a3/environment.json), [frozen protocol](results/statistical_decoders/local/e2352f69bed4e9a3/protocol.md). Actual launch command: `QKP_FUSED=0 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 .venv/bin/python -m experiments.statistical_benchmark --run results/statistical_decoders/local/e2352f69bed4e9a3`. CPU single-thread BLAS/Torch,30min process timer, eight scenarios×2,048episodes×100rounds, three training-data seeds0/1/2 with2,048training/512validation episodes each;512training episodes/seed for unsupervised expert aggregation. Full noise distributions/units/schedule/event parameters and all split stream identities are frozen in config, with realized arrays retained under raw/.200registered scenario/method/seed cells. Launch is not completion.
+
+**Infrastructure outcome / correction:** Smoke460f1cda4cdecbe3 completed24cells with2failed IMM cells: existing FastGridDecoder needed a torch.device object rather than the passed string. Fixed only the new runner's adapter before scientific registration. Smoke/source/errors remain immutable evidence. Added an end-to-end all-arm test that verifies causal predicted parity reproduces saved error records and includes expert-extraction costs in adaptive timings. It completed in the current selected test invocation; the broader selected old fast/core checks are still active. The original37-test count remains the earlier fresh invocation, not the current final test count.
+
+**Metric / decision / limitations:** Frozen protocol specifies terminal P_L(100), error counts/2,048 and pointwise95%Wilson intervals, per-seed retained rows, conservative episode-paired discordance intervals and Holm adjustment over all200registered comparisons including failed arms treated as uninformative. Main64point grid has96point sensitivity on256episodes/scenario, Gaussian-sum12→24components, particle512→2048on128episodes; uncertainty in numerical approximations is separate from sampling intervals. No test-set tuning, finite-energy or hardware result. Regression uses train-only logical labels; adaptive inference sees neither labels nor schedule. The oracle is explicitly privileged. Append results and all approximation failures when available; do not suppress weak or negative methods.
+
+### 2026-11-28 — E9–E15 infrastructure fixes (code only)
+
+**Question / status:** The user asked to fix the E9–E15 infrastructure issues. **Completed code fixes**; no experiment, training or GPU job was launched. [Fix table and diagnosis](docs/e9_e15_audit_2026-11-28.md#infrastructure-fixes-applied-2026-11-28).
+
+**Bug found:** `is_complete()` ran before the trainers' retrain-on-time-cap branch, so a rerun would have silently reused the truncated `lstm_hw_s0`. The new `training_complete()` covers the LSTM, variant, binary and DQN trainers.
+
+**Diagnosis:** The `lstm_hw_s0` checkpoint's history shows 24 epochs of 27–43 s, then one epoch of 33,755 s (a host stall). It stopped on the cap after 25/40 epochs with validation loss still falling.
+
+**Changes:**
+
+- Sidecars gain epoch timing and stall flags.
+- The binary and DQN trainers record why training stopped, and DQN records steps done.
+- The E15 summary now gets a provenance sidecar.
+- E14 rows carry trials and rounds.
+- New `experiments/archive_raw.py` makes a verified SHA-256 snapshot.
+- New `ops/run_e9_e15.sh` requires `QKP_ARCHIVE` and archives after every stage.
+
+**Correction:** It supersedes part of the earlier audit entry today. Missing `rerun_*.log` files are not evidence that the re-run never executed, because logs are gitignored. Per-study statuses are unchanged.
+
+**Checks actually executed:** New infrastructure tests plus the binary/continuous/rl/learned/hardware/nonstationary/core suites: 59 passed in 296 s, locally. The 263-test integration suite was not rerun. The driver was syntax-checked only.
+
+**Decision / next step:** The recorded E14/E15 summaries and all checkpoints are untouched. Completing E9–E13, the bit-LSTM and DQN still needs a CUDA host, a durable `QKP_ARCHIVE` location and explicit launch authorization.
+
+### 2026-11-28 — Statistical decoder comparison completed, with explicit approximation and fitting limits
+
+**Question / purpose / status:** Completed the user-authorized parallel implementation and bounded local comparison against the classical noise model. Run **e2352f69bed4e9a3**, **200/200registered method/scenario/seed cells**, **zero failed main arms**,602.239s recorded training/evaluation wall time on CPU. This is a new exploratory study, not completion of E9–E15, a paper reproduction, an agentic outer training run, or a hardware result. Earlier smoke/preflight failures remain preserved.
+
+**Method / configuration / provenance:** [Frozen config](results/statistical_decoders/local/e2352f69bed4e9a3/config.json), [protocol](results/statistical_decoders/local/e2352f69bed4e9a3/protocol.md), [27source hashes/snapshots](results/statistical_decoders/local/e2352f69bed4e9a3/source_manifest.json), [environment](results/statistical_decoders/local/e2352f69bed4e9a3/environment.json), [runtime thread record](results/statistical_decoders/local/e2352f69bed4e9a3/runtime_environment.json). Actual scalar-q Gaussian AR(1) model/noise schedules and units are as registered: nominal(sigma_q/L=.20,sigma_m/L=.05,rho=.90), white incrementsrho0, readoutSD.10L, sigma-step.12→.32L, rho-step.95→.20, sinusoidal sigma relative amplitude.5/period60/random phase, sigma-telegraph[.12,.32]L/p_switch.04, and independent one-round Gaussian burstSD.50L; other parameters nominal. Existing sigma-rescaled nonstationary recurrence, independently drawn event times, distribution and realized per-episode/per-round parameters are retained under raw/. There are **16,384unique evaluation episodes×100rounds**, reused by all methods/seeds. Three independent training-data seeds0/1/2 each supply2,048training and512validation episodes; adaptive fitting uses first512training episodes/seed, not extra data. Particle seeds are inference randomness, not training. Synthetic train labels are used only for logistic fitting; validation is diagnostic, not checkpoint/model selection. Exact disjoint streams/checkpoint/config hashes are in run manifests. Raw/checkpoint/observations remain local (~413MiB total run at integrity audit), not uploaded.
+
+**Implemented scope:** Two circular-feature logistic baselines (direct parity and approximate jump composition); label-free EM Markov transition weighting of fixed physical experts; training-selected discounted likelihood and CUSUM adaptation; lattice-aware Gaussian-sum and readout-contamination mixture; bootstrap particle filter. Baselines include nearest lattice, standalone nominal Bayes, full-history model averaging, existing joint IMM and privileged schedule oracle:13method families in total. The adaptive mixtures are not full learned physical switching dynamics, full GARCH or exact run-length change-point inference. Multichannel regression is outside this scalar model. Primary method precedents/read scopes remain in the earlier alternatives entry; implementations are project choices.
+
+**Metric / uncertainty:** Terminal wrong logical-parity counts below have denominator **2,048atT=100**, lower better. Ranges are across the three training-data seeds on the **same** evaluation episodes, not pooled shots or confidence intervals. All per-seed pointwise95%Wilson intervals, episode-paired conservative discordance intervals, exact McNemar tests/Holm correction over200registered comparisons, full P_L(t), time-average error, and batched inference costs are retained in [results.json](results/statistical_decoders/local/e2352f69bed4e9a3/results.json). Inference for adaptive methods includes required expert extraction. Runtime is batched sequence inference, not real-time/tail latency. Particle stochastic estimator variation, training variability, deterministic grid/beam sensitivity and physical-sampling uncertainty are distinct.
+
+| Noise condition | Nominal Bayes | Learned Markov | CUSUM | Gaussian-sum12 |
+| --- | ---: | ---: | ---: | ---: |
+| Nominal |3|5|5|3|
+| Independent increments |1003|991–995|975|987|
+| ReadoutSD.10L |755|859–890|915–916|761|
+| Sigma step |143|115–119|122|137|
+| Rho step |871|813–836|806–811|875|
+| Sinusoidal sigma |39|45|35|35|
+| Telegraph sigma |199|186–191|165|188|
+| Displacement burst |658|658–663|657|658|
+
+**Primary results / uncertainty:** Nominal Bayes and Gaussian-sum have identical saved logical-error outcomes on all204,800nominal trial-rounds, terminal3/2,048=.00146484 with95%Wilson[.0004983,.0042981]; equality of sample outcomes is not an equivalence proof. Direct logistic has765–783nominal terminal failures, jump-composition285–310, and particle12–14. Thus this feature/budget choice does not replace Bayes. CUSUM telegraph165versus199 gives paired difference−.0166016, conservative95%interval[−.0299059,−.0031930], Holm p=.0124969. Markov sigma-step seed0 gives115versus143, difference−.0136719, interval[−.0257247,−.0015204], Holm p=.0496494; seeds1/2Holm=.2298/.2724do not pass. Simple full-history model averaging already gives167telegraph/117sigma-step failures, so these results do not establish benefit from alarms or learned transitions over that baseline. Readout mismatch causes clear harm to adaptive finite algorithms: Markov859–890versus755; seed0difference+.0507813, conservative95%[+.0164285,+.0849440], Holm p=.0016235. Different readout/displacement/correlation attribution is a hypothesis, not an established cause. The schedule-informed reference is separately marked privileged and not an absolute certified bound.
+
+**Numerical/support diagnostics and negative controls:** [Audit](results/statistical_decoders/local/e2352f69bed4e9a3/review/audit.json), [sensitivity files](results/statistical_decoders/local/e2352f69bed4e9a3/sensitivity/). Grid64→96on256episodes leaves nominal/Markov sigma-step terminal decisions unchanged; CUSUM telegraph changes1/256. This does not certify full-sample convergence. A further retained-prediction diagnostic reveals that standalone nominal Bayes has increment support±1L, while six-model expert extraction uses intended±1.4L cap (realized **±1.40625L** at64points;±1.41667L at96). The audit's `bank_increment_range_L=1.4` names the intended cap, not its rounded endpoint. On identical wider-bank nominal outputs, telegraph baseline has191failures and sigma-step137, reducing the apparent gain to26and22failures respectively. These are **post-hoc diagnostics**, not replacement primary tests; conservative paired95%intervals now cross0 (telegraph[−.0256118,+.0003035], step[−.0223086,+.0009064]). Keep the frozen primary results, but do not call either gain support-converged decoder superiority.
+
+Gaussian-sum12→24on256episodes has0terminal disagreements for nominal/sigma-step/rho-step/sinusoid/telegraph/burst,13white and1readout. Rho-step nonetheless changes intermediate decisions/probabilities. Robust readout mixture has1/52/21/20/25/4/17/3terminal disagreements across the eight scenarios in table order; max single-update discarded mass≈.333–.541and substantial mean pruning prevent attributing its poor scores solely to its noise assumption. That model is also not matched to displacement bursts. Particle512→2048on128episodes gives0/52/39/9/31/5/14/4terminal disagreements; nominal still changes intermediate decisions. MinESS approaches1and many probabilities become exactly0/1, consistent with finite-population class extinction/overconfidence. Finite-budget scores remain valid observations of these specific algorithms; they are not claims about converged posterior inference. No numerical failure was hidden or retrospectively excluded.
+
+**Training / software checks / integrity actually executed:** All6logistic fits report convergence. All3Markov fits improve likelihood monotonically but reach30iterations before tolerance; preserve capped status. Root fresh selected validation: **42passed in2.40s**, [log](results/statistical_decoders/local/e2352f69bed4e9a3/validation.log), [command/test-source manifest](results/statistical_decoders/local/e2352f69bed4e9a3/validation_manifest.json). Earlier overly broad existing decoder tests were deliberately interrupted after39passes/69.10s and replaced by relevant simulator/parity controls; [interrupted log](results/statistical_decoders/local/e2352f69bed4e9a3/validation_interrupted.log). No historical263-test count is claimed fresh. Separate analysis replayed all200saved error records/probabilities with zero mismatches, verified313sealed artifacts and all27active/frozen source files, and checked the analysis manifest. An independent worker recomputed every Holm value from discordant counts with zero difference. [Completion/integrity and common-support receipt](results/statistical_decoders/local/e2352f69bed4e9a3/completion_receipt.json). Whitespace checks pass. No scientific reruns or altered frozen results were used to improve agreement.
+
+**Reports / reproduction / decision:** [Full audited report](results/statistical_decoders/local/e2352f69bed4e9a3/review/report.md), [comparison figure](results/statistical_decoders/local/e2352f69bed4e9a3/comparison.png), [read-only analysis script](experiments/analyze_statistical_benchmark.py). Actual analysis command: `.venv/bin/python -m experiments.analyze_statistical_benchmark results/statistical_decoders/local/e2352f69bed4e9a3`; it wrote separate review/ artifacts without rewriting primary observations. Reproduce from frozen source/protocol into a fresh run directory with the preparation/run commands above; finished run directories refuse overwrite. Keep Bayes/model averaging as strong baselines and Gaussian-sum as a useful alternative implementation. Before broader paper/agentic claims, use matched and converged increment support, include readout variation in the expert family, distinguish changes from bursts, and preregister independent confirmation of any practical gain. Full GARCH/learned physical-regime parameters and finite-energy transfer remain unimplemented/unvalidated. No additional compute or publication launched after completion.
+
+### 2026-11-28 — Check existing open-system QuTiP simulation against supplied PIQS example
+
+**Question / purpose / status:** User asked whether an open-system QuTiP simulation already exists and supplied the PIQS overview link. **Completed read-only code/evidence audit** plus notebook update; no solver evolution, training, benchmark or new trajectories launched.
+
+**Method / sources / finding:** Inspected [quantum/finite_gate.py](quantum/finite_gate.py), [channels](quantum/channels.py), [Physics contract](quantum/quality.py), [runner](quantum/reference_runner.py), [channel controls](tests/test_quantum_channels.py), [24November accuracy report](docs/local_finite_gate_accuracy_2026-11-24.md) and saved readback/result metadata. Explicit gate.evolve calls qt.mcsolve with finite data/ancilla SUM Hamiltonians and loss/number-dephasing collapse operators; zero-collapse path uses sesolve. Each conditional call samples one environmental trajectory; ensemble averaging belongs to the outer runner. Local pure-loss and random-rotation dephasing channels have QuTiP mesolve density-matrix controls in tests. Physics(gate_backend="qutip") activates explicit simultaneous gate dissipation; default "lumped" applies symmetric channel splitting around instantaneous extraction. Backend availability does not make all runs use it.
+
+**PIQS scope / citation:** nbviewer remained inaccessible; retrieved the [official raw notebook](https://raw.githubusercontent.com/qutip/qutip-notebooks/master/examples/piqs-overview.ipynb), reading its introduction, Lindbladian terms and example descriptions. PIQS compresses permutationally symmetric ensembles of identical two-level systems, including a spin/cavity example; its compression does not automatically apply to our GKP oscillator. No PIQS/Dicke calls were found in active quantum/, experiments/ or tests/ Python/notebook files. The20November PIQS memo/source snapshot is preserved at [planning record](results/open_system_planning/piqs_20261120/source.json); its hash refers to that historical retrieval, not a freshly verified byte-identical download. [Prior decision memo](docs/open_system_experiment_decisions.md) predates the later executed controls and must not be read as their current completion status.
+
+**Configuration / evidence / metrics:** No new noise parameters, trial counts or checkpoints apply to this inspection. Existing completed two-cycle GKP controls used six cardinal states,16trajectories/state/arm,96total; data cutoffs128/192, independent q/p Gaussian AR(1) noise sigma_q/L=.10,rho=.30, resource width sigma_m=.5absolute quadrature units (not additive readout SD), dataDelta=.30, gate duration.1 and cycle1 in declared time units, loss_rate.01 and number-dephasing_rate.001 per unit, zero ancillary dissipation/delay and nearest-lattice feedback. Full unchanged configuration/seeds/source/environment are linked in the24November report and its [frozen plan](results/simulator_accuracy_completion/20261124/gkp_finite_gate/full16_cdf_128_192/plans/finite_gate/plan.json). Recorded numerical sample checks passed; lumped-versus-explicit equivalence within±.01logical fidelity remained inconclusive. Low-energy density controls have a different single-extraction scope. No hardware or arbitrary-controller/horizon validation follows.
+
+**Checks actually executed / decision:** Fresh local import confirms QuTiP5.3.1 and callable mcsolve/mesolve; code/document searches and saved evidence inspection only. No software tests rerun and no historical test total relabeled fresh. The statistical-decoder run e2352f69bed4e9a3 used the classical scalar displacement/parity simulator, not this finite-energy open-system backend. The new statistical candidates have no completed open-system transfer evaluation. Continue using the existing GKP reference path for any separately specified transfer study, with controller/noise/cutoff validation and hidden environmental records preserved; a PIQS reproduction would be a separate task. Current-status table updated accordingly.
+
+### 2026-11-28 — Open research references for independent simulator verification
+
+**Question / purpose / status:** User asked whether open research can verify the accuracy of our simulation. Completed targeted primary-source literature/code investigation using the deep-research quick-brief workflow inline; not a systematic review or simulated peer review. AI assisted source selection and comparison. No new solver run, implementation, installation, training, benchmark or external publication. Candidate comparisons remain proposed, not verified reproductions.
+
+**Method / search scope / provenance:** Read current status, prior QuTiP audit, published-reproduction status, Wan protocol/scoring audit, local explicit-measurement results, GQF workspace README, active finite_gate.py and quantum/scoring.py. Web searches combined GKP with open-source simulation, finite-energy Lindblad, Gaussian phase-space, subsystem decomposition and author code. Retrieved primary arXiv/publisher/author repositories; did not rely on third-party numerical claims. Live branch source reads establish visible API/algorithm availability, not an installed, runnable, pinned validation environment. No new noise/run/trial/checkpoint/device identities apply; historical results retain their existing manifests. The nbviewer/SF legacy tutorial/Nobel-style redirects are not used as runnable-code evidence. New target parameter grids, trial budgets and decision margins remain unspecified pending a concrete validation task.
+
+**Verified candidates / read scopes / fit to our model:**
+
+1. **J. E. Bourassa et al., Fast Simulation of Bosonic Qubits via Gaussian Functions in Phase Space, PRX Quantum2,040315(2021)**, [primary paper/abstract](https://arxiv.org/abs/2103.05530), [publisher identity](https://doi.org/10.1103/PRXQuantum.2.040315). Independent phase-space representation is a strong proposed cross-check against our Fock implementation for matched finite-energy preparation, Gaussian transformations/loss and homodyne-conditioned states. [Author-library source](https://raw.githubusercontent.com/XanaduAI/strawberryfields/master/strawberryfields/backends/bosonicbackend/backend.py) checked class BosonicBackend and prepare_gkp, gaussian_cptp, loss, measure_homodyne methods. [Package source](https://raw.githubusercontent.com/XanaduAI/strawberryfields/master/strawberryfields/__init__.py) has default hbar2 versus our1; units/state envelopes must be matched explicitly. General number-dephasing dynamics is not automatically one Gaussian channel, so first scope should omit it or independently treat its representation. No backend installed or comparison executed. Legacy strawberryfields.ai tutorial redirected to a generic page; use source/paper instead.
+2. **M. H. Shaw, A. C. Doherty and A. L. Grimsmo, Stabilizer subsystem decompositions for single- and multi-mode Gottesman–Kitaev–Preskill codes, PRX Quantum5,010331(2024)**, [arXiv2210.14919v3](https://arxiv.org/html/2210.14919v3), journal identity from arXiv metadata. Read abstract, Sec.VII method/channel subsections, Figs.5–6 captions, and AppendixA. Published loss/dephasing/logical-channel calculations use a representation independent of our finite-Fock evolution; Fig.5 covers loss/displacement and Fig.6 dephasing. No runnable author implementation was established in the checked paper/metadata; the open equations remain a reconstruction target. Must reproduce encoding/orthonormalization/ideal-decoding convention before comparing logical average fidelity. No numerical target digitized or reproduced.
+3. **M. Puviani et al., Non-Markovian Feedback for Optimized Quantum Error Correction, PRL134,020601(2025)**, [paper](https://arxiv.org/abs/2312.07391v2), [author GQF code](https://github.com/Matteo-Puviani/GQF). Rechecked README, GKP_environment.py initialization/protocol description and mesolve.py collapse/generator/RK4 methods. Public TensorFlow code supplies noisy cavity/qubit sBs feedback and an independently implemented density-matrix Lindblad RHS/integrator. It requires an isolated compatible environment and integration refinement. Our current finite_gate is oscillator+bosonic ancilla SUM/homodyne, while GQF uses oscillator+qubit sBs; compare common idle/subsystem dynamics first or implement the same complete protocol. The existing misc-methods workspace is readiness infrastructure, not a completed reproduction. No training or code execution here.
+4. **K. H. Wan, A. Neville and S. Kolthammer, Memory-assisted decoder for approximate Gottesman–Kitaev–Preskill codes, PRR2,043280(2020)**, [primary journal](https://doi.org/10.1103/PhysRevResearch.2.043280). Relevant to our repeated bosonic-ancilla correction and memory. Current local provenance/read scopes are in [Wan protocol](docs/wan2020_reproduction.md) and [fidelity audit](docs/wan2020_fidelity_audit.md); journal AppendixD/local posterior checks completed earlier, complete finite-energy Figure3 did not. Original full simulation source was not found in that bounded prior search; do not call it an off-the-shelf code reference or successful reproduction.
+
+**Availability counterchecks / negative findings:** [Sivak author repository](https://github.com/v-sivak/tf_quantum_simulator), README repo overview, explicitly labels its Monte Carlo QEC simulator unfinished and says experimental data are available on request; it is useful source material but not a complete ready-made truth benchmark. The2025 qudit experiment [publisher data/code statement](https://www.nature.com/articles/s41586-025-08899-y.pdf) links public data DOI10.5281/zenodo.15009817 and an RL-server repository. That verifies data/code declarations, not a downloadable complete simulator; Zenodo content was not accessible in this scan. Qudit/sBs hardware data require additional physical/protocol alignment before validating our bosonic-ancilla simulation. No absent-source claim extends beyond the explicitly checked locations.
+
+**Dated scoring clarification / reconstruction risk:** Active [quantum/scoring.py](quantum/scoring.py) explicitly cites Pantaleoni et al., PRL125,040501(2020), and integrates adjacent q-position cells in modular_trace. Shaw AppendixA, Eqs.(105)–(106) and surrounding discussion, distinguishes this modular-position construction from its stabilizer decomposition/ideal decoding. This qualifies any unqualified interpretation of current modular logical fidelity as the same metric as ideal-decoding stabilizer fidelity. It is a source-level convention mismatch requiring alignment, **not a demonstrated evolution bug or grounds to rewrite historical scores**. Our approximate state constructor already symmetrically orthonormalizes the code basis; state preparation, decoder map and fidelity convention still need joint matching. No historical numerical result, frozen scorer or prior paper target was altered.
+
+**Proposed validation sequence / metric / decision rule:** Start with analytic idle loss/dephasing controls already represented locally, then an independent Strawberry Fields comparison of the same finite-energy state plus Gaussian gates/loss and one conditioned homodyne extraction. Compare unconditional density/phase-space observables, energy/stabilizers, normalized outcome distributions and conditional states on common outcome values; integrate with the reference outcome density rather than comparing arbitrary unraveling paths. Next reconstruct Shaw loss/dephasing logical-channel curves with the matched encoding and ideal-decoding scorer, independently of our current modular-position metric. Reserve GQF/paper-level memory or hardware lifetimes for matched protocols after component checks. Define trace distance/TV/fidelity convention and direction, actual horizon/denominator, representation/ODE/sampler refinement and a practical margin before any execution. Ensemble uncertainty applies to stochastic averages; deterministic phase-space/quadrature refinement gets sensitivity estimates, not Monte Carlo CIs. Independent implementations under a common model verify numerics; experimental agreement additionally tests model adequacy. No single lifetime match verifies the complete simulator.
+
+**Checks actually executed / result / decision:** Literature/source inspection and notebook update only; no fresh software tests or scientific measurements. We have credible open validation paths, with Strawberry Fields and Shaw as the strongest proposed first targets and GQF a later dissipative-feedback reference. Existing internal QuTiP comparisons provide bounded support but do not constitute new author-code agreement. Record the independent-representation and scoring-convention checks before making broader accuracy claims. No compute was launched by this entry.
+
+### 2026-11-28 — Parallel open-source verification spot checks authorized and scoped
+
+**Question / purpose / status:** User explicitly requested parallel spot checks of our open-system engine against open-source implementations. Three workers now implement and prepare isolated dependencies for Strawberry Fields phase-space, GQF cavity-loss dynamics and native mcsolve-versus-mesolve consistency controls. **Setup/infrastructure in progress; scientific execution pending exact child registrations.** Root owns coordination/notebook and final synthesis. No full paper, hardware, long-memory or decoder-learning result is implied.
+
+**Method / sources / evidence:** [Pre-run parent protocol](docs/open_source_simulator_spotcheck_2026-11-28.md), [frozen parent record](results/open_source_spotcheck/20261128/coordination/plan.json). Primary papers/author repositories/read scopes are in the preceding open-reference entry. Worker-owned adapters will execute actual upstream libraries/source; imported source and any compatibility-only edits are explicitly preserved/hashed. Current machine has32GiBphysical RAM and≈100GiBfree disk. Main Python3.13environment has QuTiP/NumPy/SciPy but no Strawberry Fields/TensorFlow. Dependency setup uses separate Python3.11environments beneath the child workstreams, preserving main .venv. Each initial scientific arm is bounded600s localCPU; no cloud resources.
+
+**Configuration / metrics / limits:** Exact child states/cutoffs, coupling/gate and idle durations, SDs/rates/units, ensemble sizes, independent seeds, solver/truncation settings, practical margins and source/config/environment hashes must be fixed before each scientific launch and linked below. Compare matched conditional/unconditional states, distributions and linear observables with relevant numerical gates. Trajectory ensembles receive MCuncertainty; deterministic RK4, phase-space, quadrature and cutoff refinement receive no invented MCintervals. GQF cavity+qubit differs from our bosonic+bosonic gate; native controls share QuTiP/Hamiltonian and are not independent author-engine agreement. Modular/stabilizer logical fidelity is excluded from these first component tests.
+
+**Early infrastructure finding / next step:** The pinned GQF author snapshot c9ab1ef2b3ff6fa6d6d24cd95fbd06e2872e016d contains a constructor-docstring indentation error. Preserve untouched upstream; a declared compatibility copy may repair indentation while retaining the numerical generator/RK4 methods. This is a source-readiness failure, not a measured physical discrepancy. Append each exact run identity while active, all failed controls/installation limitations, and final results before handoff. No numerical accuracy result is claimed at setup.
+
+### 2026-11-28 — Native open-system consistency spot check launched
+
+**Status / identity / purpose:** Native worker launched frozen run [ac71c636ea6a5280](results/open_source_spotcheck/20261128/native/ac71c636ea6a5280/), comparing actual FiniteGate.evolve with matched QuTiP density evolution and analytic first moments. This is a shared-QuTiP consistency control, not independent external-engine agreement. [Plan](results/open_source_spotcheck/20261128/native/ac71c636ea6a5280/plan.json), source/environment snapshots and actual command in the run directory; parent [coordination status](results/open_source_spotcheck/20261128/coordination/status.json) records its plan hash. Two new worker unit tests passed in1.56s; scientific observations are active/pending, not a completed benchmark.
+
+**Actual configuration / metrics / limits:** Ten fixed jobs: data/ancilla cutoffs12/16and16/24, each with q-coherent ideal and q/p noisy coherent/non-Gaussian(|0>+.6i|2>)controls. Resource sigma=.5absolute quadrature units, [q,p]=i, SUMcoupling1, gate_duration.2declared units; noisy data loss_rate.1andnumber-dephasing_rate.03per unit, ancilla rates0, no classical displacement noise. Each noisy job has1,024environmental trajectories:64actual native evolve calls plus960declared equivalent batched paths. Plumbing comparisons reuse seeds and are not additional independent shots. Compare density trace distance/linear observables, MCuncertainty, fixed-y mixed conditional states and numerical trace/positivity/boundary diagnostics. Cutoff and tightened-ODE refinements remain deterministic checks. Exact states/seeds/tolerances/raw/source hashes in plan.600sprocess timer, localCPU, one maththread; no cloud. Preserve all failed numerical gates and append outcomes.
+
+### 2026-11-28 — First native spot check completed with cutoff and adapter-control failures
+
+**Status / result / evidence:** Native runac71c636ea6a5280observed10/10jobs in17.15s; [result](results/open_source_spotcheck/20261128/native/ac71c636ea6a5280/result.json), [report](results/open_source_spotcheck/20261128/native/ac71c636ea6a5280/report.md). All MC-ensemble-versus-density statistical consistency, trace and positivity checks pass, but **not all registered checks pass**. Full-joint cutoff comparisons12/16→16/24have trace distances≈.0108–.0185, exceeding the unchanged.002margin; small-rung coherent analytic first-moment differences≈.000485–.000918exceed.0003. Preserve these finite-domain negatives rather than certify the small cutoffs.
+
+**Adapter bug / correction scope:** The helper's same-numeric-seed control assumed QuTiP integer seeds and lists of integer seeds generate identical streams. QuTiP uses different spawning semantics; three superposition plumbing controls show infidelities≈.733–1on jump paths. This is an adapter random-stream-control error, not evidence of incorrect physical evolution or invalid independent-trajectory ensemble statistics. A source-verified SeedSequence-spawn mapping and regression test will be applied only to a new adapter/source identity, preserving original raw/frozen bytes.
+
+**Decision / next step:** A newly registered refinement may use24/32and32/40data/ancilla cutoffs with identical physical states, rates, duration,1,024paths and unchanged numerical margins, plus new stream namespace813. Combined native scientific wall remains≤600s including17.2s already used; followup memory cap may be4GiB given32GiBhost. No core engine source or failed threshold is changed. Exact followup identity will be logged before it runs. Independent SF/GQF setup continues separately.
+
+### 2026-11-28 — GQF author-source spot check registered for execution
+
+**Status / identity:** Frozen [GQF run4fc5da1c7a55d74c](results/open_source_spotcheck/20261128/gqf/4fc5da1c7a55d74c/), [plan](results/open_source_spotcheck/20261128/gqf/4fc5da1c7a55d74c/plan.json), source/environment snapshots; TensorFlow2.16.2installation complete in isolated Python3.11environment. Author import preflight precedes scientific launch; no completed physical result yet. Parent coordination receipt captures plan hash. Two worker adapter/analytic unit tests pass, not a scientific benchmark result.
+
+**Actual shared physics / configuration / metrics:** Execute pinned author GQF MESolve/RK4 numerical methods for idle cavity photon loss, with qubit in the source-convention dark state and no nontrivial Hamiltonian. T_s=610in author declared time units, durations30.5/122give integrated loss.05/.20. Data cutoffs8/12/16; coherentalpha=.4+.2iandnormalized(|0>+i|2>); RK4steps32/64/128produce36deterministic cells. Twelve local pure_loss ensembles have16,384paths each with independent condition stream keys under recorded seeds262611280–282. Compare shared reduced cavity states to analytic/QuTiP references, density/RHS/RK4/cutoff differences (tolerance2e-5;RHS2e-7), and60simultaneous normal-approximation observable intervals. Deterministic float32/RK4 differences get no MCinterval. Exact seed construction, units, numerical gates, commands and source/config/package hashes are frozen in plan/snapshots. This shared cavity-loss test does not validate GQF's qubit protocol, our oscillator number dephasing, noisy SUM or hardware. No training/controller/checkpoint used. Append import failures and actual completion separately.
+
+**GQF launch update:** Author TensorFlow2.16.2CPU import preflight succeeded and run4fc5da1c7a55d74cnow executes with600sprocess timer and one intra/inter-op/BLASthread. Compatibility audit establishes f_fast/RK4byte and AST identity with pinned upstream; only constructor docstring indentation changed. Original syntax-failure receipt and exact dependency freeze are preserved. This records the scientific launch while active; no outcome is yet claimed.
+
+### 2026-11-28 — Native numerical refinement launched under a fresh identity
+
+**Status / identity / unchanged physics:** Native refinement [467fb7e3616b4cc7](results/open_source_spotcheck/20261128/native/467fb7e3616b4cc7/) now launches. [Frozen plan](results/open_source_spotcheck/20261128/native/467fb7e3616b4cc7/plan.json) retains the same five states/axes/noise cases, sigma=.5absolute, coupling1, duration.2, data loss.1/dephasing.03per declared unit, ancillary rates0,1,024paths/noisy job and numerical margins. Changes: data/ancilla cutoffs24/32and32/40, independent namespace813, source-verified spawned-child mapping for the same-stream plumbing control. Earlier low-rung raw/source/gate failures remain intact. No core physics source changed.
+
+**Resources / validation / next step:**570sdeadline keeps combined native scientific budget≤600s with the17.2soriginal. [Resource registration](results/open_source_spotcheck/20261128/native/467fb7e3616b4cc7/resource_registration.json) estimates1,585,446,912bytes below4GiB engineering cap; actual process peak will be recorded, not inferred from the estimate. Three adapter tests pass in1.11s, including direct integer-seed versus spawned-child equivalence. These are software controls, not completed scientific observations. Append all final gate outcomes, paired-cutoff sensitivity and MCuncertainty after execution.
+
+### 2026-11-28 — Strawberry Fields independent phase-space comparison launched
+
+**Status / identity:** Actual published Strawberry Fields0.23.0backend executes in isolated Python3.11under frozen [b9cb2b77503dd440](results/open_source_spotcheck/20261128/strawberryfields/b9cb2b77503dd440/), [plan](results/open_source_spotcheck/20261128/strawberryfields/b9cb2b77503dd440/plan.json). Installed-package/upstream and adapter source hashes plus exact environment/command are in plan/snapshots. Earlier prepared52bb0bc859c54d60never launched scientific observations because matplotlib was missing; it remains preserved as an unrun readiness artifact. setuptools80.9resolved missing pkg_resources before import; all dependency changes isolated. Three source/adapter unit tests pass, not a physical result.
+
+**Actual configuration / metrics:**24deterministic finite-GKP pre-feedback extraction cases: axesq/p, common physical outcomes0/.3/.8, Fock cutoffs48/72andSFamplitude cutoffs1e-8/1e-10. Raw data envelopeexp(−.25n), delta=.5, bosonic ancilla resource sigma=.5absolute (epsilon=atanh(.5)), SUMcoupling.5; explicit hbarSF2→our1coordinate conversion. No added classical displacement, detector noise or number dephasing. Compare marginal/outcome densities and conditional coherent-probe overlaps on common outcomes; deterministic error gates2e-4, relative outcome-density gate.001andboundary1e-4. Two additional Gaussian dissipative gates execute actualFiniteGate with declared vacuum-ancilla preparation override, coherentdataalpha=.35+.2i, qSUMcoupling.5, gate_duration.4, data/ancilla loss_rate.2per common unit(integrated.08each), no dephasing.1,024environmental paths at each cutoff24/36, fixed seeds65112810/65112811. SFreference is a Gaussian CPTP map for simultaneous SUM/loss. Compare ensemble observables/conditionals with4SE+5e-5checks and joint density trace-distance margin.04; deterministic refinements get no MCinterval. Exact state/source/gate configuration and units in frozen plan.600sCPUone-thread bound; no cloud or trained decoder. Append measured outcomes/failed controls after launch.
+
+### 2026-11-28 — Independent Strawberry Fields and GQF component comparisons completed
+
+**Status / evidence:** Actual open-source engines executed; all registered SF/GQF component checks pass within their declared scope. [SFresult/report](results/open_source_spotcheck/20261128/strawberryfields/b9cb2b77503dd440/report.md), [SFreadback](results/open_source_spotcheck/20261128/strawberryfields/b9cb2b77503dd440/postrun_audit.json); [GQFreport](results/open_source_spotcheck/20261128/gqf/4fc5da1c7a55d74c/report.md), [GQFcompletion](results/open_source_spotcheck/20261128/gqf/4fc5da1c7a55d74c/completion_receipt.json). Exact physical states/noise/time units, seeds/counts, package/adapter/upstream hashes and reproduction commands are in the previously linked frozen plans. No historical results or core quantum sources changed.
+
+**SFobservations / uncertainty:**24/24fixed-outcome finite-GKP extraction cases pass at48/72Fockcutoffs and1e-8/1e-10phase-space expansion thresholds; worst marginal absolute discrepancy8.68e-6, windowTV3.21e-6, conditional coherent-probe overlap difference9.33e-9andoutcome-density relative discrepancy2.48e-8. Largest Fock-refinement marginal sensitivity8.63e-6andSFexpansion sensitivity7.19e-9; deterministic quantities have no MCintervals. These are marginals/four coherent probes, **not informationally complete conditional-state fidelity or trace distance**. Two actualFiniteGate Gaussian dissipative ensembles pass: conditional density trace distances.000640495/.000641671atcutoffs24/36,1,024paths/case; tested moment differences within1MCSE and registered4SE+floor gates. Numericexecution8.406s(excludes setup/import overhead). Per-case seeds unique, but seed sequences65112810+jversus65112811+joverlap1,023/1,024identities acrosscutoffs; these are strongly coupled numerical controls, not2,048independent replications. The postrun audit records this without altering frozen evidence.
+
+**GQFobservations / uncertainty:**36deterministic cells,20RK4/cutoff refinements and12local loss ensembles×16,384independent trajectories completed. Maxauthor-RK4-versus-QuTiPdensity trace distance1.6497e-7, analytic superposition-loss distance1.5969e-7, LindbladRHS discrepancy1.1794e-10, and deterministic refinement distance6.0071e-6. Maxempirical loss-ensemble density distance.00454354; all60simultaneous normal-approximation linear-observable checks pass. Eighteensymmetry-fixed observables have zero sampled SE; registered2e-5float32floor governs decisions, not a certainty claim. Maxauthor trace error2.3842e-7andmineigenvalue−4.2833e-8are within registered float32gates. Numericalexecution4.926s; no MCinterval assigned to deterministic error or empirical density distance. Only idle cavity photon loss with stationary source-convention qubit is covered, not oscillator number dephasing or complete sBs/SUM.
+
+**Independent execution / integrity / negative readiness controls:** GQFf_fast/RK4are byte/AST-identical to pinned upstream; separate compatibility copy repairs constructor docstring indentation only. SFactual installed backend source is unchanged. SFreadback verifies18sealed files,5local sources and3upstream installed sources with exact metric replay;3targeted tests pass in.14s. GQFverifies68sealed files with36deterministic metric and12MCdensity replays; the latter are bitwise in frozenPython3.11/NumPy1.26.4. Its earlier main-NumPy2readback differed≤2.084e-13and triggered an overstrict1e-14integrity comparison; that receipt is preserved and a separate frozen-environment readback resolves it without editing raw/scientific gates. Two GQFunit tests passed. Workers cross-reviewed each other's source/metric mappings without new scientific runs.
+
+**Scope/independence qualification / decision:** SFGaussian channel matrices X,Ycome from our declared analytic Van-Loan bridge for simultaneous SUM/loss; SF independently applies the phase-space channel/conditioning but does not derive the Lindblad generator. GKPpreparation/probe agreement uses an independent phase-space representation; shared physical definitions and finite probes limit its certificate. These tests support matched components at specified low-energy states/cutoffs/horizons. They do not establish full logical memory, decoder superiority, nominal high-energy operation or hardware accuracy. Native consistency continuation remains separate and not yet complete.
+
+### 2026-11-28 — Native refinement resource interruption and per-job continuation
+
+**Status / negative result:** Native467fb7e3616b4cc7was cleanly interrupted by its4GiBsampled-RSSguard after7/10jobs,109.884s. Maxsample4,296,507,392bytes exceeded4,294,967,296; [watchdog receipt](results/open_source_spotcheck/20261128/native/467fb7e3616b4cc7/resource_watch_receipt.json), [status](results/open_source_spotcheck/20261128/native/467fb7e3616b4cc7/status.json). Recorded process peak footprint≈2.16GB is a different platform metric and does not override the registered RSSguard. Seven raw observations remain sealed; no scientific completion or all-pass claim. Native charged scientific work≈127.03s including the original17.15s.
+
+**Numerical findings / continuation plan:** Corrected stream plumbing and larger-cutoff analytic first moments pass observed controls, but some primary coarse mesolve references have minimum eigenvalues≈−1.02e-8to−1.25e-8, narrowly outside−1e-8gate. Prospectively saved10×tighter references improve positivity to≈1e-9 and differ only≈3e-8Frobenius; this is a deterministic refinement diagnostic, not permission to relabel failed primary gates. Complete remaining high-cutoff jobs in fresh processes with same full-index seeds/physics and unchanged thresholds, then separately register any tighter-reference analysis of retained trajectories.
+
+**Exact new identities / resources:** Fresh-process runs [9238d31fa20529ad](results/open_source_spotcheck/20261128/native/9238d31fa20529ad/) (coherentp), [cd5d70b8e57e37ff](results/open_source_spotcheck/20261128/native/cd5d70b8e57e37ff/) (superpositionq), [b604b3d171aa7dfa](results/open_source_spotcheck/20261128/native/b604b3d171aa7dfa/) (superpositionp), all data/ancilla32/40. Frozen namespace813/full cutoffindex1/caseindices2/3/4preserve the originally planned paths; each120sjob guard, cumulative remaining460sguard and4GiBRSSlimit. Prior raw files/source/configs are unchanged; separate external mutable resource logs avoid seal races. No corephysics change or lowered gate. Append final coverage and any unresolved validity limits.
+
+### 2026-11-28 — Refined native observations complete; tighter-reference reanalysis launched
+
+**Observation status / preserved limits:** All10intended24/32and32/40native observations now exist:7from interrupted467fb7e3616b4cc7and3fresh-process continuations9238d31fa20529ad/cd5d70b8e57e37ff/b604b3d171aa7dfa. Reused cases/seeds are not extra independent samples. Corrected seed plumbing passes. Five primary coarse density references narrowly fail the−1e-8positivity gate; those primary verdicts remain false. Prospectively retained tighter references have minima≈−3.77e-10to−1.43e-9andpaired full-joint cutoff trace distances≈.0000987–.0003873below unchanged.002. These are preliminary refined-reference diagnostics, not a relabeling of original primary checks.
+
+**Fresh reanalysis registration / identity:** [refine_2820ff82dae3345e](results/open_source_spotcheck/20261128/native/refine_2820ff82dae3345e/), [frozen plan](results/open_source_spotcheck/20261128/native/refine_2820ff82dae3345e/plan.json), analysis-source snapshot and10input-rawSHAidentities. **Zero new MCshots.** Candidate reference is retained atol1e-12/rtol1e-11density; fresh refinement uses1e-13/1e-12underidentical physics, same−1e-8positivity/.002cutoff/1e-7ODEgates. Ten fresh bounded processes,45s/job,350sglobalremaining and4GiBRSSguard retain totalnativebudget≤600swith≈200schargedalready(including process overhead). No logical-fidelity/controller changes or new physical parameters. A helper-import preflight failed before evolution and was corrected before scientific execution; preserve its receipt separately. Parent hashes the exact registered plan while active. Final evidence must distinguish reused MCsampling uncertainty from deterministic solver refinement and retain all earlier cutoff/control/resource failures.
+
+### 2026-11-28 — Retained-reference analysis adapter type correction
+
+**Failure / provenance:** Reanalysisrefine_2820ff82dae3345ejob0stopped after≈1.02s before new metric/raw output: with ideal collapse-list empty, mesolve on an initial ket returns a ket, while the analysis expected a density matrix. Original failed helper/status/log remains preserved; this is an analysis adapter type error, not failed Lindblad physics or a completed numerical comparison.
+
+**Fresh registration / unchanged settings:** [refine_26db838736ee5076](results/open_source_spotcheck/20261128/native/refine_26db838736ee5076/) explicitly supplies an initial density matrix in everyarm. Same10sealed inputs, same candidate1e-12/1e-11andfresh1e-13/1e-12ODEsettings, same positivity/cutoff/observable gates, zero newMCshots, per-job4GiB/45s and cumulative remaining350sboundincluding the failed1.02s. Only helper density-input adaptation changes; coreengine and frozen rawobservations are untouched. Parent records the newplanhash whileactive; a zero-collapse return-shape unit check is requested before finishing the remainingjobs. Preserve both analysis identities and appendactual successfulcoverage separately.
+
+### 2026-11-28 — Reference-analysis reporting correction, without changing observations
+
+**Preserved outcome / bug:** Refinement26db838736ee5076job0computed and saved its finer density/metrics successfully (all job gates pass), then exited1when stdoutJSONserialization encountered a NumPyboolean. Its scientific work≈5.62splus resource overhead is charged; raw/jobJSON and failedreporting log remain intact. This is a reporting-path failure, not a new physical/numerical disagreement. No existing observations or gate thresholds are changed.
+
+**Fresh analysis identity:** [refine_a549c42b8caddc7c](results/open_source_spotcheck/20261128/native/refine_a549c42b8caddc7c/), [plan](results/open_source_spotcheck/20261128/native/refine_a549c42b8caddc7c/plan.json), fixes metadata serialization and explicitly marks MCconfidence bounds/intervals not applicable to ideal deterministicjobs. Numeric operators, data, tighterODEsettings and physical configurations are unchanged; zero newMCshots. Prior2820and26dbattempts are listed in its source/provenance chain; root captures exactplanhash before execution. A serialization/readback preflight on retained results and zero-collapse shape/unit checks precede completion. The noisy-job99%Markovbound is per-job, not a simultaneous99%suite certificate. Preserve frozen legacy fields with these dated interpretation corrections rather than rewriting old results. The same cumulative native600s/resource limits remain in force, counting prior failedhelper work.
+
+**Final analysis launch clarification:** Prepareda549c42b8caddc7chad **zero launches** and was superseded before execution to avoid re-solving the already successfuljob0. Actual final registration/launch is [refine_0d6142f7a2d40636](results/open_source_spotcheck/20261128/native/refine_0d6142f7a2d40636/), whose [plan](results/open_source_spotcheck/20261128/native/refine_0d6142f7a2d40636/plan.json) explicitly inherits26dbjob0raw/JSONbyverifiedSHA, with unchanged bytes and separately annotated ideal uncertainty. Only nine remaining deterministic references execute; zero newMCshots. This corrects the immediately preceding provisional executing-status wording; original prepared plans/statuses remain historical. End-to-end retained-result serialization/readback/stdout and all10inputshapes preflight successfully;5softwaretests pass in.98s, includingNumPyboolean/N/A/zero-collapse regressions. Cumulative nativecharge≈207sbefore thisstage remains within600sbudget. Root records exactfinalplanhash during the actual launch.
+
+### 2026-11-28 — Parallel open-source engine spot checks completed and sealed
+
+**Status / result / evidence:** Completed the user-authorized bounded parallel spot checks against actual Strawberry Fields and pinned GQF code, plus shared-QuTiP native consistency controls. [Combined report](results/open_source_spotcheck/20261128/coordination/report.md), [machine-readable synthesis](results/open_source_spotcheck/20261128/coordination/summary.json), [parent integrity receipt](results/open_source_spotcheck/20261128/coordination/completion_receipt.json). ExternalSF24/24deterministic GKPprobe cases and2/2Gaussian dissipative ensembles pass; GQF36deterministic/20refinement/12MCensemblechecks pass. This is completed **component verification within the tested finite domains**, not a full-paper/complete-memory reproduction, logical-scorer validation, decoder comparison or hardware certificate. Earlier same-day setup/launch entries remain historical, with all negative controls preserved.
+
+**Actual final native coverage / configuration / provenance:** Final [refine_0d6142f7a2d40636](results/open_source_spotcheck/20261128/native/refine_0d6142f7a2d40636/) has10/10retained-reference jobs and5/5cutoffcomparisons passing the unchanged final gates. [Native report](results/open_source_spotcheck/20261128/native/report.md), [full evidence/lineage](results/open_source_spotcheck/20261128/native/native_evidence.json), [native evidence manifest](results/open_source_spotcheck/20261128/native/evidence_manifest.json). Exact final physical inputs remain coherentalpha=.35+.2i or normalized(|0>+.6i|2>), finite-energyGKPancilla sigma=.5absolute, q/pSUMcoupling1, duration.2common units, data loss.1andnumber-dephasing.03perunit, ancillary rates0, no added classical noise, one extraction. Data/ancilla cutoffs24/32and32/40; namespace813/fullcaseindices retain the planned sample identity. Dataset is8,192noisy paths(1,024pernoisyjob)+2deterministicidealcontrols:514actualFiniteGatecalls,7,680additional same-operator batchedpaths and64same-seedplumbingrepeats that are **not extra shots**. All reference reanalysis used **zero newMCpaths**. Source/config/environment/raw hashes, exact commands and both failed/prepared-only analysis identities are linked from finalplan/evidence. Candidate reference usesatol1e-12/rtol1e-11andfreshfiner1e-13/1e-12. Successful job0raw from26dbis byte-identical; its original JSON is hash-verified and new analysis metadata separately annotates ideal uncertainty, without modifying the original file.
+
+**Final native measurements / uncertainty / numerical gates:** Maxfull-joint density cutoff trace distance.000387321below.002; maxODErefinementFrobenius5.09719e-9below1e-7; candidate/finer minimum eigenvalues−1.43280e-9/−1.60160e-10above−1e-8; maxanalytic first-moment difference5.78460e-7below3e-4. Maxendpoint data/ancilla boundary populations1.06039e-6/8.37893e-9are sample endpoint diagnostics, not continuous-time guarantees. MC-versus-density trace distance rangesup to.00849289; it is a finite-ensemble discrepancy, **not deterministic solver error or an accuracy guarantee**. Registered noisy-job linear means/5SEchecks and per-job99%FrobeniusMarkovbounds pass; they do not establish simultaneous99%suite coverage. Deterministic idealjobs have noMCuncertainty. Preserved5/10coarse-reference positivity failures remain failed at their original1e-11/1e-10settings; no eigenvalue clipping or primary reclassification was used. These findings isolate numerical reference/cutoff requirements without establishing a physical-model defect.
+
+**External engine outcomes / exact scope:** SF/GQFquantitative outcomes and all rate/state/unit details are in the immediately preceding completed-external entry and frozen childplans. SFmaxGKPconditional marginal error8.68e-6/windowTV3.21e-6andrelative outcome-densityerror2.48e-8cover one raw filtered-zero input with filtered-plus ancilla, twoaxes/threeoutcomes/cutoff-expansionrefinements, not full-state tomography. Four coherent-overlap probes do not certify arbitrary conditional states. Gaussian noisy controls use coherentdata/vacuumancilla override, integratedloss.08each andcoupling.5: conditional density trace distances.000640495/.000641671, tested observables within1SE. Cross-cutoffseedoverlap1,023/1,024means no independent-shot pooling. SFapplies supplied GaussianX,Yfrom our analyticVan-Loanbridge; it is not a separate Lindblad-generator derivation. GQFmaxauthor–QuTiPdensitytrace distance1.6497e-7is deterministic shared idle cavityloss; localMCdensitydistance.00454354is not its deterministic accuracy. All60simultaneous normal-approximation observable checks pass, with zero-SE/floor interpretation preserved. No GQFcavity number-dephasing or fullsBs/SUMclaim follows.
+
+**Checks actually executed / integrity / resource accounting:** Root separately reran all3targeted unitsuites: SF3passed.22s in isolatedPython3.11, GQFpureadapter/analytic2passed.05s in mainPython3.13, native5passed3.72s in mainQuTiP5.3.1. [Validation receipt/logs](results/open_source_spotcheck/20261128/coordination/validation_receipt.json). An attempted pytestcall in the frozenGQFTensorFlowenv failed because pytest was absent; preservedlog, no environment mutation, and pureadaptertests reran in mainenv. Actual GQFscientific execution/bitwisereadback still uses frozenPython3.11/TensorFlow2.16.2/NumPy1.26.4. No historical test count is claimed fresh. Workers independently cross-reviewed physicalmapping/conditioning/uncertainty; SF18sealed/GQF68sealed/rawmetricreadbacks pass, native70hashchecks pass. Root's [read-only synthesis script](experiments/summarize_open_source_spotchecks.py) independently rehashes174child-sealed artifacts with zero mismatches. Originalfailedcutoffs, seed-adapter control,4GiBRSSinterruption and helpertype/reporting failures remain in lineage. Nativeactualchargedstagewall331.660s+10sconservativeunmeasuredstartup/analysisallowance=341.660s<600s; allnativeprocesses finished. SF/GQFnumericwork8.406s/4.926sexcludespackage/importsetup. Isolated dependencies preserved mainenv; no corequantumphysics source, frozenhistoricalevidence or acceptance threshold changed. No cloud usage or publication.
+
+**Reproduction / decision / limitations:** Parent actualsynthesis command: `.venv/bin/python -m experiments.summarize_open_source_spotchecks results/open_source_spotcheck/20261128 --native-evidence results/open_source_spotcheck/20261128/native/native_evidence.json`. Child frozen plans recordexactenvironment/executioncommands; completed outputs refuseoverwrite. Keep the component agreements and numerical failure limits available for future method sections. No evolution discrepancy was detected at the registered practical tolerances in these final bounded checks. Extending to nominal high-energy states, repeated noisy GKPcycles, all logical inputs, arbitrarycontrollers or hardware requires separately matched protocol/convergence work; classical statistical-decoder results remain a different study. No additional scientific compute was launched after completion.
+
+### 2026-11-30 — Open-system GPU trajectory backend and decoder grid (implemented, unvalidated)
+
+**Question / purpose:** Is a decoder with memory (Bayes grid filter, frozen LSTM) still justified over nearest lattice once photon loss and number dephasing act in the finite-energy reference loop? This entry covers infrastructure only.
+
+**Status:** Implemented; UNVALIDATED infrastructure. On user instruction (scope change), validation was deferred to the user.
+
+**Method and sources:** `quantum/torch_reference.py` ports the finite-ancilla, lumped-gate path of `quantum/reference_runner.simulate` and the `channels.py` unravelings to PyTorch. All randomness is drawn on the host from the same named numpy streams. `experiments/open_system_decoders.py` runs NL, the physics-mapped Bayes filter (matched and deliberately mismatched) and the frozen `h256_l3_s0.pt` LSTM on common random numbers. The loss anchor is Sivak et al. 2023 (arXiv:2211.09116; T1 610 us, cycle 9.848 us) as in docs/hardware.md. The dephasing values are stress values only; no hardware anchor exists in the repo. Conventions, mapping and caveats: [docs/open_system_gpu.md](docs/open_system_gpu.md).
+
+**Configuration and data:** smoke profile: cutoff 96, 4 trajectories per cardinal state, 2 cycles, seed 26113001, 14 conditions (7 loss/dephasing x AR(1) displacement off/on), sigma_m/L=.05, complex128, CPU. Run path: `results/open_system_decoders/smoke/<digest>/result.json` (local only; smoke outputs are git-ignored).
+
+**Metric and decision rule:** six-cardinal mean logical fidelity per cycle and paired decoder-minus-NL differences with 95% intervals; existing stage gates. The cutoff +/-.01 equivalence analysis is not implemented yet.
+
+**Result and evidence:** none. The smoke run was an execution check; every stage gate fails at cutoff 96, and its numbers must not be interpreted.
+
+**Checks actually executed:** full pytest suite before and after (counts in the PR); interface tests in tests/test_torch_reference.py; `--smoke` on CPU; one smoke-size condition on CUDA (RTX 5080 Laptop GPU) to confirm execution.
+
+**Interpretation and limits:** no claim. Still outstanding: torch-vs-CPU equivalence under shared randomness, channel ports vs QuTiP mesolve, the noise-free limit, cutoff convergence, a GPU production run with measured runtime and memory, and a complex64 deviation test.
+
+**Decision / next step:** the user runs the validation checks, then the GPU production command in docs/open_system_gpu.md.
+
+### 2026-11-30 — Local synchronization with GitHub open-system branch
+
+**Question / purpose / status:** Completed the user's request to update the local checkout with GitHub work. `origin/main` remained at `d01386014847cf0be5c7b4ee01fa068b302daf40`; fetched and checked out a new local tracking branch `open-system-gpu` at `95330db`, containing the backend/grid addition `55fd6e3` and smoke-output removal `95330db`. Local `main` remains unchanged.
+
+**Method / provenance / evidence:** Git fetch and tracking-branch checkout; temporarily stashed nine modified tracked files, then restored them. Combined the local and upstream notebook additions at their shared insertion point without removing existing entries. A pre-sync binary patch, copies of modified tracked files, and SHA-256 manifest for all 378 pre-existing modified/untracked files are retained outside the repository at `/var/folders/7k/fh6y_z2d76vdk16z4nlxcdrh0000gn/T/qkp-github-sync-20261130-hginapk2/`.
+
+**Checks / decision rule / result:** Exact byte/hash preservation of all 377 pre-existing modified/untracked files other than this deliberately merged notebook; the five other files changed upstream match the fetched commit. Checked branch/upstream equality, absence of unmerged paths, and whitespace in newly imported files and notebook. These are repository-integrity checks, not scientific results; no numerical uncertainty applies.
+
+**Configuration / limitations / decision:** No simulation, training, test suite, or benchmark was launched; noise parameters, rounds, trial counts and training seeds are not applicable to this operation. Existing ignored raw evidence and isolated environments were left in place. The upstream backend's validation remains outstanding as recorded above. Local work stays uncommitted; nothing was pushed. Continue development on the tracking branch with the preserved local work.
+
+### 2026-11-30 — Torch open-system numerical validation launched
+
+**Question / purpose / status:** Running bounded local validation requested by the user for the newly fetched open-system simulation. Distinguish a faithful lumped-backend port from finite-cutoff accuracy and finite-duration/hardware accuracy.
+
+**Method / registered decision rules:** [Pre-run protocol](docs/torch_open_system_validation_2026-11-30.md): exact weighted channel densities against QuTiP mesolve and analytic formulas; complete common-randomness CPU/Torch trajectory and conditional-state agreement; complex64 deviation diagnostic; fixed 4096/5120-cutoff, two-cycle checks with existing stage gates and simultaneous paired fidelity equivalence band +/-.01. Preserve failures, no tuning or new training. CUDA unavailable on this macOS arm64 host (Torch 2.15.0, QuTiP 5.3.1, NumPy 2.5.5), so CUDA agreement/runtime are not executed.
+
+**Configuration / provenance / metrics / limits:** Full registered rates, units, distributions, seeds, cardinal-state counts, horizons, statistical intervals and deterministic tolerances are in the protocol; run-specific manifests under `results/torch_open_system_validation/20261130/` will freeze actual configurations and sources before execution. Serial local work, two compute threads, 15-minute/12-GiB per-phase guards. This entry is a launch record, not a completed validation or decoder benchmark; append exact run identities and outcomes when available. Core phase launched as `results/torch_open_system_validation/20261130/core_v1` with `.venv/bin/python -m experiments.validate_torch_reference --phase core --out results/torch_open_system_validation/20261130/core_v1`; its manifest freezes executed source and configuration. Fresh pre-validation software checks: `pytest -q tests/test_torch_reference.py tests/test_quantum_channels.py tests/test_continuous_ancilla.py tests/test_qutip_reference.py tests/test_simulation_quality.py`: **46 passed, 1 CUDA skip in 4.45 s**.
+
+**Core outcome / cutoff launch:** `core_v1` completed: 18/18 deterministic channel checks and 18/18 CPU/Torch128 trajectory comparisons passed; raw densities, cycle kets and arrays sealed in its evidence manifest. Fourteen small-case complex64 deviation diagnostics passed their loose port tolerances, but their default norm/population gates fail, so this is not complex64 production validation. All 18 small-cutoff complex128 cases also fail physical population gates, as expected and explicitly retained. Launching the preregistered cutoff phase as `results/torch_open_system_validation/20261130/cutoff_v1` with `.venv/bin/python -m experiments.validate_torch_reference --phase cutoff --out results/torch_open_system_validation/20261130/cutoff_v1`; no cutoff outcome is claimed at launch.
+
+**Cutoff outcome:** `cutoff_v1` completed all 12/12 observations at 4096 and 5120 Fock levels in 58.622 s (phase wall time including operator setup and evidence writing), process peak RSS 4,589,535,232 bytes. Every recorded primitive-stage norm/population gate, inverse-CDF gate and modular extraction gate passed. Of six registered cutoff comparisons, the no-added-noise control met the +/-.01 simultaneous interval criterion at all three cycle samples; loss, dephasing, combined/NL, combined/Bayes and combined/LSTM comparisons were all inconclusive. All results are retained, with no sample-size increase, threshold change or new decoder tuning. This is a completed bounded validation with incomplete noisy convergence, not a validated production grid. Final raw replay and integrity analysis follows separately.
+
+### 2026-11-30 — Bounded Torch open-system validation completed; noisy convergence unresolved
+
+**Question / purpose / status:** Completed the registered local validation and evidence replay requested after the GitHub update. **CPU channel and trajectory-port checks pass; five noisy cutoff-equivalence comparisons are inconclusive.** This supersedes the blanket “unvalidated/no checks performed” status of the upstream implementation entry only within the demonstrated scope. It is not an executed eight-cycle decoder benchmark or a hardware validation.
+
+**Method and sources:** [Frozen pre-run protocol](docs/torch_open_system_validation_2026-11-30.md); [validation runner](experiments/validate_torch_reference.py); [replay/report generator](experiments/analyze_torch_validation.py). Exact weighted loss Kraus states and Gauss-Hermite phase rotations against QuTiP mesolve, with collapse operators sqrt(kappa) a and sqrt(gamma_phi) n under [QuTiP Eq. (3)](https://qutip.readthedocs.io/en/stable/guide/dynamics/dynamics-master.html#the-lindblad-master-equation). Full shared-randomness comparison with `reference_runner.simulate`, every shared raw array, exact environmental loss counts, and phase-aligned conditional kets at every cycle. Cutoff convergence uses a distinct physical/statistical criterion.
+
+**Configuration / data provenance:** Immutable runs [core_v1 manifest](results/torch_open_system_validation/20261130/core_v1/manifest.json) and [cutoff_v1 manifest](results/torch_open_system_validation/20261130/cutoff_v1/manifest.json) each freeze 1,085 source/protocol files, exact physics configs, git/dirty state, software/device and frozen LSTM s0 checkpoint hash. CPU macOS arm64, Torch 2.15.0 / QuTiP 5.3.1 / NumPy 2.5.5, two BLAS/Torch threads, complex128 main checks. Channel cutoff12, normalized complex superposition on levels0/1/3/6, eta .2/.79/.99/1 with dephasing strengths0/.001/.17/.7, 64/128-node deterministic quadrature and independent1e-12/1e-13 ODE solves; exact eta0/1 endpoints. No Monte Carlo intervals apply to these deterministic densities.
+
+Core trajectories: six cardinal states, four paths/state, three cycles, cutoffs48/96, Delta=.30, bins96, nine cases/seeds261130100–261130108 shared across backends/cutoffs. Includes all added noise off; isolated loss .1/cycle; isolated number dephasing .01/cycle; combined channels plus independent q/p stationary Gaussian AR(1) displacement sigma_q=.05 L, rho=.9; binned/smooth sigma_m=.05 L; smooth width ramp .04→.08 L; NL/Bayes/frozen LSTM. The all-switches case additionally uses gate_duration=.1 cycle, feedback_delay=.05 cycle, eta_detector=.9, detector_std=.03 absolute q units, coupling=.8, gain=.95, control_rotation=.02 rad, cooling eta=.97. Manifests expand all defaults and actual width schedules; classical additive readout arrays are not applied as extra noise on top of finite-resource measurement.
+
+Large-cutoff trajectories:4096/5120, bins192, two cycles, eight paths/cardinal (48/case), six registered case seeds261130200–261130205; shared seeds across cutoffs, no new fitting/training. Four NL conditions: no added noise, loss .1/cycle, dephasing .01/cycle, both plus sigma_q=.05 L/rho=.9 AR(1); two further combined conditions use `bayes_gaussian` and frozen LSTM. Smooth sigma_m=.05 L, Delta=.30, cycle_time=1, ideal detector, unit coupling/gain, no gate/delay duration or cooling. 576 simulated paths across12cutoff cases form288paired comparisons, not576independent comparisons. The heuristic grid matched/mismatched Bayes mapping was not validated here.
+
+**Metric / decision rules:** Channel density trace distance (lower better) <=1e-9, deterministic ODE/quadrature refinements <=1e-10. CPU/Torch max absolute common-array and phase-aligned ket errors <=1e-8. Physical gates at every recorded primitive stage: mean/individual boundary population <1e-4/.01, norm error <1e-7, CDF residual <=1e-10, extraction trace error <=1e-7. Cutoff metric: high-minus-low cutoff equal-cardinal mean logical-state fidelity at initialization and both cycles, paired stratified SE, Student-t df7 intervals with Bonferroni over18case/cycle samples; every interval must lie inside +/-.01. Clarification: these small-sample Student-t intervals have approximate nominal simultaneous coverage, not a distribution-free guarantee; no thresholds or numeric decisions were changed after observations.
+
+**Results / uncertainty / retained negatives:** [Audited report](results/torch_open_system_validation/20261130/review_v1/report.md), [summary](results/torch_open_system_validation/20261130/review_v1/summary.json), [cutoff figure](results/torch_open_system_validation/20261130/review_v1/cutoff_equivalence.png). Channel18/18pass; max trace distance3.03815e-14, ODE refinement3.32226e-13, quadrature refinement4.65502e-16. Port18/18pass; max array difference7.10543e-13, ket error5.61860e-14, all paired loss counts identical. All18small-cutoff cases fail physical population gates; their port agreement is not a physical-accuracy result. Fourteen complex64 diagnostics pass loose deviation bounds (max fidelity difference8.67863e-6), but default normalization gates fail (max8.94070e-7 >1e-7), so complex64 remains unsupported under these gates.
+
+Large-cutoff numerical12/12pass: max norm6.32827e-13, mean/individual boundary1.03271e-25/1.30558e-24, extraction trace3.27179e-11, inverse-CDF1.38778e-16. Only the no-added-noise case meets equivalence at all cycle samples (cycle2difference -5.97443e-6, interval[-.000167432,.000155484]). Five noisy/controller cases remain inconclusive; cycle2differences/nominal intervals: loss -.00672520[-.06383085,.05038044]; dephasing -.03765235[-.14446070,.06915601]; combined/NL +.05741130[-.08649571,.20131832]; combined/Bayes +.00411037[-.04464583,.05286657]; combined/LSTM -.00704097[-.15084215,.13676021]. A wide interval including zero is not evidence of equivalence. No sample-size increase, gate relaxation, failed-control exclusion or tuning followed these results.
+
+**Checks actually executed / evidence integrity:** The initial targeted46passes/oneCUDA skip took4.45s; fresh post-documentation/status-metadata targeted rerun passed46withoneCUDA skip in3.93s, exact command in [post-update receipt](results/torch_open_system_validation/20261130/post_update_checks.json). Neither is a full-repository test count. Replayed18raw port pairs,16non-endpoint channel densities,12cutoff observations andsixintervals; all2,243child-sealed files rehashed withzero mismatches. Final parent receipt verifies2,248sealed scientific/analysis files withzero mismatches: [completion receipt](results/torch_open_system_validation/20261130/completion_receipt.json). [AST/source audit](results/torch_open_system_validation/20261130/review_v1/integrity_receipt.json) confirms Torch physics unchanged except docstrings, unchanged grid `run` function, and six shared physics sources byte-identical. Updated active docs/grid status strings separately; frozen source snapshots and raw results remain unchanged. Both new scripts compile, changed tracked files pass whitespace checks, and the generated figure was visually inspected.
+
+**Runtime / reproduction / limits / decision:** Core0.869s, cutoff58.622s including construction/evidence writes but excluding imports/source freeze; maximum process peak RSS4,589,535,232bytes (~4.274GiB), below registered15min/12GiB guards; no interruptions or ongoing scientific processes. Commands and local raw NPZ paths are in the report/manifests. No evolution bug was detected at registered component tolerances. Leave noisy convergence unresolved, maintain CPU component validation status, and retain full CUDA/eight-cycle/complex64 and finite-duration model limits. A new registered study with adequate noisy precision or stronger common-record coupling is needed before claiming the noisy grid converged; CUDA requires an available CUDA device. No cloud resources, push/publication or new training was performed.
+
+### 2026-11-30 — Matplotlib visualizations of the Torch validation checks
+
+**Question / purpose / status:** Completed the user's request to visualize the saved open-system validation checks with Matplotlib. This is presentation/analysis of existing evidence; no new simulations, training, hypotheses, parameter choices, statistical tests or benchmark launches.
+
+**Method / sources / provenance:** [Plot generator](experiments/plot_torch_validation.py) reads the four sealed JSON inputs from `core_v1` and `cutoff_v1`, verifies their hashes against original evidence manifests, and writes a separate [figure bundle](results/torch_open_system_validation/20261130/figures_v1/README.md). The [plot manifest](results/torch_open_system_validation/20261130/figures_v1/plot_manifest.json) records exact source/output hashes, Matplotlib/NumPy versions and a snapshot of the generator; `plot_data.json` preserves all plotted values. Existing frozen protocols, runs, raw arrays, analysis reports and completion receipts remain unchanged.
+
+**Configuration / metrics / decision rules:** Reuses the exact noise rates, units, distributions, horizon, trials, seeds and frozen-controller identities in [core manifest](results/torch_open_system_validation/20261130/core_v1/manifest.json), [cutoff manifest](results/torch_open_system_validation/20261130/cutoff_v1/manifest.json) and the preceding validation entry. Figure1: deterministic channel trace distances (16densities plus two exact endpoints, no Monte Carlo intervals) and max numerical CPU/Torch array/phase-aligned-ket discrepancies for18cases, with original1e-9/1e-8acceptance limits. Heatmap zeros use a1e-17color-display floor only; annotations retain actual zero. Figure2: both post-cycle high-minus-low cutoff mean fidelities and the original nominal simultaneous Student-t intervals (df7, Bonferroni18, eight paths/cardinal,48pairs/case), registered+/- .01band; initialization differences are at machine precision and omitted from display. Figure3: worst large-cutoff values divided by unchanged numerical gate limits and per-configuration norm errors by cutoff/complex precision. Lower discrepancies/ratios are better; ratio<1passes. These plotting transforms do not change any inferential decision or create new confidence intervals.
+
+**Results / evidence / limitations:** [Component checks](results/torch_open_system_validation/20261130/figures_v1/01_implementation_checks.png), [cutoff intervals](results/torch_open_system_validation/20261130/figures_v1/02_cutoff_convergence.png), [numerical gates/precision](results/torch_open_system_validation/20261130/figures_v1/03_numerical_gates.png); matching SVG vector exports are beside each PNG. Eighteen channel and eighteen port checks pass,12large-cutoff numerical cases pass, only no-added-noise cutoff equivalence passes, five noisy/controller comparisons remain inconclusive. Fourteen small complex64 norm-gate failures and all small-cutoff population failures remain explicit. Approximate small-sample interval coverage, CPU-only scope and absence of hardware/decoder-superiority evidence are unchanged.
+
+**Checks actually executed / reproduction / decision:** Rendering completed; allthreePNGs visually inspected, threeSVGs parsed as XML, fourinput/nineoutput hashes verified, and allfourdirect seals of the original completion receipt remain intact. [Visual/export validation receipt](results/torch_open_system_validation/20261130/figures_v1/visual_validation_receipt.json). No test suite was rerun for presentation changes. Reproduce to a fresh directory with `.venv/bin/python -m experiments.plot_torch_validation --root results/torch_open_system_validation/20261130 --out results/torch_open_system_validation/20261130/figures_fresh`. Present these figures with the existing report; no scientific conclusion is superseded.
+
+### 2026-11-30 — Reliability decision from the bounded validation values
+
+**Question / purpose / status:** User asks whether the simulator can now be used reliably. Completed interpretation of existing evidence only; no new computation, literature search or validation claim.
+
+**Evidence / method / configuration:** [Audited validation summary](results/torch_open_system_validation/20261130/review_v1/summary.json), [figures and limitations](results/torch_open_system_validation/20261130/figures_v1/README.md), and the preceding registered validation entries/manifests retain exact noise settings, units, seeds, trials, checkpoints, CPU environment and horizons. Eighteen deterministic channel checks pass (max QuTiP trace distance3.04e-14), eighteen CPU/Torch trajectory checks pass (max array difference7.11e-13), and twelve large-cutoff cases pass numerical gates. These establish bounded component/implementation consistency, not general physical accuracy.
+
+**Metric / uncertainty / result:** The registered expected mean logical-fidelity cutoff-equivalence band is +/- .01 over initialization and two cycles. Only the no-added-noise control passes; five noisy/controller cases have intervals too wide to establish equivalence. For example, combined-noise NL cycle2 high-minus-low fidelity is+.0574 with nominal simultaneous interval[-.0865,.2013]. The data do not separate sampling variation from cutoff bias. Tiny norm/boundary errors do not bound logical-fidelity error, and shared CPU infrastructure limits the independence of backend comparisons.
+
+**Decision / use limits / next step:** Use CPU complex128 for component work, debugging and explicitly provisional exploratory simulations within the declared lumped model. Do not yet treat noisy end-to-end logical-fidelity/error estimates, percent-level decoder advantages, eight-cycle behavior or GPU outputs as quantitatively validated. complex64 fails the current norm tolerance; CUDA was unavailable and unexecuted. A separately registered, adequately precise noisy-cutoff study at the intended horizon is the next reliability gate; distinguish lumped-model accuracy from explicit finite-duration dynamics and hardware agreement. This interpretation changes no raw results or earlier statistical decisions, and launches no new run.
+
+### 2026-12-03 — Publication of local work to GitHub main
+
+**Question / purpose / status:** User asked to push all local work to `main` on GitHub. Publication/recordkeeping only; no new experiment, training, benchmark or result change.
+
+**Scope / provenance:** Commits the uncommitted `open-system-gpu` work on top of 95330db (statistical decoders and benchmark, E9-E15 audit/archive infrastructure, open-source simulator spot checks, Torch open-system validation, their tests, docs and sealed result directories), then fast-forwards `main` to it (PR #1 head). Large raw arrays/logs stay excluded by existing `.gitignore` rules. New exclusion: the third-party GQF clone at `results/open_source_spotcheck/*/gqf/setup/upstream/` (an embedded Git repository, pinned at c9ab1ef2b3ff6fa6d6d24cd95fbd06e2872e016d per the 2026-11-28 entry); the run directory's `upstream_original/` and `upstream_compat/` snapshots remain committed. No evidence, frozen protocol or source snapshot was edited.
+
+**Checks actually executed:** `.venv/bin/python -m pytest -q tests` on 2026-12-03 (local macOS, Python 3.13.13, torch 2.15.0, CPU): 410 passed, 1 skipped, 767 s. A repository-wide `pytest` without a path fails at collection because frozen `source_snapshot/tests` copies share module basenames; this is a collection-scope issue, not a test failure.
+
+**Decision / limits:** Publication does not change any validation status above; noisy end-to-end results, CUDA and finite-energy hardware remain unvalidated.
+
+### 2026-12-03 — Gap analysis against the original proposal (read-only)
+
+**Question / purpose / status:** User asked which gaps remain between current evidence and the original proposal in [docs/user_research_notes_2026-11-19.md](docs/user_research_notes_2026-11-19.md). Completed read-only synthesis of this notebook's status table, the [E9–E15 audit](docs/e9_e15_audit_2026-11-28.md) and the paper-preparation list. No computation, literature search, training or run.
+
+**Result:** Complete within declared scope: stationary classical comparison (E0–E8, 61-setting heatmaps, LSTM size sweep) and bounded simulator component validation. Largest gaps relative to the proposal's own headings: gradual drift (E9 interrupted, about 1/6 point), unexpected changes (E10 not run), unseen conditions (E11 drift-LSTM checkpoints never evaluated); the only nonstationary evidence is the dev-stream Bayes/NL/IMM stress benchmark and the exploratory statistical-decoder study. No RL result exists (E15 DQN and E14 bit-LSTM not trained); multi-agent RL is design-only; Harbor is not adopted; decoder slot "4" remains unfilled (E13 not run). Finite-energy end-to-end noisy logical fidelity is not validated (Torch noisy cutoff equivalence inconclusive, CUDA/eight-cycle unvalidated, EC2 coverage 0/250). Literature reproductions remain unmatched or incomplete (Baireuther, Convy, Wan). E9–E15 raw caches are absent, so any paper use needs reruns with archival. Paper contribution is still undecided.
+
+**Decision / next step:** Recommended to the user: choose the contribution first; the shortest complete paper is a classical-displacement robustness study (full E9–E11 on test streams with learned decoders and archived caches), with simulator validation as supporting evidence and RL/multi-agent/finite-energy decoding either scoped as one bounded study each or moved to future work. No run authorized or launched.
+
 ## Paper preparation: remaining decisions and evidence gaps
 
 1. Define the main contribution: decoder robustness, simulator validation, or a staged study combining them. No novelty or state-of-the-art claim has been established by this notebook.
@@ -897,6 +1323,376 @@ The four unresolved completed physics comparisons are nearest-lattice loss, loss
 8. Preserve local-only/ignored results in a durable reproducibility package before submission. Decide the repository/archive and licensing details when publication is authorized.
 
 ## Template for future work entries
+
+### 2026-12-03 — Results-overview dashboard (reporting only)
+
+**Question / purpose / status:** The user asked for a single page showing all results in the repository. Completed as reporting infrastructure. No new simulation, training, evaluation or validation was run, and no result changed.
+
+**Method and data:** [writeup/artifact/build_results_dashboard.py](writeup/artifact/build_results_dashboard.py) reads saved files and writes 14 JSON datasets. Run it with `python writeup/artifact/build_results_dashboard.py OUT_DIR`. Inputs:
+- the status table above;
+- `results/E1–E7_summary.csv`, `E14_summary.json` and `E15_summary.json`;
+- heatmap run `e940f6fb63229b90`, LSTM sweep `9aab4963bc37dcea` and statistical run `e2352f69bed4e9a3`;
+- Baireuther run `aaacc7ab3e3a280d` and Convy anchor `bfcba380fc8e8c55`;
+- the Torch validation summary (`20261130/review_v1`) and the open-source spot-check summary (`20261128/coordination`).
+
+Per-seed LSTM rows are dropped from the E1–E6 views. Each dataset's embedded meta records the builder source, its inputs and the build time. The private claude.ai dashboard is "QKP research results overview".
+
+**Metric conventions:**
+- Heatmap and LSTM-sweep values are shot failure at round 50, computed as `counts[49]/trials`.
+- E1–E4 and E6 report ler50 with Wilson intervals.
+- E5 reports time-averaged error.
+- Statistical decoders report terminal error at round 100, as a mean with the min–max over seeds.
+- E14 and E15 report pl_h.
+- Baireuther is compared on ε per cycle against the published 0.00209, taken from [the protocol](docs/baireuther2018_reproduction.md).
+- Deterministic validation errors are shown without intervals.
+
+**Interpretation and limits:** The one-word state per work item (Complete / Partial / Target not met / Inconclusive / Design only) is a reporting label assigned in the builder. It is not a new finding, and the notebook's own status text is shown alongside it. Convy is shown without a target because the control mismatch is unresolved. Wan 2020, E9–E13 and the EC2 grids appear only as status rows.
+
+**Checks actually executed:** The builder ran without errors and produced the expected row counts: 20 work items, 1,220 heatmap rows, 36 LSTM models and 104 statistical method×scenario cells. All page scripts pass `node --check`.
+
+**Decision / next step:** Rerun the builder and re-upload the datasets after new completed runs.
+
+**Addendum, same day: memory-vs-accuracy view.** The builder gained `memory()`, which needs torch, so run it with `.venv/bin/python`. It pairs a state size with accuracy for each decoder.
+- **State size:** for Bayes, the grid-filter belief entries `n_reg·n_e·n_x` from `noise_heatmaps.make_decoder` at the nominal cell with n_x=96: matched 5,664, fixed-nominal 9,312, switching 18,624, broad 74,496. For each LSTM, `2·hidden·layers` read from its checkpoint (main models 512; sweep 64–1,536). Nearest lattice is 0.
+- **Accuracy:** 1 − P_L(50), on the paired heatmap streams (dev split, 1,024 trials per cell).
+
+The 61-cell mean accuracies are matched Bayes 77.1%, LSTMs 63.3–73.5% and nearest lattice 66.1%. The best LSTM is the size-sweep 256×1 seed 2, at 73.5%. The Bayes state size reflects a discretisation choice and is not a minimal memory requirement. The nominal-cell accuracy cannot resolve differences above about 99.7% at 1,024 trials.
+
+**Addendum: Pareto frontiers.** The dashboard now computes two frontiers in the page itself (calculations `mem_pareto` and `cost_front`). A decoder is on a frontier when no other is both cheaper and more accurate; ties are not broken by uncertainty.
+
+1. **Memory vs 61-cell accuracy:**
+
+   | Decoder | Numbers carried | Accuracy |
+   | --- | ---: | ---: |
+   | Nearest lattice | 0 | 66.1% |
+   | LSTM sweep 32×1 | 64 | 68.6% |
+   | LSTM sweep 64×1 | 128 | 70.0% |
+   | LSTM sweep 32×3 | 192 | 71.8% |
+   | LSTM sweep 64×2 | 256 | 72.2% |
+   | LSTM sweep 64×3 | 384 | 72.3% |
+   | LSTM sweep 256×1 | 512 | 73.5% |
+   | Matched Bayes | 5,664 | 77.1% |
+
+   Each LSTM step is the best single seed at that size, so seed spread is not shown on the frontier.
+
+2. **Compute cost vs nominal time-averaged error,** from the existing [cost benchmark](results/benchmarks/cost_pareto.csv) produced by `experiments/benchmark_cost.py` on an RTX 5080 laptop GPU. The builder's new `cost()` step attaches it.
+   - On GPU time: nearest lattice (0.034 µs, 14.9%), then Bayes with a 64-point grid (1.15 µs, 0.147%).
+   - On peak GPU memory: LSTM-nominal (0.22 GB, 0.627%), then 64-point Bayes (0.42 GB, 0.147%).
+
+   The 64- to 192-point Bayes grids differ only within Monte Carlo noise, so the 96-point state used in the memory view overstates what the filter needs. No mean_ler standard error is stored for this benchmark.
+
+**Addendum, same day: ranking without matched Bayes (read-only).** The user asked for metrics without the matched Bayes filter, which receives the true σq, σm and ρ at every cell and is therefore an oracle reference, not a deployable decoder. I recomputed from heatmap run `e940f6fb63229b90` (the same 61 cells and 1,024 dev trials per cell; metric 1 − counts[49]/trials, higher is better; no-correction excluded) and the LSTM size-sweep CSV. 61-cell mean accuracy: Bayes broad 74.3%, Bayes fixed nominal 73.7%, LSTM trained at σq=0.26L 73.4%, sweep 256×1 seed 2 73.5%, best main broad LSTM 73.0%, Bayes switching 72.1%, nearest lattice 66.1%, hardware LSTMs 63.3–64.9%. Bayes broad has 0/1,024 errors at the nominal cell and beats NL in 45/61 cells. "Best-in-cell" counts include ties. No paired test was run, and the leading ~1-point gaps are not established as significant. Nothing was written to results/ and no compute was launched.
+
+### 2026-12-03 — Matplotlib figure notebooks for the results overview (reporting only)
+
+**Question / purpose / status:** The user asked for the dashboard's visualizations, plus the ranking without matched Bayes, rendered in matplotlib as Jupyter notebooks and PNGs and pushed as a PR. Completed as reporting infrastructure. No simulation, training, evaluation or validation was run, and no result changed.
+
+**Method and data:** [writeup/figures/make_notebooks.py](writeup/figures/make_notebooks.py) generates and executes seven notebooks. Notebooks 01–06 mirror the dashboard sections, and notebook 07 is the ranking without the matched (oracle) Bayes filter. Executing them writes 21 PNGs to [writeup/figures/png/](writeup/figures/png/). [writeup/figures/qkp_figs.py](writeup/figures/qkp_figs.py) loads data:
+- Most datasets come through the committed dashboard-builder dataset functions.
+- Memory sizes are computed in the same way as the dashboard (`make_decoder` at the nominal cell; LSTM 2·hidden·layers taken from the heatmap config training specs, so no checkpoints are needed).
+- GPU cost comes from `results/benchmarks/cost_pareto.csv`.
+
+The inputs are the same tracked files listed in the dashboard entry above. The figures were built in a separate git worktree on branch `results-figures`, because another session was running `experiments.benchmark_pareto_cpu --profile local` in the main tree. That benchmark, its results and the uncommitted builder edits (`memory`, `cost`, `cost_cpu`) are not part of this work.
+
+**Metric conventions:** These are unchanged from the dashboard entry:
+- shot failure is counts[49]/trials;
+- accuracy is 1 − P_L(50), on the dev split with 1,024 trials per cell;
+- E1–E4 and E6 use Wilson intervals;
+- E5 reports time-averaged error;
+- statistical decoders report terminal error at round 100 (mean, with min–max over seeds when the seeds differ);
+- deterministic validation errors carry no interval.
+
+**Checks actually executed:** `make_notebooks.py --kernel qkp` executed all seven notebooks without errors or warnings. The local environment was macOS, project .venv, Python 3.13.13, matplotlib 3.11.2, with nbformat/nbclient/ipykernel installed into the venv. The seven notebooks contain 21 inline images, and I inspected every PNG for overlaps. Notebook 07's printed table matches the ranking addendum above, from Bayes broad at 74.3% down to hardware LSTM seed 0 at 63.3%. No test suite was run, because no source code under test changed.
+
+**Interpretation and limits:** These are presentation-only figures. The scope caveats are in [writeup/figures/README.md](writeup/figures/README.md): classical displacement only, matched Bayes is an oracle, no paired significance test, Bayes memory is an implementation choice, and statistical results are exploratory.
+
+**Publication:** On 2026-12-03 the branch `results-figures` (commit 04b58bd) was pushed as the `babayChris` account and opened as [PR #2](https://github.com/chen-tin/qkp/pull/2), based on `open-system-gpu`. The branch includes the previously unpushed commit 64896b6. Correction to the earlier 2026-12-03 publication entry: at the time of this push, `origin/main` was still at d013860, not fast-forwarded.
+
+**Decision / next step:** Rerun `make_notebooks.py` after new completed runs. If the CPU Pareto benchmark completes and is reviewed, a cost-axis panel from its results can be added.
+
+### 2026-12-03 — Torch CUDA equivalence: registered run completed, 30/30 pass
+
+**Question / purpose / status:** Does the Torch open-system backend reproduce the already-validated CPU paths when it runs on CUDA? This addresses the CUDA-equivalence part of item 3 in [open_system_gpu.md](docs/open_system_gpu.md). Status: complete. **All 30 registered checks pass.**
+
+**Method:** [Registered protocol](docs/torch_cuda_equivalence_2026-12-03.md), written before any numerical run. New `--phase cuda` in [experiments/validate_torch_reference.py](experiments/validate_torch_reference.py); the `core` and `cutoff` phases are unchanged.
+- Part A: the nine core cases at 48/96 levels, 4 trajectories per state, 3 cycles, seeds 261130100+i. CUDA Torch vs the CPU `reference_runner`.
+- Part B: the six cutoff cases at 4096/5120 levels, 8 trajectories per state, 2 cycles, seeds 261130200+i. CUDA Torch vs CPU Torch from the same `Oscillator`.
+- Physics, units and seeds follow the [30 November protocol](docs/torch_open_system_validation_2026-11-30.md).
+- Pass rule: shared arrays ≤1e-8, phase-aligned kets ≤1e-8, identical loss counts and stage labels. Part B additionally requires the CUDA run to pass the existing numerical gates.
+- complex128 only. Deterministic errors, so no Monte Carlo intervals.
+
+**Environment / provenance:** WSL2 on an NVIDIA GeForce RTX 5080 Laptop GPU (16 GiB, compute capability 12.0), driver 591.84. Software: Torch 2.11.0+cu128 (CUDA 12.8), QuTiP 5.3.1, NumPy 2.4.6. The [run manifest](results/torch_open_system_validation/20261203/cuda_v2/manifest.json) freezes the protocol, sources, config, git state and checkpoint hash. Evidence hashes are in [evidence_manifest.json](results/torch_open_system_validation/20261203/cuda_v2/evidence_manifest.json); raw NPZ arrays are local and gitignored. Command: `OMP_NUM_THREADS=2 python -m experiments.validate_torch_reference --phase cuda --out results/torch_open_system_validation/20261203/cuda_v2`. Run `cuda_v1` gave identical results, but its source snapshot was bloated (3,422 files, 44 MB) because `freeze()` re-copied earlier runs' snapshots under `results/`. Per the [protocol amendment](docs/torch_cuda_equivalence_2026-12-03.md), the cuda phase now skips `results/` (236 files, 2.6 MB) and `cuda_v2` is the registered evidence run. `cuda_v1` is kept locally and is not committed.
+
+**Result:**
+- Part A: 18/18 pass. Maximum shared-array difference 3.6e-13, maximum aligned-ket difference 3.8e-14.
+  - Diagnostic: CUDA vs Torch-CPU agrees to 6.0e-13.
+  - The CUDA stage gates fail in all 18 cases. These are the same small-cutoff negative controls as the CPU core phase, not physical-accuracy failures.
+- Part B: 12/12 pass. Maximum shared-array difference 3.1e-12, maximum aligned-ket difference 2.4e-13, and all CUDA numerical gates pass.
+  - Diagnostic: two CUDA runs with the same seed were bit-identical (difference 0).
+  - Diagnostic: fidelity differs from the committed macOS CPU observations by at most 2.6e-12.
+- Runtime (diagnostic, from `cuda_v1`; `cuda_v2` took 201.8 s): 228.7 s total, dominated by CPU `Oscillator` setup (49.4 s at 4096 levels, 70.1 s at 5120). Each two-cycle, 48-trajectory case took 1.5–2.1 s on CUDA vs 1.4–2.8 s on CPU, with 0.67–1.04 GiB peak CUDA memory. Process peak RSS was 5.43 GB. At this size CUDA gives no meaningful speedup; production throughput remains unmeasured.
+
+**Checks also executed:** targeted pytest (`tests/test_torch_reference.py tests/test_quantum_channels.py tests/test_continuous_ancilla.py tests/test_qutip_reference.py tests/test_simulation_quality.py`): **47 passed in 10.08 s**. The CUDA interface test ran rather than skipping. This is not a full-repository count. Before the registered run, a `--smoke` run in a scratch directory checked the code path only. It found that the trajectory budget minimum is 2 per state, and the smoke size was corrected before the registered run.
+
+**Limits / decision / next step:** The CUDA path is numerically equivalent to the validated CPU paths within the lumped complex128 model and the registered cases. This removes the CUDA-specific qualifier only. The following remain unvalidated: noisy cutoff convergence (five comparisons inconclusive), the eight-cycle horizon, the grid's heuristic Bayes mapping, complex64, finite-duration dynamics, a production GPU run with measured throughput, and hardware agreement. Next reliability gate: a registered, adequately precise noisy cutoff-convergence study.
+
+### 2026-12-03 — Open-system decoder grid run cd461e42e8cdf5a8 summarized as provisional metrics (unvalidated)
+
+**Question / purpose / status:** The user asked to benchmark the decoders against open-system noise and publish the metrics. A complete production grid was already on disk: it ran locally on 1 December and had never been recorded. It was summarized; no new simulation ran. Status: **provisional, UNVALIDATED.** No decoder finding follows.
+
+**Method / provenance:**
+- Run `results/open_system_decoders/production/cd461e42e8cdf5a8/result.json`, produced by `experiments/open_system_decoders.py` at `95330db` (all nine recorded source hashes match).
+- Hardware and model: local CUDA (RTX 5080 Laptop GPU), complex128, lumped model.
+- Grid: Delta=.30, 192 bins, smooth sigma_m=.05 L, cutoffs 4096/5120, 8 cycles, 6×64 trajectories per cell, seed 26113001 shared across decoders and cutoffs.
+- Noise per cycle: loss kappa·t ∈ {0, .01614 hw_sivak, .1}; dephasing gamma_phi·t ∈ {0, .001, .01}, stress values only; AR(1) displacement off or sigma_q=.05 L with rho=.9.
+- Decoders: NL, Bayes with the heuristic matched mapping, deliberately mismatched Bayes, frozen LSTM `h256_l3_s0`.
+- An earlier two-cycle, single-condition run `85c9442575524bd9` exists locally and is not summarized.
+- Summary tool: [experiments/summarize_open_system_grid.py](experiments/summarize_open_system_grid.py). Outputs and report: [provisional_summary/](results/open_system_decoders/production/cd461e42e8cdf5a8/provisional_summary/report.md). Raw NPZ files are local and gitignored; their SHA-256 hashes are in `summary.json`.
+
+**Metric:** Six-state mean logical fidelity at cycle 8; higher is better. 95% normal intervals use a state-stratified SE and are unadjusted for multiplicity. Decoder Δ vs NL and the cutoff difference N5120−N4096 are paired per trajectory. The ±0.01 cutoff band is a diagnostic here, not a registered rule.
+
+**Result:**
+- All 112 cells pass the stage gates.
+- Cutoff check: 16/56 within the band, 37 inconclusive, 3 outside (Bm under stress loss −0.085; Bx under stress dephasing +0.062; Bm under stress loss + stress dephasing + AR(1) +0.060).
+- The 16 within-band cells are exactly the four conditions without dephasing and without stress loss. There every decoder is ≈0.995 and none separates from NL.
+- Under stress loss, mismatched Bayes (+0.154 [+0.097, +0.211]) and LSTM (+0.113 [+0.054, +0.172]) exceed NL, while matched Bayes falls below it (−0.075). These gaps are comparable to the cutoff disagreement, so they are not interpretable.
+- With dephasing, fidelity is 0.50–0.84 and no decoder separates clearly. The exception is Bm at hw/low/off (+0.035, unadjusted).
+
+**Limitations:** Noisy cutoff convergence is unresolved, and this run itself shows non-convergence under stress noise. The Bayes matched mapping is heuristic. Results cover the lumped model only, and the dephasing rates have no hardware anchor. The run's embedded `scope` text predates the CPU and CUDA equivalence checks.
+
+**Decision / next step:** Publish as provisional metrics only. These numbers must not be used as decoder results. Before any decoder comparison under open-system noise, the next gate remains a registered noisy cutoff-convergence study, which likely needs cutoffs above 5120 or a smaller Delta·noise product. The stress-loss result that mismatched Bayes beats matched Bayes is a lead for checking the loss→σ mapping.
+
+### 2026-12-03 — Noisy cutoff convergence by record replay: registered, replay validated, study not yet run
+
+**Question / purpose / status:** Is the open-system grid converged in the Fock cutoff at 5120 levels under noise? Status: protocol registered, replay implemented, and validation phase complete with **12/12 passing**. **The study phase has not run.**
+
+**Diagnosis motivating the design:** In grid run `cd461e42e8cdf5a8`, trajectories that share a seed still decorrelate across cutoffs, because sampled outcomes and loss counts depend on the state. For nearest lattice at cycle 8:
+
+| Condition | Median paired \|ΔF\| | Trajectories with \|ΔF\| > 0.05 |
+| --- | --- | --- |
+| No noise | 7e-5 | 0/384 |
+| Stress loss | 0.06 | 195/384 |
+| Stress dephasing | 0.2 | 308/384 |
+
+So the earlier "inconclusive" outcomes reflect low precision, not demonstrated truncation bias. Brute force would need about 6,000 trajectories per cell.
+
+**Method:** [Registered protocol](docs/cutoff_convergence_replay_2026-12-03.md).
+- Sample once at 5120, then replay each trajectory's latent outcomes and loss counts at 4096 and 6144.
+- Reweight by the record likelihood ratio, so E_Nt[F] − E_Nr[F] = E_Nr[w F_Nt − F_Nr].
+- `quantum/torch_reference.py` gains an optional `replay=` argument and a per-stage `loss_log_probability` output. The default path is unchanged: the CUDA-equivalence smoke check reproduced its earlier numbers (1.07e-12).
+- The recorded outcome log-density equals the sampler's exact outcome law (inverse CDF of |g|² convolved with the eigenvalue mixture), checked in `quantum/continuous_ancilla.py`.
+- Runner: [experiments/cutoff_convergence_replay.py](experiments/cutoff_convergence_replay.py).
+- Decision: on N6144 − N5120 per cell. Every cycle's simultaneous interval (t, df=63, Bonferroni 448) must lie within ±0.01. A cell is a support violation if its mean weight differs from 1, and a gate failure if either cutoff fails its gates.
+
+**Pre-registration scans (not evidence):**
+- Small cutoffs (24–160 levels) put 37–65% of the probability at the truncation edge. Mean weight there was 0.68–0.88, a support violation, so cross-cutoff validation at small N is impossible.
+- At a fixed cutoff with changed physics, reweighting matched direct sampling, while unweighted replay missed by about 10 SE.
+- Measured N=6144 setup: 101 s, peak RSS 5.2 GB, 1.4 GB GPU memory.
+
+**Validation run** [`results/cutoff_convergence_replay/20261203/validate_v1`](results/cutoff_convergence_replay/20261203/validate_v1/result.json), 85 s:
+- V1 self-replay: 9/9 bit-exact, maximum array difference 0 and log w = 0. Covers N=96 on CPU and CUDA (nearest, Bayes matched, LSTM, all switches) and N=5120 on CUDA.
+- V2 reweighting identity at N=96 with 6×1000 trajectories: 3/3 pass, maximum |z| = 1.87 against a critical value of about 2.87. All mean-weight z are within ±1.78.
+- Power check: the unweighted estimate misses by 9.8–11.2 SE in the loss and sigma_m cases, and by 2.2 SE in the combined case.
+- Environment: WSL2 on an RTX 5080 Laptop GPU, Torch 2.11.0+cu128, complex128.
+
+**Checks also executed:**
+- Targeted pytest (`test_torch_reference`, `test_quantum_channels`, `test_continuous_ancilla`, `test_qutip_reference`, `test_simulation_quality`): **50 passed in 11.97 s**. This includes three new replay tests: loss log-probability against the binomial mixture, self-replay exactness, and rejection of a mismatched record. Not a full-repository count.
+- Smoke runs of both phases, in a scratch directory and not evidence.
+
+**Next step:** Launch `OMP_NUM_THREADS=2 python -m experiments.cutoff_convergence_replay --phase study --out results/cutoff_convergence_replay/20261203/study_v1`. That is 56 cells × 3 cutoffs, estimated at about 1 hour on the local GPU, with a 3-hour guard. Then append the outcome here.
+
+### 2026-12-04 — Hardware-anchored noise parameters (literature) and transmon jump channels: implemented, calibration registered
+
+**Question / purpose / status:** The user asked two things:
+1. what each noise parameter means physically, with realistic ranges taken from superconducting-cavity GKP hardware;
+2. to add the dominant hardware errors our model lacked.
+
+Status:
+- literature mapping complete;
+- jump channels implemented and checked;
+- calibration registered in [docs/transmon_jumps_2026-12-04.md](docs/transmon_jumps_2026-12-04.md) but **not yet run** (it waits for memory freed by the convergence study).
+
+**Literature (read in full text where cited):**
+- Sivak et al. 2023, [arXiv:2211.09116](https://arxiv.org/abs/2211.09116):
+  - Table S1: cavity T1 = 606 µs and T2 = 980 µs; transmon T1 = 280 µs, T2E = 238 µs, n_th = 4.3%; χ/2π = 46.5 kHz; K/2π = −4.8 Hz.
+  - Table S2: sBs β ∈ {0.2i, √(2π), 0.2i}.
+  - Table S3: cycle 2 × 4.924 µs; SBS 1.546 µs; reset 2.332 µs; virtual rotation 0.448 µs; idle 0.452 µs.
+  - Sec. S2: cavity Tφ = 5.1 ms.
+  - Readout: F(g) = 0.9997, F(e) = 0.9914.
+  - Fig. S22: dγ_Z/dγ1 = 0.17, dγ_Y/dγ1 = 0.25.
+  - Misread rotations of 0–0.6 rad.
+- Brock et al. 2025, [arXiv:2409.15065](https://arxiv.org/abs/2409.15065), Table S I and Eqs. S2–S3: T1,c = 631 µs; κφ,c = (5.6 ms)⁻¹; n_th = 2.2%. Cavity dephasing from transmon thermal population is the dominant error.
+- Campagne-Ibarcq et al. 2020, [arXiv:1907.12487](https://arxiv.org/abs/1907.12487), Table 1 and Sec. VI: T_s = 245 µs; transmon T1 = 50 µs; bit flips and the finite correction rate are about half each.
+- Lachance-Quirion et al. 2024, [arXiv:2310.11400](https://arxiv.org/abs/2310.11400), Tables SI–SII.
+- Noh, Albert & Jiang, [arXiv:1801.07271](https://arxiv.org/abs/1801.07271), Eq. 6.
+- de Neeve 2022 and Flühmann 2019 (trapped ions): some heating and drift values come from a summarized part of the supplement and are **unverified**.
+
+**Parameter mapping (derived; units per cycle_time = 1 ≙ 9.848 µs):**
+
+| Parameter | Mapping / anchor | Realistic range |
+| --- | --- | --- |
+| loss_rate | t/T1 → 0.0163 | 0.001–0.05; the grid's "stress" value 0.1 is outside it |
+| dephasing_rate | the D[n] rate, 2t/Tφ → 0.0039 | 1e-4–0.03; the grid's "stress_low" 0.001 is *better* than hardware |
+| stage split | gate 0.162, feedback 0.287, idle 0.102 | — |
+| σm | 0.10 L (docs/hardware.md) | — |
+| σq | no measured white Gaussian source | — |
+| ρ | — | either 0 or quasi-static (≥ 0.99, from week-scale retraining) |
+
+Parameters with no citation are listed in the protocol.
+
+**Step 0:** [experiments/ecd_error_model.py](experiments/ecd_error_model.py), evidence [results/ecd_error_model/20261204/v1/result.json](results/ecd_error_model/20261204/v1/result.json). QuTiP ECD with χ, T1 and β from Sivak; α0 = 12 gives a 0.716 µs gate, matching Sivak's 0.708 µs.
+- Loss inside the gate damages the stabilizers by 2.075 per κt against 2.059 for our lumped model, flat in α0 from 2 to 12. **The "loss grows with ECD amplitude" hypothesis is rejected, and no multiplier is added.** This corrects a statement made in conversation earlier the same day.
+- Transmon decay at gate fraction f gives a displacement error of exactly (1 − f)β, with the sign set by the branch. That fixes the flip law.
+
+**Implementation:** [quantum/transmon_jumps.py](quantum/transmon_jumps.py) defines the channels; they are wired into the torch and NumPy runners.
+- `ancilla_flip_probability`: a kick on the conjugate quadrature of J(1 − f)s(f), with J = 2L.
+- `misassign_probability` and `misassign_angle`: a rotation exp(−iθn), θ = ±u·angle.
+- Separate seed streams, 7355 and 7356.
+
+**Checks actually executed:**
+- `tests/test_transmon_jumps.py`: 14 passed, including torch against NumPy, CPU against CUDA, and self-replay with jumps.
+- The 172 other tests touching these modules pass. 8 fail identically at base c369568, because untracked EC2 result files are missing.
+- Default-path bit identity against c369568: 138/138 arrays identical, over both backends and three decoders with loss, dephasing, stage timing and control rotation.
+- Calibration runner smoke at N=96, in scratch and not evidence.
+
+**Pre-registered prediction:** the flip channel alone gives dγ/dγ1 ≈ 0.036 (Z) and 0.072 (Y). That is a factor of 3.5–4.7 below Sivak's Fig. S22.
+
+**Limits / next step:** This is an effective model, a Steane/homodyne extraction with sBs-derived jumps, not a transmon sBs simulation. Run `python -m experiments.transmon_jump_calibration --out results/transmon_jump_calibration/20261204/v1` once memory is free, then append the outcome here.
+
+### 2026-12-04 — Hardware-anchored decoder grid: protocol registered (not run)
+
+**Question / purpose / status:** The user asked that the noise configuration range be defined as a registered experiment. Status: **registered only.** [docs/hardware_anchored_grid_2026-12-04.md](docs/hardware_anchored_grid_2026-12-04.md) was written before its runner and before any run.
+
+**Configuration:**
+- 22 conditions:
+  - 5 anchors: Sivak, Sivak without jumps, Brock, Campagne-Ibarcq, and a future projection;
+  - 17 one-at-a-time sweeps from Sivak, over loss, dephasing, σm, flip probability, misassignment probability and displacement form.
+- 4 decoders, so 88 cells.
+- 384 trajectories per cell, 24 cycles, seed 261205001.
+- Cutoff 5120, Δ = 0.30.
+- Every value carries a source, or is labelled as an assumption or projection in the protocol tables.
+- It supersedes, for new work only, the old grid's unanchored levels (loss 0.1, dephasing "stress_low" 0.001, AR(1) at 0.05 L / 0.9).
+
+**Metric and decision rule:**
+- Per-cycle Bloch decay γ_A over 24 cycles, and the axis mean γ̄.
+- Confirmatory family: paired Δγ̄ against nearest lattice for 3 decoders × 22 conditions, with bootstrap CIs and a Holm correction over 66 tests.
+- Hardware ratios are descriptive only.
+
+**Launch gates:**
+- P1: study_v2's cutoff decision.
+- P2: the jump calibration, with one pre-specified amendment allowed: a Stark-scaled flip condition.
+- P3: runner smoke and configuration tests.
+
+**Runner (P3) written the same day:**
+- [experiments/hardware_grid.py](experiments/hardware_grid.py) builds the conditions from the protocol tables.
+- A full run requires a reviewed `--preconditions` JSON. It must reference the cutoff-study and calibration evidence (sha256-frozen); `sivak_stark` is allowed only together with a "shortfall" calibration decision and an amendment file.
+- Same guards and freeze pattern as the convergence runner.
+- `tests/test_hardware_grid.py`, 7 passed:
+  - all 22 conditions against an independent literal transcription of the protocol tables;
+  - valid physics with non-negative idle time;
+  - the Stark amendment;
+  - recovery of a planted γ;
+  - Holm with the fixed family size;
+  - a planted decoder difference detected, and a gate-failure cell excluded;
+  - precondition enforcement.
+- Smoke run: N=96, 4 conditions × 4 decoders, scratch only, not evidence. Complete in 59 s, 0 crashes. All 16 cells fail the stage gates, as expected at N=96, and are reported as excluded.
+
+**Single-GPU concurrency (same day):**
+- [experiments/gpu_pool.py](experiments/gpu_pool.py) runs cells as threads in one process. The threads share one TorchOscillator, so one host and one device copy of the operators. Each thread has its own CUDA stream, and `CUBLAS_WORKSPACE_CONFIG` is set for deterministic reductions.
+- `--workers K` is available in the grid and calibration runners.
+- Opt-in `--fast`, i.e. `simulate(..., skip_zero_displacement=True)`: skips the two basis changes of an all-zero displacement, which is 4 of about 15 dense FP64 products per round.
+- Checks: `tests/test_gpu_pool.py`, 4 passed.
+  - CUDA cells are bit-identical with 1 and 4 workers (12 cells, all decoders).
+  - The fast path leaves corrections identical and fidelity within 1e-12.
+  - With nonzero displacement, the fast path is bit-identical.
+- The default path is still bit-identical to c369568 (138/138 arrays).
+- Motivation: with one N=5120 process the GPU already shows about 99% utilization (FP64-bound, about 0.23 TFLOP/s effective), and host RAM (11 GB) allows only one 5 GB setup alongside another. Throughput gain from workers is **not yet measured**: the benchmark waits for an idle GPU.
+
+**Next step:** launch after P1 and P2 report.
+
+### 2026-12-04 — Cutoff weight amendment (P1 met) and jump calibration (P2 undefined); grid not launched
+
+**Question / purpose / status:** Settle P1 and P2 of the hardware-anchored grid. Status: P1 **met under a post-result amendment**; P2 **completed but undefined**; grid **not launched**.
+
+**P1.** The owner approved the [weight-test amendment](docs/cutoff_weight_amendment_2026-12-04.md), registered after study_v2's result was seen. Under it, N6144 − N5120 gives 56/56 equivalent and all 32 P1 cells pass ([amended decisions](results/cutoff_convergence_replay/20261203/study_v2_amended/decisions.json)). With the tolerance at 0 the script reproduces all 112 registered statuses.
+
+**Worker benchmark** (8 cells, N=5120; not committed, scratch only): with the fast path off, 1/2/4/8 workers give 435/438/434/418 cells/h; with it on, 535/537/535/502. The GPU is FP64-bound, so threads add nothing; the zero-displacement fast path adds about 23%. The calibration ran with 2 workers and the fast path.
+
+**P2, calibration** [`results/transmon_jump_calibration/20261204/v1`](results/transmon_jump_calibration/20261204/v1/report.md): 18/18 runs, all numerical gates pass. The registered analysis crashed after the runs: a non-finite decay rate (string from `finite`) reached the slope fit. Fixed so that non-finite ratios give the verdict "undefined", and re-ran the registered analysis on the saved arrays only (`--analyse-only`; nothing re-simulated). `runs.json` was rebuilt from the logged per-run rows.
+
+**Outcome: "undefined" for all three decoders.**
+- At the Sivak anchor the model decays at about 0.08–0.14 per cycle in the first 8 cycles (nearest), 0.15 for Bayes and 0.23–0.30 for the LSTM at cycle 24 where defined. Sivak's hardware rates are 4.5e-3 (X, Z) and 7.2e-3 (Y) per cycle: the model is 20–30× faster.
+- By cycle 24, 2F−1 is near 0 or negative, so the registered γ estimator is undefined on most axis/setting pairs. Bootstrap SEs of Δγ are about 0.06 per cycle, above the largest predicted flip effect (about 0.02 at p = 0.02).
+- So the calibration cannot say whether flips explain Sivak's sensitivity. No "explains" or "shortfall" decision is made.
+
+**Consequence for the grid:** P2 is not met. The grid estimates γ̄ the same way (24 cycles, same anchors), so most cells would saturate and the run would not answer its registered questions. Not launched; needs a decision. Options: (a) diagnose why the anchor model decays 20–30× faster than hardware before any further runs; (b) register a new estimator or fewer cycles (for example γ fitted over cycles 1–6) for both calibration and grid.
+
+**Checks executed:** `tests/test_transmon_jumps.py`, `test_hardware_grid.py`, `test_cutoff_replay_amendment.py`: 26 passed in 10.18 s.
+
+### 2026-12-04 — Noisy cutoff convergence by record replay: study complete, registered P1 outcome not met
+
+**Question / purpose / status:** Run the study phase registered on 3 December. Status: **completed**. Under the registered rule the outcome is **not all equivalent**, so the hardware grid's precondition P1 is not met as registered.
+
+**Runs:**
+- [`study_v1`](results/cutoff_convergence_replay/20261203/study_v1/interruption.json): **interrupted**. After a host sleep (WSL clock skew), the process spun in user space for more than 1.5 h on `loss-off_deph-stress_low_disp-ar1_stress_bayes_matched` at N=5120. It had finished 29 reference cells, at 20–37 s each. It was stopped by hand and kept as is, and is superseded by study_v2. No cell was dropped or selected.
+- [`study_v2`](results/cutoff_convergence_replay/20261203/study_v2/result.json): **complete**. 56 cells × 3 cutoffs, unchanged protocol and seeds, 8,580 s, peak RSS 6.4 GB. [Per-cell decisions](results/cutoff_convergence_replay/20261203/study_v2/decisions.json), [observations](results/cutoff_convergence_replay/20261203/study_v2/observations.json). Raw npz arrays are kept locally and not committed (.gitignore).
+
+**Registered primary outcome (N6144 − N5120):**
+
+| Status | Cells |
+| --- | --- |
+| Equivalent | 6 |
+| Support violation | 50 |
+| Gate failure | 0 |
+
+**Secondary (N4096 − N5120, descriptive only):** 25 equivalent, 30 support violations, 1 gate failure (`loss-off_deph-stress_low_disp-ar1_stress_bayes_matched` at N4096; its N6144 comparison passes its gates and is equivalent).
+
+**What drives the support violations (post hoc reading, not a registered result):**
+- Mean fidelity differences are tiny. N6144 − N5120: largest |mean difference| 7.6e-8, and every simultaneous interval endpoint is within 3.9e-7 of zero. N4096 − N5120: largest 1.1e-5. The ±0.01 margin is never approached.
+- The flags come from the mean-weight test. Mean weights are 1 minus order 1e-12, but the standard error is order 1e-13 to 1e-12, so |z| reaches 25 (N6144) and 37 (N4096), against a critical value of 4.12. Effective sample size stays at the full 384.
+- The registered test compares against exactly 1 with no practical tolerance, so it detects deviations at the level of truncation or rounding. This is a design gap in the protocol. It is not evidence of truncation bias in fidelity.
+
+**Consequence:** The protocol says no result is tuned, rerun or dropped, and that an inconclusive outcome needs a new registered plan. P1 of the hardware-grid protocol (every cell with loss ≤ .0163 and dephasing ≤ .001 equivalent) is therefore **not met as registered**. Any use of N=5120 for the grid needs a dated amendment, written after this result and labelled as such, or a new registered plan. Pending the user's decision.
+
+**Checks executed:** decision counts above were recomputed directly from `decisions.json`. No tests were rerun for this entry.
+
+### 2026-12-04 — Hardware-anchored decoder grid: complete, under two post-result amendments
+
+**Question / purpose / status:** Do the Bayes or LSTM decoders beat nearest lattice at hardware-anchored noise, and how do the anchors and sweeps compare? Status: **completed** under the [cutoff weight amendment](docs/cutoff_weight_amendment_2026-12-04.md) and the [decay-estimator amendment](docs/decay_estimator_amendment_2026-12-04.md), with `sivak_stark` (flip p = 2.77e-3) added under P2. [Preconditions](results/hardware_grid/20261204/preconditions.json).
+
+**Run** [`results/hardware_grid/20261204/v1`](results/hardware_grid/20261204/v1/report.md): 23 conditions × 4 decoders = 92 cells, 64 per cardinal state, 24 cycles, cutoff 5120, 2 workers with the zero-displacement fast path; 3,625 s, peak RSS 4.8 GB. 92/92 complete, 0 failed runs, 0 gate failures. γ is read at cycle 4. Holm used the actual family of 69 (66 registered plus 3 for `sivak_stark`), which is slightly more conservative than 66.
+
+**Registered comparisons (Δγ̄ vs nearest, Holm, 69 tests): 21 rejections, all "worse".**
+- Bayes matched: no detected difference in 23/23 conditions.
+- Bayes mismatched: worse in 2 (sweep_loss_0.03, sweep_dephasing_0.0001), no detected difference in 21.
+- LSTM 256×3: worse in 19/23; no detected difference at brock, sweep_loss_0.05, sweep_dephasing_0.03 and sweep_disp_white.
+- No decoder is better than nearest anywhere.
+
+**Descriptive (no decision):**
+- Model γ̄ at the Sivak anchor over hardware Γ: 18.0 (nearest), 18.4 (Bayes matched), 21.0 (Bayes mismatched), 32.4 (LSTM).
+- Jump-channel share at `sivak` (γ̄(sivak) − γ̄(sivak_nojump)): 1.3e-3 nearest, 2.5e-3 Bayes matched, 6.5e-3 Bayes mismatched, −0.8e-3 LSTM, all small next to γ̄ ≈ 0.1.
+- γ̄ falls most with dephasing: 8e-3 to 1.6e-2 at dephasing 1e-4, 0.5 at 3e-2. The `future` anchor gives 0.02–0.024 for nearest and the Bayes decoders.
+
+**Reading:** In this effective model, at these anchors, the decoders do not improve on nearest lattice and the frozen LSTM is worse. All rates carry the labels "cutoff validated under the 4 December post-result weight amendment" and "decay at cycle 4 under the 4 December estimator amendment; the model decays 13–36× faster than the hardware at the Sivak anchor". These are model comparisons, not hardware predictions.
+
+**Next step:** diagnose the 13–36× gap at the Sivak anchor before treating any rate as hardware-like.
+
+### 2026-12-04 — Sivak-anchor gap diagnosed: dephasing amplified by unbounded photon-number growth
+
+**Question / status:** Why does model decay at the Sivak anchor run at 17× the hardware rate? Status: **exploratory, completed**. [Write-up](docs/sivak_gap_diagnosis_2026-12-04.md), [data](results/sivak_gap_ablation/20261204/v1/ablation.json), script `experiments/sivak_gap_ablation.py`.
+
+**Run:** 19 ablation cells of the `sivak` anchor (nearest lattice, cutoff 5120, 64 per state, 8 cycles, grid seed).
+
+**Result:**
+- Removing dephasing lowers γ(c4) from 0.094 to 0.018. Removing loss, jumps or timing each changes γ by less than 10%.
+- n̄ grows from 5 to about 36 (cycle 4) and about 65 (cycle 8) in every valid cell, so dephasing at hardware rate acts on 7–13× the hardware photon number.
+- Passive cooling (η 0.98–0.80) raises γ monotonically.
+- With σm = 0.01 L the energy diverges past the cutoff, so those cells are invalid.
+- With no cavity noise the floor is still 1.5–2.2× hardware.
+
+**Reading:** The model lacks finite-energy envelope stabilization. The gap is a missing mechanism, not a parameter error.
+
+**Next step:** Add and register an envelope-preserving correction step, then re-run this ablation and the anchors.
 
 ### YYYY-MM-DD — Descriptive work item
 

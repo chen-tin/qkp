@@ -1,0 +1,55 @@
+{
+  "models": [
+    {
+      "sigma_q": 0.24814353912677226,
+      "sigma_m": 0.0886226925452758,
+      "rho": 0.3
+    },
+    {
+      "sigma_q": 0.24814353912677226,
+      "sigma_m": 0.0886226925452758,
+      "rho": 0.9
+    },
+    {
+      "sigma_q": 0.3544907701811032,
+      "sigma_m": 0.0886226925452758,
+      "rho": 0.3
+    },
+    {
+      "sigma_q": 0.3544907701811032,
+      "sigma_m": 0.0886226925452758,
+      "rho": 0.9
+    },
+    {
+      "sigma_q": 0.4962870782535445,
+      "sigma_m": 0.0886226925452758,
+      "rho": 0.3
+    },
+    {
+      "sigma_q": 0.4962870782535445,
+      "sigma_m": 0.0886226925452758,
+      "rho": 0.9
+    }
+  ],
+  "training_diagnostics": {
+    "n_x": 64,
+    "block": 32,
+    "device": "cpu",
+    "numerical_resets": 0,
+    "physical_experts": "independent full-history wrapped Gaussian grid filters",
+    "transition_approximation": "fixed expert states; aggregate regime weights only",
+    "grid_convergence": "not certified by cache extraction"
+  },
+  "validation_diagnostics": {
+    "n_x": 64,
+    "block": 32,
+    "device": "cpu",
+    "numerical_resets": 0,
+    "physical_experts": "independent full-history wrapped Gaussian grid filters",
+    "transition_approximation": "fixed expert states; aggregate regime weights only",
+    "grid_convergence": "not certified by cache extraction"
+  },
+  "extraction_s": 3.210145416960586,
+  "validation_extraction_s": 2.6916420420166105,
+  "training_episodes": 512
+}

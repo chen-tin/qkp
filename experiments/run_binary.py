@@ -159,7 +159,8 @@ def analyze():
             d, se = paired_pl(rec, ref, h)
             rows.append(dict(point=pt["id"], decoder=name, eps=eps, eps_rounds_used=used,
                              horizon=h, pl_h=float(rec[:, h - 1].mean()),
-                             diff_vs_binary_bayes=d, diff_se=se, **{k: pt[k] for k in pt if k != "id"}))
+                             diff_vs_binary_bayes=d, diff_se=se, trials=int(rec.shape[0]),
+                             rounds=int(rec.shape[1]), **{k: pt[k] for k in pt if k != "id"}))
     if rows:
         save_json(out_dir() / "E14_summary.json", dict(exp="E14", code=BINARY_CODE_HASH), rows)
     log(f"E14 analysis: {len(rows)} rows")

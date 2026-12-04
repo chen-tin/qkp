@@ -1,0 +1,1226 @@
+{
+  "rows": [
+    {
+      "key": "coherent_q_ideal_Nd24_Na32",
+      "case": {
+        "state": "coherent",
+        "axis": "q",
+        "noise": false
+      },
+      "cutoffs": [
+        24,
+        32
+      ],
+      "trajectories": 1,
+      "direct_native_trajectories": 1,
+      "batched_same_operator_trajectories": 0,
+      "physical_parameters": {
+        "cycle_time": 1.0,
+        "gate_duration": 0.2,
+        "feedback_delay": 0.0,
+        "loss_rate": 0.0,
+        "dephasing_rate": 0.0,
+        "detector_efficiency": 1.0,
+        "detector_std": 0.0,
+        "coupling": 1.0,
+        "feedback_gain": 1.0,
+        "control_rotation": 0.0,
+        "cooling_transmissivity": 1.0,
+        "displacement_provenance": "independent",
+        "gate_backend": "qutip",
+        "gate_ancilla_cutoff": 32,
+        "ancilla_loss_rate": 0.0,
+        "ancilla_dephasing_rate": 0.0,
+        "homodyne_radius": 10.0,
+        "homodyne_dy": 0.025,
+        "max_joint_dimension": 1600,
+        "max_gate_scratch_mb": 512.0,
+        "idle_time": 0.6,
+        "detector_variance": 0.0,
+        "duration_model": "explicit_coupled_Lindblad_trajectory",
+        "cooling_model": "explicit_passive_loss_not_GKP_stabilization"
+      },
+      "reference_purity": 0.9999999998065946,
+      "trace_distance": 3.6655829207315836e-08,
+      "frobenius_distance": 2.868055467042529e-08,
+      "frobenius_99pct_markov_upper_bound": 0.00014007027101580814,
+      "observables": [
+        "q_data",
+        "p_data",
+        "q_ancilla",
+        "p_ancilla",
+        "n_data",
+        "n_ancilla"
+      ],
+      "empirical_means": [
+        0.4949747468256945,
+        0.2828424877147326,
+        0.49497474383135937,
+        -1.0408340855860843e-17,
+        0.3068274172041306,
+        0.5095484621950237
+      ],
+      "reference_means": [
+        0.4949747468305835,
+        0.2828424877039489,
+        0.49497474462963875,
+        8.538092108323347e-18,
+        0.3068274172535529,
+        0.509548462216981
+      ],
+      "mean_mc_se": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_ci95": [
+        [
+          0.4949747468256945,
+          0.4949747468256945
+        ],
+        [
+          0.2828424877147326,
+          0.2828424877147326
+        ],
+        [
+          0.49497474383135937,
+          0.49497474383135937
+        ],
+        [
+          -1.0408340855860843e-17,
+          -1.0408340855860843e-17
+        ],
+        [
+          0.3068274172041306,
+          0.3068274172041306
+        ],
+        [
+          0.5095484621950237,
+          0.5095484621950237
+        ]
+      ],
+      "analytic_first_moments": [
+        0.49497474683058307,
+        0.2828427124746191,
+        0.49497474683058307,
+        -1.964109602226328e-36
+      ],
+      "analytic_max_difference": 2.247706702429575e-07,
+      "endpoint_data_boundary": 9.663912161821314e-08,
+      "endpoint_ancilla_boundary": 1.5371289096581535e-09,
+      "ode_refinement_frobenius": 3.089024287618961e-08,
+      "outcome_mass": 0.9999999999999993,
+      "outcome_total_variation": 3.937871493631412e-09,
+      "fixed_outcome_conditionals": [
+        {
+          "outcome": -0.5,
+          "reference_density": 0.2300600185912997,
+          "empirical_density": 0.23006002020110894,
+          "trace_distance": 1.2654232838877155e-08,
+          "q_mean_empirical": 0.13005739137189162,
+          "q_mean_reference": 0.13005734716135087,
+          "q_mean_bootstrap_ci95": [
+            0.13005739137189162,
+            0.13005739137189162
+          ]
+        },
+        {
+          "outcome": 0.0,
+          "reference_density": 0.30540517057760846,
+          "empirical_density": 0.3054051700217116,
+          "trace_distance": 9.987787860462805e-09,
+          "q_mean_empirical": 0.2994657052085323,
+          "q_mean_reference": 0.2994657177827871,
+          "q_mean_bootstrap_ci95": [
+            0.2994657052085323,
+            0.2994657052085323
+          ]
+        },
+        {
+          "outcome": 0.5,
+          "reference_density": 0.3368740442002807,
+          "empirical_density": 0.3368740417737951,
+          "trace_distance": 1.801297621867371e-08,
+          "q_mean_empirical": 0.4970149850327193,
+          "q_mean_reference": 0.4970150252018171,
+          "q_mean_bootstrap_ci95": [
+            0.4970149850327193,
+            0.4970149850327193
+          ]
+        }
+      ],
+      "native_batch_infidelities": [],
+      "gates": {
+        "trajectory_norm": true,
+        "reference_trace": true,
+        "reference_positive": true,
+        "endpoint_boundary": true,
+        "ode_refinement": true,
+        "homodyne_mass": true,
+        "trajectory_density_conservative_mc_bound": true,
+        "linear_means": true,
+        "analytic_first_moments": true,
+        "native_batch_same_seed": true
+      },
+      "all_job_gates_pass": true,
+      "raw_path": "raw/coherent_q_ideal_Nd24_Na32.npz"
+    },
+    {
+      "key": "coherent_q_noisy_Nd24_Na32",
+      "case": {
+        "state": "coherent",
+        "axis": "q",
+        "noise": true
+      },
+      "cutoffs": [
+        24,
+        32
+      ],
+      "trajectories": 1024,
+      "direct_native_trajectories": 64,
+      "batched_same_operator_trajectories": 960,
+      "physical_parameters": {
+        "cycle_time": 1.0,
+        "gate_duration": 0.2,
+        "feedback_delay": 0.0,
+        "loss_rate": 0.1,
+        "dephasing_rate": 0.03,
+        "detector_efficiency": 1.0,
+        "detector_std": 0.0,
+        "coupling": 1.0,
+        "feedback_gain": 1.0,
+        "control_rotation": 0.0,
+        "cooling_transmissivity": 1.0,
+        "displacement_provenance": "independent",
+        "gate_backend": "qutip",
+        "gate_ancilla_cutoff": 32,
+        "ancilla_loss_rate": 0.0,
+        "ancilla_dephasing_rate": 0.0,
+        "homodyne_radius": 10.0,
+        "homodyne_dy": 0.025,
+        "max_joint_dimension": 1600,
+        "max_gate_scratch_mb": 512.0,
+        "idle_time": 0.6,
+        "detector_variance": 0.0,
+        "duration_model": "explicit_coupled_Lindblad_trajectory",
+        "cooling_model": "explicit_passive_loss_not_GKP_stabilization"
+      },
+      "reference_purity": 0.9952894473235274,
+      "trace_distance": 0.0009797144502299575,
+      "frobenius_distance": 0.0011782267635932944,
+      "frobenius_99pct_markov_upper_bound": 0.021448958173489973,
+      "observables": [
+        "q_data",
+        "p_data",
+        "q_ancilla",
+        "p_ancilla",
+        "n_data",
+        "n_ancilla"
+      ],
+      "empirical_means": [
+        0.4882519788048781,
+        0.2788624089632847,
+        0.49108874765625044,
+        0.0001235595777794231,
+        0.30111332823637477,
+        0.5060939509150103
+      ],
+      "reference_means": [
+        0.48858171983215243,
+        0.27918936077865225,
+        0.49177130462607066,
+        7.914675859144182e-18,
+        0.30203203081048696,
+        0.5069957154456105
+      ],
+      "mean_mc_se": [
+        0.00027159607680635276,
+        0.0008251741626048508,
+        0.0013997884478916085,
+        0.0005866446825420929,
+        0.002688620041920931,
+        0.002324905079892145
+      ],
+      "mean_ci95": [
+        [
+          0.48771965049433763,
+          0.48878430711541854
+        ],
+        [
+          0.2772450676045792,
+          0.2804797503219902
+        ],
+        [
+          0.4883451622983829,
+          0.493832333014118
+        ],
+        [
+          -0.001026264000003079,
+          0.0012733831555619252
+        ],
+        [
+          0.29584363295420973,
+          0.3063830235185398
+        ],
+        [
+          0.5015371369584217,
+          0.5106507648715989
+        ]
+      ],
+      "analytic_first_moments": [
+        0.48858171983215193,
+        0.2791895541898013,
+        0.4917713075716266,
+        -1.964109602226328e-36
+      ],
+      "analytic_max_difference": 1.9341114904092294e-07,
+      "endpoint_data_boundary": 8.504261486725447e-08,
+      "endpoint_ancilla_boundary": 1.3706226411979624e-09,
+      "ode_refinement_frobenius": 2.520726496878722e-08,
+      "outcome_mass": 1.0000000000000009,
+      "outcome_total_variation": 0.00025829384681569123,
+      "fixed_outcome_conditionals": [
+        {
+          "outcome": -0.5,
+          "reference_density": 0.23062266163996017,
+          "empirical_density": 0.23071923973621694,
+          "trace_distance": 0.0005298062526093558,
+          "q_mean_empirical": 0.12626529184498944,
+          "q_mean_reference": 0.12611365600291996,
+          "q_mean_bootstrap_ci95": [
+            0.1254784172498755,
+            0.12685547409014117
+          ]
+        },
+        {
+          "outcome": 0.0,
+          "reference_density": 0.3059612922864987,
+          "empirical_density": 0.30610284597942106,
+          "trace_distance": 0.0005717146678912931,
+          "q_mean_empirical": 0.2950300072379048,
+          "q_mean_reference": 0.29495643472812944,
+          "q_mean_bootstrap_ci95": [
+            0.29399251849946045,
+            0.2959389104424954
+          ]
+        },
+        {
+          "outcome": 0.5,
+          "reference_density": 0.3371214739350113,
+          "empirical_density": 0.3372632808902916,
+          "trace_distance": 0.0005815751283419074,
+          "q_mean_empirical": 0.4919108979084232,
+          "q_mean_reference": 0.4919107172997805,
+          "q_mean_bootstrap_ci95": [
+            0.49073771695894813,
+            0.4928504344277763
+          ]
+        }
+      ],
+      "native_batch_infidelities": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gates": {
+        "trajectory_norm": true,
+        "reference_trace": true,
+        "reference_positive": true,
+        "endpoint_boundary": true,
+        "ode_refinement": true,
+        "homodyne_mass": true,
+        "trajectory_density_conservative_mc_bound": true,
+        "linear_means": true,
+        "analytic_first_moments": true,
+        "native_batch_same_seed": true
+      },
+      "all_job_gates_pass": true,
+      "raw_path": "raw/coherent_q_noisy_Nd24_Na32.npz"
+    },
+    {
+      "key": "coherent_p_noisy_Nd24_Na32",
+      "case": {
+        "state": "coherent",
+        "axis": "p",
+        "noise": true
+      },
+      "cutoffs": [
+        24,
+        32
+      ],
+      "trajectories": 1024,
+      "direct_native_trajectories": 64,
+      "batched_same_operator_trajectories": 960,
+      "physical_parameters": {
+        "cycle_time": 1.0,
+        "gate_duration": 0.2,
+        "feedback_delay": 0.0,
+        "loss_rate": 0.1,
+        "dephasing_rate": 0.03,
+        "detector_efficiency": 1.0,
+        "detector_std": 0.0,
+        "coupling": 1.0,
+        "feedback_gain": 1.0,
+        "control_rotation": 0.0,
+        "cooling_transmissivity": 1.0,
+        "displacement_provenance": "independent",
+        "gate_backend": "qutip",
+        "gate_ancilla_cutoff": 32,
+        "ancilla_loss_rate": 0.0,
+        "ancilla_dephasing_rate": 0.0,
+        "homodyne_radius": 10.0,
+        "homodyne_dy": 0.025,
+        "max_joint_dimension": 1600,
+        "max_gate_scratch_mb": 512.0,
+        "idle_time": 0.6,
+        "detector_variance": 0.0,
+        "duration_model": "explicit_coupled_Lindblad_trajectory",
+        "cooling_model": "explicit_passive_loss_not_GKP_stabilization"
+      },
+      "reference_purity": 0.9951169679419861,
+      "trace_distance": 0.002344202854813849,
+      "frobenius_distance": 0.002953430014608153,
+      "frobenius_99pct_markov_upper_bound": 0.02183809228389664,
+      "observables": [
+        "q_data",
+        "p_data",
+        "q_ancilla",
+        "p_ancilla",
+        "n_data",
+        "n_ancilla"
+      ],
+      "empirical_means": [
+        0.4866171256306833,
+        0.279007906536951,
+        0.001607479500078558,
+        0.27930786685408815,
+        0.2993384415386747,
+        0.4232725468537034
+      ],
+      "reference_means": [
+        0.4885811413453029,
+        0.27918955418980096,
+        4.8734887653223424e-17,
+        0.28101217628708386,
+        0.3020319619919529,
+        0.42572222744452654
+      ],
+      "mean_mc_se": [
+        0.0011713662821946685,
+        0.0001575189415739702,
+        0.0006850580996391021,
+        0.0004222516117863217,
+        0.0026593465468296574,
+        0.0013941959272228135
+      ],
+      "mean_ci95": [
+        [
+          0.4843212477175818,
+          0.48891300354378486
+        ],
+        [
+          0.27869916941146605,
+          0.27931664366243597
+        ],
+        [
+          0.0002647656247859178,
+          0.002950193375371198
+        ],
+        [
+          0.27848025369498697,
+          0.28013548001318933
+        ],
+        [
+          0.2941261223068886,
+          0.30455076077046084
+        ],
+        [
+          0.4205399228363467,
+          0.4260051708710601
+        ]
+      ],
+      "analytic_first_moments": [
+        0.48858171983215193,
+        0.2791895541898013,
+        1.964109602226328e-36,
+        0.2810121757552154
+      ],
+      "analytic_max_difference": 5.784868490343875e-07,
+      "endpoint_data_boundary": 2.109473669443583e-07,
+      "endpoint_ancilla_boundary": 1.5554097230932569e-09,
+      "ode_refinement_frobenius": 3.036430551670438e-08,
+      "outcome_mass": 1.0000000000000002,
+      "outcome_total_variation": 0.0006181658834859457,
+      "fixed_outcome_conditionals": [
+        {
+          "outcome": -0.5,
+          "reference_density": 0.26520086382030666,
+          "empirical_density": 0.26555115184329176,
+          "trace_distance": 0.001319084503447857,
+          "q_mean_empirical": 0.4870753630210719,
+          "q_mean_reference": 0.48892560707149607,
+          "q_mean_bootstrap_ci95": [
+            0.48606883410783713,
+            0.4890649345331531
+          ]
+        },
+        {
+          "outcome": 0.0,
+          "reference_density": 0.3264858606142579,
+          "empirical_density": 0.3267990303500104,
+          "trace_distance": 0.0015230257746957827,
+          "q_mean_empirical": 0.48654731355033487,
+          "q_mean_reference": 0.4887316669725956,
+          "q_mean_bootstrap_ci95": [
+            0.48528615033142064,
+            0.4890994984155891
+          ]
+        },
+        {
+          "outcome": 0.5,
+          "reference_density": 0.33059750188871506,
+          "empirical_density": 0.33071457802120063,
+          "trace_distance": 0.0016113868061777203,
+          "q_mean_empirical": 0.48628619612328977,
+          "q_mean_reference": 0.48856220808515,
+          "q_mean_bootstrap_ci95": [
+            0.48489475671479665,
+            0.4890375081916026
+          ]
+        }
+      ],
+      "native_batch_infidelities": [
+        3.9968028886505635e-15,
+        3.9968028886505635e-15,
+        3.9968028886505635e-15,
+        3.9968028886505635e-15,
+        3.9968028886505635e-15,
+        3.9968028886505635e-15,
+        3.9968028886505635e-15,
+        3.9968028886505635e-15
+      ],
+      "gates": {
+        "trajectory_norm": true,
+        "reference_trace": true,
+        "reference_positive": false,
+        "endpoint_boundary": true,
+        "ode_refinement": true,
+        "homodyne_mass": true,
+        "trajectory_density_conservative_mc_bound": true,
+        "linear_means": true,
+        "analytic_first_moments": true,
+        "native_batch_same_seed": true
+      },
+      "all_job_gates_pass": false,
+      "raw_path": "raw/coherent_p_noisy_Nd24_Na32.npz"
+    },
+    {
+      "key": "superposition_q_noisy_Nd24_Na32",
+      "case": {
+        "state": "superposition",
+        "axis": "q",
+        "noise": true
+      },
+      "cutoffs": [
+        24,
+        32
+      ],
+      "trajectories": 1024,
+      "direct_native_trajectories": 64,
+      "batched_same_operator_trajectories": 960,
+      "physical_parameters": {
+        "cycle_time": 1.0,
+        "gate_duration": 0.2,
+        "feedback_delay": 0.0,
+        "loss_rate": 0.1,
+        "dephasing_rate": 0.03,
+        "detector_efficiency": 1.0,
+        "detector_std": 0.0,
+        "coupling": 1.0,
+        "feedback_gain": 1.0,
+        "control_rotation": 0.0,
+        "cooling_transmissivity": 1.0,
+        "displacement_provenance": "independent",
+        "gate_backend": "qutip",
+        "gate_ancilla_cutoff": 32,
+        "ancilla_loss_rate": 0.0,
+        "ancilla_dephasing_rate": 0.0,
+        "homodyne_radius": 10.0,
+        "homodyne_dy": 0.025,
+        "max_joint_dimension": 1600,
+        "max_gate_scratch_mb": 512.0,
+        "idle_time": 0.6,
+        "detector_variance": 0.0,
+        "duration_model": "explicit_coupled_Lindblad_trajectory",
+        "cooling_model": "explicit_passive_loss_not_GKP_stabilization"
+      },
+      "reference_purity": 0.9676208566633102,
+      "trace_distance": 0.002502136690761502,
+      "frobenius_distance": 0.0030201193942062422,
+      "frobenius_99pct_markov_upper_bound": 0.056232892342989955,
+      "observables": [
+        "q_data",
+        "p_data",
+        "q_ancilla",
+        "p_ancilla",
+        "n_data",
+        "n_ancilla"
+      ],
+      "empirical_means": [
+        -6.026029479353825e-35,
+        3.5062598704659903e-35,
+        -4.0576197861853954e-19,
+        -6.008375575438879e-35,
+        0.6628215629350488,
+        0.647414626139919
+      ],
+      "reference_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.661677903102017,
+        0.6478094535448755
+      ],
+      "mean_mc_se": [
+        1.1751775140129842e-36,
+        1.4289008883380526e-36,
+        8.541261670958454e-22,
+        1.52943781768825e-36,
+        0.006504285280620214,
+        0.003436364145709438
+      ],
+      "mean_ci95": [
+        [
+          -6.25636427210037e-35,
+          -5.795694686607279e-35
+        ],
+        [
+          3.226195296351732e-35,
+          3.7863244445802484e-35
+        ],
+        [
+          -4.074360659060474e-19,
+          -4.0408789133103166e-19
+        ],
+        [
+          -6.308145387705776e-35,
+          -5.708605763171983e-35
+        ],
+        [
+          0.6500731637850332,
+          0.6755699620850644
+        ],
+        [
+          0.6406793524143285,
+          0.6541498998655094
+        ]
+      ],
+      "analytic_first_moments": [
+        0.0,
+        0.0,
+        -4.0517929259695193e-19,
+        0.0
+      ],
+      "analytic_max_difference": 4.0517929259695193e-19,
+      "endpoint_data_boundary": 1.0592878314053385e-06,
+      "endpoint_ancilla_boundary": 1.0028527054208965e-08,
+      "ode_refinement_frobenius": 3.311779699032455e-08,
+      "outcome_mass": 0.9999999999999991,
+      "outcome_total_variation": 0.00022401875157328433,
+      "fixed_outcome_conditionals": [
+        {
+          "outcome": -0.5,
+          "reference_density": 0.2674000274216448,
+          "empirical_density": 0.2675178596283783,
+          "trace_distance": 0.001594692994662787,
+          "q_mean_empirical": -0.24981310483356717,
+          "q_mean_reference": -0.24994013733518455,
+          "q_mean_bootstrap_ci95": [
+            -0.2509073776496127,
+            -0.24877367753887414
+          ]
+        },
+        {
+          "outcome": 0.0,
+          "reference_density": 0.2930110998452141,
+          "empirical_density": 0.2931736890147358,
+          "trace_distance": 0.0015199968217177973,
+          "q_mean_empirical": 1.3986693609954134e-19,
+          "q_mean_reference": 0.0,
+          "q_mean_bootstrap_ci95": [
+            1.3688669653361547e-19,
+            1.428019431019242e-19
+          ]
+        },
+        {
+          "outcome": 0.5,
+          "reference_density": 0.2674000274216448,
+          "empirical_density": 0.2675178596283783,
+          "trace_distance": 0.0015946929946627883,
+          "q_mean_empirical": 0.24981310483356717,
+          "q_mean_reference": 0.24994013733518455,
+          "q_mean_bootstrap_ci95": [
+            0.24889963410575947,
+            0.25079592401694334
+          ]
+        }
+      ],
+      "native_batch_infidelities": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gates": {
+        "trajectory_norm": true,
+        "reference_trace": true,
+        "reference_positive": false,
+        "endpoint_boundary": true,
+        "ode_refinement": true,
+        "homodyne_mass": true,
+        "trajectory_density_conservative_mc_bound": true,
+        "linear_means": true,
+        "analytic_first_moments": true,
+        "native_batch_same_seed": true
+      },
+      "all_job_gates_pass": false,
+      "raw_path": "raw/superposition_q_noisy_Nd24_Na32.npz"
+    },
+    {
+      "key": "superposition_p_noisy_Nd24_Na32",
+      "case": {
+        "state": "superposition",
+        "axis": "p",
+        "noise": true
+      },
+      "cutoffs": [
+        24,
+        32
+      ],
+      "trajectories": 1024,
+      "direct_native_trajectories": 64,
+      "batched_same_operator_trajectories": 960,
+      "physical_parameters": {
+        "cycle_time": 1.0,
+        "gate_duration": 0.2,
+        "feedback_delay": 0.0,
+        "loss_rate": 0.1,
+        "dephasing_rate": 0.03,
+        "detector_efficiency": 1.0,
+        "detector_std": 0.0,
+        "coupling": 1.0,
+        "feedback_gain": 1.0,
+        "control_rotation": 0.0,
+        "cooling_transmissivity": 1.0,
+        "displacement_provenance": "independent",
+        "gate_backend": "qutip",
+        "gate_ancilla_cutoff": 32,
+        "ancilla_loss_rate": 0.0,
+        "ancilla_dephasing_rate": 0.0,
+        "homodyne_radius": 10.0,
+        "homodyne_dy": 0.025,
+        "max_joint_dimension": 1600,
+        "max_gate_scratch_mb": 512.0,
+        "idle_time": 0.6,
+        "detector_variance": 0.0,
+        "duration_model": "explicit_coupled_Lindblad_trajectory",
+        "cooling_model": "explicit_passive_loss_not_GKP_stabilization"
+      },
+      "reference_purity": 0.9676208566633102,
+      "trace_distance": 0.008492901090549605,
+      "frobenius_distance": 0.010304344741635572,
+      "frobenius_99pct_markov_upper_bound": 0.056232892342989955,
+      "observables": [
+        "q_data",
+        "p_data",
+        "q_ancilla",
+        "p_ancilla",
+        "n_data",
+        "n_ancilla"
+      ],
+      "empirical_means": [
+        2.911479101796027e-35,
+        -7.840840975922394e-35,
+        -7.992259559637659e-35,
+        -4.062980226759327e-19,
+        0.6483328141133554,
+        0.6403235992296916
+      ],
+      "reference_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.661677903102017,
+        0.6478094535448755
+      ],
+      "mean_mc_se": [
+        9.849896506602714e-37,
+        8.956108622017367e-37,
+        1.0188295492725008e-36,
+        7.319860071429136e-22,
+        0.00306106693627861,
+        0.0021290560827678198
+      ],
+      "mean_ci95": [
+        [
+          2.7184211302666137e-35,
+          3.10453707332544e-35
+        ],
+        [
+          -8.016380704913935e-35,
+          -7.665301246930854e-35
+        ],
+        [
+          -8.191950151295069e-35,
+          -7.792568967980249e-35
+        ],
+        [
+          -4.077327152499328e-19,
+          -4.048633301019326e-19
+        ],
+        [
+          0.6423331229182493,
+          0.6543325053084615
+        ],
+        [
+          0.6361506493074667,
+          0.6444965491519166
+        ]
+      ],
+      "analytic_first_moments": [
+        0.0,
+        0.0,
+        0.0,
+        -4.0517929259695193e-19
+      ],
+      "analytic_max_difference": 4.0517929259695193e-19,
+      "endpoint_data_boundary": 1.0592878314053385e-06,
+      "endpoint_ancilla_boundary": 1.0028527054208965e-08,
+      "ode_refinement_frobenius": 3.311779699032455e-08,
+      "outcome_mass": 0.9999999999999991,
+      "outcome_total_variation": 0.0016404574375536419,
+      "fixed_outcome_conditionals": [
+        {
+          "outcome": -0.5,
+          "reference_density": 0.2674000274216448,
+          "empirical_density": 0.26823020124882846,
+          "trace_distance": 0.005781423757151726,
+          "q_mean_empirical": -0.27409036774661566,
+          "q_mean_reference": -0.2751318838111941,
+          "q_mean_bootstrap_ci95": [
+            -0.2751550041259888,
+            -0.2728433514397724
+          ]
+        },
+        {
+          "outcome": 0.0,
+          "reference_density": 0.2930110998452141,
+          "empirical_density": 0.2941059671315709,
+          "trace_distance": 0.005456914635629615,
+          "q_mean_empirical": 4.1044787755159215e-19,
+          "q_mean_reference": 0.0,
+          "q_mean_bootstrap_ci95": [
+            3.9829889608125224e-19,
+            4.2614148504536145e-19
+          ]
+        },
+        {
+          "outcome": 0.5,
+          "reference_density": 0.2674000274216448,
+          "empirical_density": 0.26823020124882846,
+          "trace_distance": 0.005781423757151726,
+          "q_mean_empirical": 0.27409036774661566,
+          "q_mean_reference": 0.2751318838111941,
+          "q_mean_bootstrap_ci95": [
+            0.2729937600862844,
+            0.27527199670399055
+          ]
+        }
+      ],
+      "native_batch_infidelities": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gates": {
+        "trajectory_norm": true,
+        "reference_trace": true,
+        "reference_positive": false,
+        "endpoint_boundary": true,
+        "ode_refinement": true,
+        "homodyne_mass": true,
+        "trajectory_density_conservative_mc_bound": true,
+        "linear_means": true,
+        "analytic_first_moments": true,
+        "native_batch_same_seed": true
+      },
+      "all_job_gates_pass": false,
+      "raw_path": "raw/superposition_p_noisy_Nd24_Na32.npz"
+    },
+    {
+      "key": "coherent_q_ideal_Nd32_Na40",
+      "case": {
+        "state": "coherent",
+        "axis": "q",
+        "noise": false
+      },
+      "cutoffs": [
+        32,
+        40
+      ],
+      "trajectories": 1,
+      "direct_native_trajectories": 1,
+      "batched_same_operator_trajectories": 0,
+      "physical_parameters": {
+        "cycle_time": 1.0,
+        "gate_duration": 0.2,
+        "feedback_delay": 0.0,
+        "loss_rate": 0.0,
+        "dephasing_rate": 0.0,
+        "detector_efficiency": 1.0,
+        "detector_std": 0.0,
+        "coupling": 1.0,
+        "feedback_gain": 1.0,
+        "control_rotation": 0.0,
+        "cooling_transmissivity": 1.0,
+        "displacement_provenance": "independent",
+        "gate_backend": "qutip",
+        "gate_ancilla_cutoff": 40,
+        "ancilla_loss_rate": 0.0,
+        "ancilla_dephasing_rate": 0.0,
+        "homodyne_radius": 10.0,
+        "homodyne_dy": 0.025,
+        "max_joint_dimension": 1600,
+        "max_gate_scratch_mb": 512.0,
+        "idle_time": 0.6,
+        "detector_variance": 0.0,
+        "duration_model": "explicit_coupled_Lindblad_trajectory",
+        "cooling_model": "explicit_passive_loss_not_GKP_stabilization"
+      },
+      "reference_purity": 0.9999999998301181,
+      "trace_distance": 6.869310621047644e-08,
+      "frobenius_distance": 4.9153421675216604e-08,
+      "frobenius_99pct_markov_upper_bound": 0.00013133874571133594,
+      "observables": [
+        "q_data",
+        "p_data",
+        "q_ancilla",
+        "p_ancilla",
+        "n_data",
+        "n_ancilla"
+      ],
+      "empirical_means": [
+        0.4949747468269623,
+        0.2828427121755922,
+        0.4949747468054424,
+        -9.71445146547012e-17,
+        0.3068274575330845,
+        0.5095484627651488
+      ],
+      "reference_means": [
+        0.4949747468305824,
+        0.28284271217669593,
+        0.49497474685806936,
+        8.107799371118163e-17,
+        0.30682745756466934,
+        0.5095484627027046
+      ],
+      "mean_mc_se": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_ci95": [
+        [
+          0.4949747468269623,
+          0.4949747468269623
+        ],
+        [
+          0.2828427121755922,
+          0.2828427121755922
+        ],
+        [
+          0.4949747468054424,
+          0.4949747468054424
+        ],
+        [
+          -9.71445146547012e-17,
+          -9.71445146547012e-17
+        ],
+        [
+          0.3068274575330845,
+          0.3068274575330845
+        ],
+        [
+          0.5095484627651488,
+          0.5095484627651488
+        ]
+      ],
+      "analytic_first_moments": [
+        0.494974746830583,
+        0.28284271247461923,
+        0.494974746830583,
+        2.3093426054090223e-36
+      ],
+      "analytic_max_difference": 2.979232971433987e-10,
+      "endpoint_data_boundary": 3.509465577632225e-10,
+      "endpoint_ancilla_boundary": 2.4278766639591777e-09,
+      "ode_refinement_frobenius": 5.146471514564455e-08,
+      "outcome_mass": 0.9999999999999972,
+      "outcome_total_variation": 9.309318599587687e-09,
+      "fixed_outcome_conditionals": [
+        {
+          "outcome": -0.5,
+          "reference_density": 0.23006003837479233,
+          "empirical_density": 0.2300600405922496,
+          "trace_distance": 1.9655408787344253e-08,
+          "q_mean_empirical": 0.13005781973829442,
+          "q_mean_reference": 0.13005774822716282,
+          "q_mean_bootstrap_ci95": [
+            0.13005781973829442,
+            0.13005781973829442
+          ]
+        },
+        {
+          "outcome": 0.0,
+          "reference_density": 0.3054052231606438,
+          "empirical_density": 0.305405216869174,
+          "trace_distance": 3.1805518778278025e-08,
+          "q_mean_empirical": 0.2994659579075379,
+          "q_mean_reference": 0.2994661002683896,
+          "q_mean_bootstrap_ci95": [
+            0.2994659579075379,
+            0.2994659579075379
+          ]
+        },
+        {
+          "outcome": 0.5,
+          "reference_density": 0.3368738458751378,
+          "empirical_density": 0.33687384865631387,
+          "trace_distance": 2.6663719052559645e-08,
+          "q_mean_empirical": 0.4970138988182042,
+          "q_mean_reference": 0.4970138474069958,
+          "q_mean_bootstrap_ci95": [
+            0.4970138988182042,
+            0.4970138988182042
+          ]
+        }
+      ],
+      "native_batch_infidelities": [],
+      "gates": {
+        "trajectory_norm": true,
+        "reference_trace": true,
+        "reference_positive": false,
+        "endpoint_boundary": true,
+        "ode_refinement": true,
+        "homodyne_mass": true,
+        "trajectory_density_conservative_mc_bound": true,
+        "linear_means": true,
+        "analytic_first_moments": true,
+        "native_batch_same_seed": true
+      },
+      "all_job_gates_pass": false,
+      "raw_path": "raw/coherent_q_ideal_Nd32_Na40.npz"
+    },
+    {
+      "key": "coherent_q_noisy_Nd32_Na40",
+      "case": {
+        "state": "coherent",
+        "axis": "q",
+        "noise": true
+      },
+      "cutoffs": [
+        32,
+        40
+      ],
+      "trajectories": 1024,
+      "direct_native_trajectories": 64,
+      "batched_same_operator_trajectories": 960,
+      "physical_parameters": {
+        "cycle_time": 1.0,
+        "gate_duration": 0.2,
+        "feedback_delay": 0.0,
+        "loss_rate": 0.1,
+        "dephasing_rate": 0.03,
+        "detector_efficiency": 1.0,
+        "detector_std": 0.0,
+        "coupling": 1.0,
+        "feedback_gain": 1.0,
+        "control_rotation": 0.0,
+        "cooling_transmissivity": 1.0,
+        "displacement_provenance": "independent",
+        "gate_backend": "qutip",
+        "gate_ancilla_cutoff": 40,
+        "ancilla_loss_rate": 0.0,
+        "ancilla_dephasing_rate": 0.0,
+        "homodyne_radius": 10.0,
+        "homodyne_dy": 0.025,
+        "max_joint_dimension": 1600,
+        "max_gate_scratch_mb": 512.0,
+        "idle_time": 0.6,
+        "detector_variance": 0.0,
+        "duration_model": "explicit_coupled_Lindblad_trajectory",
+        "cooling_model": "explicit_passive_loss_not_GKP_stabilization"
+      },
+      "reference_purity": 0.9952894471290865,
+      "trace_distance": 0.0016892726862772337,
+      "frobenius_distance": 0.0018784468655491115,
+      "frobenius_99pct_markov_upper_bound": 0.02144895861615145,
+      "observables": [
+        "q_data",
+        "p_data",
+        "q_ancilla",
+        "p_ancilla",
+        "n_data",
+        "n_ancilla"
+      ],
+      "empirical_means": [
+        0.4885467870301541,
+        0.28012103183773374,
+        0.49359054823165227,
+        -0.000842642357576615,
+        0.3042614521133349,
+        0.5099424747059417
+      ],
+      "reference_means": [
+        0.4885817198321513,
+        0.2791895539480791,
+        0.491771307786707,
+        2.9774902161883166e-17,
+        0.3020320655644045,
+        0.5069957160664794
+      ],
+      "mean_mc_se": [
+        0.0004043205959284987,
+        0.0011476619344885652,
+        0.0019448255756242688,
+        0.0008010471703825017,
+        0.003643375875520314,
+        0.003240727445658648
+      ],
+      "mean_ci95": [
+        [
+          0.4877543186621342,
+          0.48933925539817397
+        ],
+        [
+          0.2778716144461362,
+          0.2823704492293313
+        ],
+        [
+          0.4897786901034287,
+          0.4974024063598758
+        ],
+        [
+          -0.0024126948115263183,
+          0.0007274100963730883
+        ],
+        [
+          0.2971204353973151,
+          0.3114024688293547
+        ],
+        [
+          0.5035906489124508,
+          0.5162943004994326
+        ]
+      ],
+      "analytic_first_moments": [
+        0.4885817198321519,
+        0.2791895541898014,
+        0.49177130757162657,
+        2.3093426054090223e-36
+      ],
+      "analytic_max_difference": 2.4172230883579005e-10,
+      "endpoint_data_boundary": 2.890217068485198e-10,
+      "endpoint_ancilla_boundary": -1.950912991601329e-09,
+      "ode_refinement_frobenius": 4.282027866210031e-08,
+      "outcome_mass": 1.0000000000000022,
+      "outcome_total_variation": 0.000623630270721328,
+      "fixed_outcome_conditionals": [
+        {
+          "outcome": -0.5,
+          "reference_density": 0.23062268176682754,
+          "empirical_density": 0.2302620074357579,
+          "trace_distance": 0.0005799138899856276,
+          "q_mean_empirical": 0.1257165442105787,
+          "q_mean_reference": 0.1261140405705427,
+          "q_mean_bootstrap_ci95": [
+            0.12483819027151659,
+            0.12659155227183713
+          ]
+        },
+        {
+          "outcome": 0.0,
+          "reference_density": 0.30596133695589417,
+          "empirical_density": 0.30568151627962326,
+          "trace_distance": 0.0008584727829931882,
+          "q_mean_empirical": 0.2942050174822668,
+          "q_mean_reference": 0.29495657271553194,
+          "q_mean_bootstrap_ci95": [
+            0.292827545812326,
+            0.295420705277763
+          ]
+        },
+        {
+          "outcome": 0.5,
+          "reference_density": 0.3371212863150502,
+          "empirical_density": 0.3370823067920885,
+          "trace_distance": 0.0011545106600738,
+          "q_mean_empirical": 0.4910046086776506,
+          "q_mean_reference": 0.49190976244807244,
+          "q_mean_bootstrap_ci95": [
+            0.4895254833479069,
+            0.4923023791271973
+          ]
+        }
+      ],
+      "native_batch_infidelities": [
+        1.3322676295501878e-15,
+        1.3322676295501878e-15,
+        1.3322676295501878e-15,
+        1.3322676295501878e-15,
+        1.3322676295501878e-15,
+        1.3322676295501878e-15,
+        1.3322676295501878e-15,
+        1.3322676295501878e-15
+      ],
+      "gates": {
+        "trajectory_norm": true,
+        "reference_trace": true,
+        "reference_positive": false,
+        "endpoint_boundary": true,
+        "ode_refinement": true,
+        "homodyne_mass": true,
+        "trajectory_density_conservative_mc_bound": true,
+        "linear_means": true,
+        "analytic_first_moments": true,
+        "native_batch_same_seed": true
+      },
+      "all_job_gates_pass": false,
+      "raw_path": "raw/coherent_q_noisy_Nd32_Na40.npz"
+    }
+  ],
+  "elapsed_s": 90.34868858300615
+}

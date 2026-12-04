@@ -1,0 +1,8 @@
+{
+  "status": "failed_preflight",
+  "run_id": "b2a0980b6a1e7094",
+  "created_at": "2026-11-28T12:18:32.904841+00:00",
+  "config_sha256": "584a101e02cd9dbeea394538e71aa7585544236593878ad21d5aff33aa7e589d",
+  "reason": "threadpoolctl declared in requirements.txt was missing; import failed before simulator/training startup",
+  "scientific_launches": 0
+}
