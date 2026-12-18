@@ -1,0 +1,75 @@
+2026-12-04T04:30:30.372364+00:00 run 4b8f3b9bc8a9e007: 8000 / 2000 trials x 50 rounds, threads=1
+2026-12-04T04:30:30.386761+00:00 NL                                       0.02 us/tr  mean_ler 0.14913  P_L50 0.2525
+2026-12-04T04:30:34.518769+00:00 Bayes (matched) n_x=64                  10.30 us/tr  mean_ler 0.00147  P_L50 0.0009
+2026-12-04T04:30:43.424528+00:00 Bayes (matched) n_x=96                  22.22 us/tr  mean_ler 0.00148  P_L50 0.0009
+2026-12-04T04:31:05.329567+00:00 Bayes (matched) n_x=128                 54.68 us/tr  mean_ler 0.00147  P_L50 0.0009
+2026-12-04T04:31:56.471390+00:00 Bayes (matched) n_x=192                127.40 us/tr  mean_ler 0.00147  P_L50 0.0009
+2026-12-04T04:33:07.130112+00:00 Bayes-broad                            176.34 us/tr  mean_ler 0.00194  P_L50 0.0014
+2026-12-04T04:33:32.133570+00:00 Bayes (switching)                       62.42 us/tr  mean_ler 0.00841  P_L50 0.0119
+2026-12-04T04:35:30.208597+00:00 Bayes (oracle)                         294.71 us/tr  mean_ler 0.00148  P_L50 0.0009
+2026-12-04T04:36:39.615684+00:00 Bayes-IMM                              689.23 us/tr  mean_ler 0.00350  P_L50 0.0030
+2026-12-04T04:37:09.610997+00:00 Bayes-window 50                        297.42 us/tr  mean_ler 0.00301  P_L50 0.0025
+2026-12-04T04:37:38.697362+00:00 Bayes-window 200                       289.23 us/tr  mean_ler 0.00301  P_L50 0.0025
+2026-12-04T04:37:40.048731+00:00 LSTM broad_s0                            3.30 us/tr  mean_ler 0.00569  P_L50 0.0069
+2026-12-04T04:37:41.345495+00:00 LSTM broad_s1                            3.17 us/tr  mean_ler 0.01793  P_L50 0.0284
+2026-12-04T04:37:42.650446+00:00 LSTM broad_s2                            3.19 us/tr  mean_ler 0.00923  P_L50 0.0110
+2026-12-04T04:37:43.942966+00:00 LSTM drift_s0                            3.20 us/tr  mean_ler 0.01128  P_L50 0.0105
+2026-12-04T04:37:45.203587+00:00 LSTM drift_s1                            3.12 us/tr  mean_ler 0.01307  P_L50 0.0129
+2026-12-04T04:37:46.487543+00:00 LSTM drift_s2                            3.18 us/tr  mean_ler 0.01152  P_L50 0.0116
+2026-12-04T04:37:47.789161+00:00 LSTM hw_s0                               3.21 us/tr  mean_ler 0.26536  P_L50 0.3719
+2026-12-04T04:37:49.073798+00:00 LSTM hw_s1                               3.17 us/tr  mean_ler 0.21635  P_L50 0.2974
+2026-12-04T04:37:50.344959+00:00 LSTM matched_rho0.5_s0                   3.14 us/tr  mean_ler 0.02833  P_L50 0.0516
+2026-12-04T04:37:51.609118+00:00 LSTM matched_sq0.26_s0                   3.13 us/tr  mean_ler 0.00196  P_L50 0.0018
+2026-12-04T04:37:52.879572+00:00 LSTM nominal_s0                          3.15 us/tr  mean_ler 0.00627  P_L50 0.0071
+2026-12-04T04:37:54.149061+00:00 LSTM nominal_s1                          3.14 us/tr  mean_ler 0.00571  P_L50 0.0071
+2026-12-04T04:37:55.415651+00:00 LSTM nominal_s2                          3.14 us/tr  mean_ler 0.00562  P_L50 0.0067
+2026-12-04T04:37:56.697535+00:00 LSTM switching_s0                        3.17 us/tr  mean_ler 0.04049  P_L50 0.0772
+2026-12-04T04:37:57.342480+00:00 LSTM sweep h128_l1_s0                    1.59 us/tr  mean_ler 0.01528  P_L50 0.0220
+2026-12-04T04:37:57.989175+00:00 LSTM sweep h128_l1_s1                    1.59 us/tr  mean_ler 0.01192  P_L50 0.0156
+2026-12-04T04:37:58.634026+00:00 LSTM sweep h128_l1_s2                    1.59 us/tr  mean_ler 0.01395  P_L50 0.0116
+2026-12-04T04:37:59.896207+00:00 LSTM sweep h128_l2_s0                    3.12 us/tr  mean_ler 0.00718  P_L50 0.0094
+2026-12-04T04:38:01.177058+00:00 LSTM sweep h128_l2_s1                    3.17 us/tr  mean_ler 0.00608  P_L50 0.0077
+2026-12-04T04:38:02.617833+00:00 LSTM sweep h128_l2_s2                    3.57 us/tr  mean_ler 0.01019  P_L50 0.0173
+2026-12-04T04:38:04.849590+00:00 LSTM sweep h128_l3_s0                    5.54 us/tr  mean_ler 0.00365  P_L50 0.0047
+2026-12-04T04:38:06.989880+00:00 LSTM sweep h128_l3_s1                    5.31 us/tr  mean_ler 0.00511  P_L50 0.0059
+2026-12-04T04:38:08.961366+00:00 LSTM sweep h128_l3_s2                    4.90 us/tr  mean_ler 0.00299  P_L50 0.0035
+2026-12-04T04:38:10.435661+00:00 LSTM sweep h256_l1_s0                    3.64 us/tr  mean_ler 0.00466  P_L50 0.0055
+2026-12-04T04:38:11.943173+00:00 LSTM sweep h256_l1_s1                    3.73 us/tr  mean_ler 0.00413  P_L50 0.0040
+2026-12-04T04:38:13.486716+00:00 LSTM sweep h256_l1_s2                    3.82 us/tr  mean_ler 0.00227  P_L50 0.0020
+2026-12-04T04:38:16.462710+00:00 LSTM sweep h256_l2_s0                    7.36 us/tr  mean_ler 0.00392  P_L50 0.0040
+2026-12-04T04:38:19.434115+00:00 LSTM sweep h256_l2_s1                    7.38 us/tr  mean_ler 0.00358  P_L50 0.0037
+2026-12-04T04:38:22.606730+00:00 LSTM sweep h256_l2_s2                    7.85 us/tr  mean_ler 0.00360  P_L50 0.0037
+2026-12-04T04:38:27.316065+00:00 LSTM sweep h256_l3_s0                   11.65 us/tr  mean_ler 0.00380  P_L50 0.0035
+2026-12-04T04:38:32.088645+00:00 LSTM sweep h256_l3_s1                   11.85 us/tr  mean_ler 0.00444  P_L50 0.0047
+2026-12-04T04:38:36.709718+00:00 LSTM sweep h256_l3_s2                   11.45 us/tr  mean_ler 0.00477  P_L50 0.0059
+2026-12-04T04:38:36.874880+00:00 LSTM sweep h32_l1_s0                     0.39 us/tr  mean_ler 0.04702  P_L50 0.0855
+2026-12-04T04:38:37.035984+00:00 LSTM sweep h32_l1_s1                     0.38 us/tr  mean_ler 0.03586  P_L50 0.0551
+2026-12-04T04:38:37.203044+00:00 LSTM sweep h32_l1_s2                     0.40 us/tr  mean_ler 0.04689  P_L50 0.0776
+2026-12-04T04:38:37.506089+00:00 LSTM sweep h32_l2_s0                     0.73 us/tr  mean_ler 0.03404  P_L50 0.0609
+2026-12-04T04:38:37.802448+00:00 LSTM sweep h32_l2_s1                     0.72 us/tr  mean_ler 0.01202  P_L50 0.0177
+2026-12-04T04:38:38.114015+00:00 LSTM sweep h32_l2_s2                     0.76 us/tr  mean_ler 0.01784  P_L50 0.0276
+2026-12-04T04:38:38.567910+00:00 LSTM sweep h32_l3_s0                     1.11 us/tr  mean_ler 0.03028  P_L50 0.0587
+2026-12-04T04:38:39.002380+00:00 LSTM sweep h32_l3_s1                     1.06 us/tr  mean_ler 0.00632  P_L50 0.0077
+2026-12-04T04:38:39.439142+00:00 LSTM sweep h32_l3_s2                     1.07 us/tr  mean_ler 0.01513  P_L50 0.0204
+2026-12-04T04:38:39.755300+00:00 LSTM sweep h64_l1_s0                     0.77 us/tr  mean_ler 0.02505  P_L50 0.0418
+2026-12-04T04:38:40.070413+00:00 LSTM sweep h64_l1_s1                     0.76 us/tr  mean_ler 0.02431  P_L50 0.0323
+2026-12-04T04:38:40.388905+00:00 LSTM sweep h64_l1_s2                     0.77 us/tr  mean_ler 0.02240  P_L50 0.0289
+2026-12-04T04:38:40.998712+00:00 LSTM sweep h64_l2_s0                     1.50 us/tr  mean_ler 0.00807  P_L50 0.0099
+2026-12-04T04:38:41.625600+00:00 LSTM sweep h64_l2_s1                     1.54 us/tr  mean_ler 0.00700  P_L50 0.0089
+2026-12-04T04:38:42.239365+00:00 LSTM sweep h64_l2_s2                     1.51 us/tr  mean_ler 0.00927  P_L50 0.0125
+2026-12-04T04:38:43.122911+00:00 LSTM sweep h64_l3_s0                     2.18 us/tr  mean_ler 0.00382  P_L50 0.0045
+2026-12-04T04:38:44.032800+00:00 LSTM sweep h64_l3_s1                     2.24 us/tr  mean_ler 0.00625  P_L50 0.0066
+2026-12-04T04:38:44.922404+00:00 LSTM sweep h64_l3_s2                     2.19 us/tr  mean_ler 0.00586  P_L50 0.0071
+2026-12-04T04:38:44.928155+00:00 statistical: regenerating adaptive training cache (frozen config, seed 0)
+2026-12-04T04:39:06.849881+00:00 logistic_parity                          0.36 us/tr  mean_ler 0.14700  P_L50 0.2416
+2026-12-04T04:39:06.997450+00:00 logistic_jump                            0.36 us/tr  mean_ler 0.05427  P_L50 0.0900
+2026-12-04T04:39:07.329145+00:00 learned_markov                          34.69 us/tr  mean_ler 0.00177  P_L50 0.0009
+2026-12-04T04:39:07.440975+00:00 discounted_likelihood                   34.14 us/tr  mean_ler 0.00180  P_L50 0.0009
+2026-12-04T04:39:07.538535+00:00 change_point                            34.10 us/tr  mean_ler 0.00187  P_L50 0.0011
+2026-12-04T04:39:07.563095+00:00 model_average                           33.92 us/tr  mean_ler 0.00187  P_L50 0.0011
+2026-12-04T04:39:08.089162+00:00 gaussian_sum                             5.25 us/tr  mean_ler 0.00233  P_L50 0.0020
+2026-12-04T04:39:09.251096+00:00 gaussian_sum_robust                     11.61 us/tr  mean_ler 0.00641  P_L50 0.0105
+2026-12-04T04:39:14.909650+00:00 particle                                56.57 us/tr  mean_ler 0.00544  P_L50 0.0060
+2026-12-04T04:39:31.426605+00:00 joint_imm                               41.28 us/tr  mean_ler 0.00202  P_L50 0.0015
+2026-12-04T04:39:31.429170+00:00 control: {'nl_loop_equals_syndrome_path': True}
+2026-12-04T04:39:31.435175+00:00 done in 542 s; failures=0; /Users/christopherbabayan/programs/QUANTUM/qkp/results/cost_pareto_cpu/local/4b8f3b9bc8a9e007

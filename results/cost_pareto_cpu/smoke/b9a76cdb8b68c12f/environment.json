@@ -1,0 +1,26 @@
+{
+ "python": "3.13.13 | packaged by conda-forge | (main, Apr  8 2026, 02:29:07) [Clang 19.1.7 ]",
+ "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+ "machine": "arm64",
+ "cpu": "Apple M5",
+ "packages": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "torch": "2.15.0"
+ },
+ "torch_threads": 1,
+ "cuda": false,
+ "load_avg_start": [
+  3.67041015625,
+  3.36376953125,
+  3.5732421875
+ ],
+ "git_head": "64896b61b36eaead977ebac52c86e482acc9de64",
+ "git_status_short": " M RESEARCH_NOTES.md\n M writeup/artifact/build_results_dashboard.py\n?? experiments/benchmark_pareto_cpu.py\n?? results/cost_pareto_cpu/\n",
+ "command": "/Users/christopherbabayan/programs/QUANTUM/qkp/experiments/benchmark_pareto_cpu.py --profile smoke",
+ "load_avg_end": [
+  3.640625,
+  3.36767578125,
+  3.572265625
+ ]
+}

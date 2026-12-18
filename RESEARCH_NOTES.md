@@ -12,6 +12,7 @@ Question: how do syndrome-history decoders fail under correlated displacement no
 
 | Work item | Status as supported by available records | Main evidence |
 | --- | --- | --- |
+| CPU decoder cost versus accuracy | 17 December audit reproduced saved mean and final error for 71 local rows. Timing scopes differ across families and the execution-log checksum fails. | [local run](results/cost_pareto_cpu/local/4b8f3b9bc8a9e007/), review entry below |
 | Classical stationary comparison, E0–E8 | Historical completed baseline; later studies use separate budgets and splits | [RESULTS.md](RESULTS.md), [findings](docs/findings.md) |
 | Stationary decoder heatmaps | Complete: 20 decoders × 61 settings | [saved summary](results/noise_heatmaps/e940f6fb63229b90/summary.json) |
 | LSTM width × depth × seed sweep | Complete: 36 models, 2,196 evaluations, audited | [study](docs/lstm_size_sweep.md), [completion](results/lstm_size_sweep/full/9aab4963bc37dcea/completion.json) |
@@ -33,6 +34,7 @@ Question: how do syndrome-history decoders fail under correlated displacement no
 | E9–E15 and RL extensions | Audited 28 November (read-only). E9 interrupted (≈1/6 points partly logged); E10, E11, E13 not run in full mode; E12 1/16 points (LSTM-hw rows deferred); E14 complete for 5 non-learned decoders, bit-LSTM not run; E15 complete for NL/Bayes, DQN not run. Separate 16-schedule Bayes stress benchmark complete on dev streams. No raw cache survives locally | [E9–E15 audit](docs/e9_e15_audit_2026-11-28.md), [historical findings](docs/findings.md) |
 | Transmon jump channels (ancilla flip, readout misassignment) | 4 December: implemented in lumped torch/NumPy backends; 14 new tests pass; default path bit-identical to c369568; step 0 QuTiP ECD check rejects loss growth with ECD amplitude; calibration against Sivak Fig. S22 registered, not yet run | [protocol](docs/transmon_jumps_2026-12-04.md), [step 0](results/ecd_error_model/20261204/v1/result.json) |
 | Hardware-anchored decoder grid | 4 December: protocol registered (22 conditions × 4 decoders); not run; runner written and smoke-tested (P3 met); gated on cutoff study (P1) and jump calibration (P2) | [protocol](docs/hardware_anchored_grid_2026-12-04.md) |
+| LLM-RL decoder environment (pocketrl, framing C) | 7 December: literature review and framing decision done; protocol registered. Reward harness implemented (22 tests pass; pocketrl integration infrastructure-checked). Phase 1 complete: 8/10 conditions have Bayes-over-NL headroom (+0.05 to +0.17 cycle-8 fidelity, N=4096, model quantity); no cutoff below 4096 qualifies. Phase 2 (CUDA host) not run; no LLM generation or training | [protocol](docs/llm_rl_decoder_experiment.md), dated entry below |
 | Agentic/RL benchmark direction | Exploratory design only, 28 November; proposed controller-development benchmark and active binary sensing task; no implementation, training or evaluation launched | Dated brainstorming entry below; [existing RL environment](rl/env.py), [binary model](decoders/bayesian/binary_filter.py) |
 | Statistical/quant-finance decoder alternatives | 28 November: completed local exploratory200/200cells,0failed arms;42targeted checks pass. Gaussian-sum matches nominal Bayes on saved nominal outcomes; narrow switching gains depend on support/seed and model averaging is competitive. Readout mismatch harms adaptation; robust beam/particles under-resolved; Markov fits iteration-capped | [Audited report](results/statistical_decoders/local/e2352f69bed4e9a3/review/report.md), [completion/integrity receipt](results/statistical_decoders/local/e2352f69bed4e9a3/completion_receipt.json), dated outcome below |
 
@@ -1724,6 +1726,165 @@ Parameters with no citation are listed in the protocol.
 - Run directories and earlier figures were not moved, because frozen records link to them. The catalog lists them instead.
 - Every link in the overview, catalog and report resolves.
 
+### 2026-12-07 — LLM-RL environment around the open-system simulator: literature review and framing decision
+
+**Question / purpose:** The user asked to scope an RL environment around the open-system simulator using pocketrl (github.com/dualverse-ai/pocketrl, v0.1.0, latest commit `ab1aa2d`, 2026-12-04), and asked for a literature review to decide which framing is most novel.
+
+**Status:** Literature investigation and design decision completed. Protocol registered: [docs/llm_rl_decoder_experiment.md](docs/llm_rl_decoder_experiment.md). No simulation, generation or training at the time of this entry.
+
+**What pocketrl is (read from its README, `config.py`, `trainer.py`, `rewards.py` and recipes on 2026-12-07):**
+- It is not a gym/control framework. It trains Qwen2/2.5 LLMs with Dr. GRPO on single-turn prompt → completion tasks.
+- The only plug-in is `reward(prompts, completions, **dataset_columns) -> list[float]`. It is called synchronously in the training loop with no timeout.
+- The paper recipe uses 16 prompts × 8 samples per update and up to 3,000 new tokens.
+- No multi-turn episodes, no PPO.
+
+So an "environment" here is a prompt set plus a simulator-backed verifier.
+
+**Literature review.** Three parallel web searches, at abstract level (full texts not read except Sivak 2023). They compared three framings:
+- **A.** The LLM emits decoder or feedback parameters.
+- **B.** The LLM reads syndromes as text and outputs corrections.
+- **C.** The LLM writes decoder code.
+
+Identities were checked on arXiv abstract pages unless marked.
+
+- **B, the least prior art but the weakest.**
+  - QuantumScribe, a Hugging Face Space (UNVERIFIED, not a paper, self-reported): Qwen2.5-3B with SFT + GRPO on Stim surface-code syndromes. It reports 0.964 vs PyMatching 0.990, and the base model already scores 0.920.
+  - GKP syndromes are analog, and a text decoder has no latency route.
+  - Non-LLM transformer decoders are prior art for neural decoding, not for B: AlphaQubit, Bausch et al., Nature 635 (2024), arXiv ID UNVERIFIED; qecGPT, arXiv:2307.09025.
+- **A, prompted-LLM precedents:**
+  - VibeFn-QCtrl, arXiv:2605.26021;
+  - k-agents, arXiv:2412.07978;
+  - Agent-Q, arXiv:2504.11109;
+  - GRPO spacecraft control sequences, arXiv:2601.04334.
+
+  Reviewers would ask for CMA-ES or Bayesian optimisation on the same parameters.
+- **C, crowded in its evolutionary form:**
+  - FunSearch (Romera-Paredes et al., Nature 625, 2024; from memory);
+  - AlphaEvolve, arXiv:2506.13131;
+  - AlphaEvolve OTOC circuits, arXiv:2510.19550;
+  - LLM-evolved bivariate-bicycle codes, arXiv:2606.02418;
+  - OmniQEC, arXiv:2607.25865;
+  - evolved molecular encodings, arXiv:2606.25870 (snippet only);
+  - grammatical-evolution BP decoders without an LLM, arXiv:2611.25880;
+  - formally verified quantum programs with agents, arXiv:2611.09822.
+
+  RL-trained LLMs for quantum code exist, but for circuits and code, not decoders:
+  - QUASAR, arXiv:2510.00967;
+  - RubriQ, arXiv:2607.07554;
+  - Qiskit verifiable rewards, arXiv:2508.20907;
+  - RLVP for PDE code, arXiv:2607.10474.
+- **GKP and bosonic RL/learned control:**
+  - Sivak et al., Nature 616, 50 (2023), arXiv:2211.09116: PPO tunes 45 fixed circuit parameters on hardware; no syndrome-dependent learned policy.
+  - Brock et al., Nature 641, 612 (2025), arXiv:2409.15065: RL-tuned qudit GKP.
+  - Puviani et al., PRL 134, 020601 (2025), arXiv:2312.07391: a recurrent network with full ancilla-outcome history, trained by model-based Feedback-GRAPE, Markovian Lindblad noise, binary ancilla, simulation. This is the closest prior work.
+  - Wang et al., npj QI 8, 134 (2022): neural surface-GKP decoder under i.i.d. Gaussian shifts.
+  - arXiv:1912.00829: multi-round Bayesian GKP decoder, i.i.d. noise.
+- **Drift and correlated noise, qubit codes:**
+  - Sivak et al., arXiv:2511.08493: RL steering of surface/colour-code calibration on Willow.
+  - Bhardwaj et al., arXiv:2511.09491: drift estimation from syndromes.
+  - Aitchison, arXiv:2611.26506: decoding with partially known varying error rates.
+  - Fiderer et al., arXiv:2003.02183, and Belliardo et al., arXiv:2312.16985: RL for adaptive Bayesian estimation.
+
+**Gaps found by all three searches.** No search found:
+- RL or learned feedback for GKP under time-correlated, drifting or switching displacement noise;
+- a learned policy that reads analog homodyne syndromes from a finite-energy ancilla;
+- RL that chooses decoder or feedback structure for continuous-variable codes;
+- a learned GKP policy compared with a Bayes or Kalman filter optimal within the model under the same correlated noise;
+- in-context or LLM noise inference for QEC decoding.
+
+Several 2026 preprints were confirmed only from search snippets and must be checked before citation.
+
+**Decision:** framing C. An RL-trained LLM writes a numpy `Decoder` class that the open-system simulator scores. It is compared with B (AR(1) Bayes grid filter), NL and the frozen LSTMs, plus matched-budget best-of-N, evolutionary search and CMA-ES over Bayes parameters. B is dropped. The compute target is a single CUDA GPU (user choice).
+
+**Corrections to premises used while scoping (this session):**
+1. An exploration summary called CUDA "unvalidated". That is superseded by the 2026-12-03 CUDA equivalence entry (30/30 pass). The reward still runs on CPU workers, because the GPU belongs to the LLM.
+2. The scoping draft proposed the 14-condition loss/dephasing grid as training conditions. That is superseded within this entry, before any run.
+   - In provisional grid `cd461e42e8cdf5a8` (N = 5120, cycle 8): low-noise cells sit at the ceiling (NL F̄₈ ≈ 0.995, every decoder tied); `ar1_stress` (σq = 0.05) adds no headroom; dephasing cells are dominated by photon-number growth (2026-12-04 diagnosis).
+   - The only large gaps (+0.13 to +0.15 for mismatched Bayes and the LSTM over NL) are in stress-loss cells that do not converge across cutoffs, which a learned program could exploit.
+   - Training conditions are therefore the correlated-displacement family around nominal (σq 0.15–0.25, ρ 0.5–0.9) plus step, telegraph, ramp and sinusoid schedules. There the 8-cycle nominal NL checks pass at 4096 and 5120 ([smooth-ancilla results](docs/smooth_ancilla_results.md): NL F̄₈ = 0.8816).
+   - Whether B beats NL there in the open-system model is not yet measured. This is Phase 1 rule 1.
+
+**Evidence:** search reports with full link lists are in this session's transcript only. The citations above are the ones carried forward. Protocol: [docs/llm_rl_decoder_experiment.md](docs/llm_rl_decoder_experiment.md). Plan of record: phases 0–4 as in that protocol; phases 3–4 need the owner's go-ahead.
+
+**Checks actually executed:** none. This is literature and design only.
+
+**Interpretation and limits:** "No prior work found" means within these searches, which were abstract level with some snippet-only items. It is not an exhaustive survey. Novelty is a hypothesis to recheck at writing time, including Bukov & Marquardt's review, arXiv:2601.18953.
+
+**Decision / next step:** implement the Phase 1 reward harness (`rl/llm_env/`) and run the registered qualification.
+
+### 2026-12-07 — LLM-RL reward harness implemented; Phase 1 qualification completed
+
+**Question / purpose:** Build the reward environment for framing C and run Phase 1 of [the protocol](docs/llm_rl_decoder_experiment.md): headroom, training cutoff, cost.
+
+**Status:** Harness implemented, and its infrastructure tests pass. Registered qualification run **completed**; the outcome is appended below.
+
+**Implementation** (`rl/llm_env/`):
+- `conditions.py`: the 15 registered conditions S1–S6, N1–N4, H1–H5.
+- `prompts.py`: JSONL rows with `prompt`, `condition_id`, `variant`, `split`, `dataset`.
+- `sandbox.py` and `_child.py`: the candidate `Decoder` runs in a separate process.
+  - Static allowlist: numpy and math only; no dunder attributes; no file or eval APIs.
+  - The child has an import guard, restricted builtins, CPU and open-file rlimits (address-space limits are not enforced on macOS), an empty environment and a scratch working directory.
+  - Calls exchange JSON headers plus raw float64 payloads, never pickles.
+  - Only syndromes cross into the child. A 2 s per-call timeout kills it.
+- `simulation.py`: runs `quantum/torch_reference.simulate` per task, with oscillator operators cached per cutoff.
+- `reward.py`: `gkp_decoder_reward`, the pocketrl entry point. It applies the registered reward, uses one seed per prompt per call (rotating over 26120710–26120717), caches references and candidates, and runs a spawn process pool and a JSONL score log.
+- `experiments/llm_env_qualification.py`: Phase 1 rules 1–3, applied mechanically.
+
+**Checks actually executed:**
+- `.venv/bin/python -m pytest -q tests/test_llm_env.py`: 21 passed in 4.4 s. Covered: static rejections; runtime timeout, NaN, shape, exception and import-guard rejections; candidate NL reproduces the reference `nearest` final fidelities exactly under the same seed (N = 64); reward normalisation; shared seed per prompt and the candidate cache.
+- Qualification `--smoke` (N 64/96, 2 per state, 2 rounds): runs end to end. Gates fail at these cutoffs, as expected. Infrastructure only: `results/llm_env/qualification/smoke/3f534b7bc3c19d21`.
+- The full repository suite was not rerun.
+
+**Launch:** `.venv/bin/python -m experiments.llm_env_qualification --workers 4`, started 2026-12-07T21:54:56−08:00, on macOS, Apple M5, 32 GiB RAM, CPU complex128.
+- Run directory: [`results/llm_env/qualification/registered/76754b11caa50e62`](results/llm_env/qualification/registered/76754b11caa50e62/manifest.json). The manifest holds the source hashes, including this protocol's.
+- Configuration: seed 26120701, 64 per state, 8 cycles, conditions S1–S6 and N1–N4, decoders NL and B, cutoffs 1024, 2048, 3072 and 4096.
+- Log: `results/llm_env/qualification/launch_20261207.log`.
+
+**Limitations:** The sandbox is process isolation with resource limits, not a hardened jail. The CUDA host needs an OS-level jail before Phase 3.
+
+**Outcome (appended 2026-12-07; run complete, 381 s wall):** [`result.json`](results/llm_env/qualification/registered/76754b11caa50e62/result.json); per-cell records are in `cells/`.
+
+Metric: cycle-8 six-state stratified mean logical fidelity F̄₈ at N = 4096. Δ_B = F̄₈(B) − F̄₈(NL), paired per trajectory, with the 95% interval from `estimate` (384 trajectories). This is a model quantity in the lumped open-system model with no envelope stabilization, not a hardware prediction.
+
+| id | F̄₈ NL | F̄₈ B | Δ_B [95% CI] | trainable |
+| --- | --- | --- | --- | --- |
+| S1 σq .15 ρ .9 | 0.947 | 0.996 | +0.049 [+0.028, +0.070] | yes |
+| S2 nominal | 0.872 | 0.986 | +0.114 [+0.083, +0.145] | yes |
+| S3 σq .25 ρ .9 | 0.813 | 0.978 | +0.165 [+0.127, +0.203] | yes |
+| S4 σq .15 ρ .5 | 0.944 | 0.973 | +0.029 [+0.009, +0.048] | no |
+| S5 σq .20 ρ .5 | 0.797 | 0.906 | +0.109 [+0.071, +0.146] | yes |
+| S6 σq .25 ρ .5 | 0.663 | 0.718 | +0.055 [+0.004, +0.105] | no |
+| N1 step | 0.869 | 0.986 | +0.116 [+0.083, +0.150] | yes |
+| N2 telegraph σq | 0.846 | 0.975 | +0.129 [+0.094, +0.165] | yes |
+| N3 ramp ρ | 0.856 | 0.939 | +0.082 [+0.046, +0.119] | yes |
+| N4 sinusoid σq | 0.864 | 0.978 | +0.114 [+0.081, +0.147] | yes |
+
+- **Rule 1: go**, 8/10 trainable. Gates pass in all 20 cells at 4096.
+- **Rule 2: no smaller cutoff qualifies**, so training uses 4096.
+  - 1024 and 2048 fail gates.
+  - At 3072 the gates pass, but the paired intervals exceed ±0.01 (for example S3 NL [−0.036, +0.010]). This is a failure to show equivalence at 64 per state, not evidence of bias.
+- **Rule 3, seconds per run** at 64 per state and 8 cycles, 4 concurrent single-thread workers: 17.7 / 16.8 (4096, NL / B), 12.8 (3072), 9.7 (2048), 5.5 (1024). Setup 34 s at 4096; peak RSS 2.2 GB.
+
+**Consistency check:** nominal NL F̄₈ = 0.872 [S2]. The smooth-ancilla record gives 0.8816 (seed 26111901, 512 per state). The difference is about 1.5 SE of this run, consistent.
+
+**Interpretation:** Within this model, at these settings, the AR(1) Bayes filter has 5–17 points of cycle-8 headroom over NL across correlated and nonstationary conditions. A learned program therefore has a measurable target. This is the first open-system decoder comparison in this notebook where B is clearly above NL. Earlier ones were at the ceiling or under loss/dephasing. It covers one seed and N = 4096 only; there is no 5120 check yet, and Phase 4 requires one.
+
+**Post-result amendment 1** ([protocol](docs/llm_rl_decoder_experiment.md#amendment-1--2026-12-07-after-the-phase-1-observations-labelled-post-result)):
+- training reward config [`rl/llm_env/configs/train.json`](rl/llm_env/configs/train.json): 4096, 16 per state chosen from timing only, 8 cycles, 8 trainable conditions;
+- prompts `results/llm_env/prompts/phase1_trainable/train.jsonl` (16 rows, sha256 b2413b77…) and `heldout.jsonl` (10 rows, 4bc30776…, not to be used before Phase 4).
+
+**pocketrl integration check (infrastructure).** pocketrl `ab1aa2d` in an isolated scratch venv, with this repository's requirements installed: torch 2.15.0, transformers 5.24.1.
+- `pocketrl train quickstart --reward rl.llm_env.reward:gkp_decoder_reward` loaded and called the reward for 10 rollout rounds. It ended with the expected "0 of 1 updates had a usable reward signal": the 13-word `tiny` model cannot emit code, so every completion is invalid. The real prompt (288 tokens) also exceeds the tiny model's 128 positions, so stand-in short prompts with the same columns were used.
+- pocketrl's `score_batch`, with handwritten completions at the smoke config, returned NL 0.0, no-correction −1.0, `import os` −1.5 and infinite loop −1.5.
+- The draft recipe `rl/llm_env/recipes/gkp-decoder-1.5b.yaml` parses with `TrainConfig.from_recipe`. It is not launched.
+
+**Bug found and fixed in the harness:** reference gate failures had masked invalid candidates (an infinite loop scored 0). Invalid programs are now checked first. A labelled `enforce_gates: false` switch exists for smoke configs only. Tests now assert distinct rewards. `tests/test_llm_env.py`: 22 passed. Final check: `.venv/bin/python -m pytest -q tests/test_llm_env.py tests/test_torch_reference.py tests/test_nonstationary.py` gave 43 passed, 1 skipped, in 444 s. The full suite was not run, and no existing source file was modified.
+
+**Decision / next step:**
+- Phase 2 (`experiments/llm_env_signal_check.py`) needs the CUDA host. It measures generation time and the valid / within-group-variance go rule, and completes the rule-3 cost projection.
+- Before Phase 3, the CUDA host needs an OS-level jail around candidate execution.
+- Phases 3–4 still need the owner's go-ahead.
+
 ### YYYY-MM-DD — Descriptive work item
 
 **Question / purpose:**
@@ -1743,3 +1904,13 @@ Parameters with no citation are listed in the protocol.
 **Interpretation and limits:** what changed in our belief, alternatives still unresolved, and the exact demonstrated scope.
 
 **Decision / next step:** implemented action or remaining question; identify any earlier entry superseded by this one.
+
+## 2026-12-17 — Review of the CPU decoder benchmark
+
+Reviewed the current working tree and the saved [local run](results/cost_pareto_cpu/local/4b8f3b9bc8a9e007/) and [smoke run](results/cost_pareto_cpu/smoke/b9a76cdb8b68c12f/). The local CPU workload uses 50 rounds, 8,000 trials (2,000 for heavy decoders), nominal stationary displacement noise σq/L = 0.2, measurement noise σm/L = 0.05 and ρ = 0.9. The per-run config, source manifest and environment files record stream and device details.
+
+Recomputed the mean of each raw binary error matrix and its final-column mean. Both matched all 71 local and 25 smoke rows exactly. Both saved nearest-lattice controls passed. Verified all listed artifact hashes. Only execution.log failed in both runs because the runner writes a final line after hashing. Regenerating the local workload confirmed that the 2,000-trial displacement draws equal the full workload prefix but the measurement draws differ. Across decoder families the measured time includes different amounts of simulation. These checks establish consistency of saved accuracy summaries. A common timing scope and paired workloads would be needed for a controlled cost comparison.
+
+Fresh checks with the project interpreter: tests/test_llm_env.py passed 22 tests. tests/test_open_system_all_models.py failed during collection because experiments.open_system_decoders lacks ALL_DECODERS. The full simulation was not rerun.
+
+The review also identified a risk to blind decoder scoring: candidate programs receive batches ordered by prepared cardinal state and can pool independent trajectories. The signal-check decision counts a reference failure as a valid zero reward, and its saved go flag omits the registered cost fallback. These are code-review findings. No candidate training or held-out evaluation was run during review.

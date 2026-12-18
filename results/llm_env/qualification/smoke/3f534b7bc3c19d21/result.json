@@ -1,0 +1,85 @@
+{
+  "config": {
+    "schema": 1,
+    "profile": "smoke",
+    "seed": 26120701,
+    "per_state": 2,
+    "rounds": 2,
+    "cutoffs": [
+      64,
+      96
+    ],
+    "conditions": [
+      "S2",
+      "N1"
+    ],
+    "decoders": [
+      "nearest",
+      "bayes"
+    ],
+    "device": "cpu",
+    "dtype": "complex128",
+    "delta": 0.3,
+    "sigma_m_over_L": 0.05,
+    "rules": {
+      "headroom_ci_low": 0.02,
+      "cutoff_margin": 0.01,
+      "min_trainable": 4
+    },
+    "reference_cutoff": 96
+  },
+  "digest": "3f534b7bc3c19d21",
+  "decision": {
+    "rule1_headroom": {
+      "S2": {
+        "mean": 0.06270590721324598,
+        "se": 0.06270590721324598,
+        "ci95_low": -0.060195412542623145,
+        "ci95_high": 0.1856072269691151,
+        "gates_pass": false,
+        "trainable": false,
+        "F_nearest": 0.7959799325799342,
+        "F_bayes": 0.8586858397931799
+      },
+      "N1": {
+        "mean": -0.0021671476259502165,
+        "se": 0.04978549938906999,
+        "ci95_low": -0.09974493338086557,
+        "ci95_high": 0.09541063812896514,
+        "gates_pass": false,
+        "trainable": false,
+        "F_nearest": 0.7815059828584116,
+        "F_bayes": 0.7793388352324612
+      }
+    },
+    "trainable": [],
+    "rule1_go": false,
+    "rule2_cutoffs": {
+      "64": {
+        "qualifies": false,
+        "checks": []
+      }
+    },
+    "training_cutoff": 96,
+    "rule3_cost": {
+      "96": {
+        "setup_seconds": 0.01217462500790134,
+        "peak_rss_mb": 319.875,
+        "seconds_per_run": {
+          "nearest": 0.013206666502810549,
+          "bayes": 0.008923708497604821
+        }
+      },
+      "64": {
+        "setup_seconds": 0.012165958003606647,
+        "peak_rss_mb": 314.5625,
+        "seconds_per_run": {
+          "nearest": 0.013109770501614548,
+          "bayes": 0.008865395495377015
+        }
+      }
+    }
+  },
+  "wall_seconds": 2.012958916995558,
+  "complete": true
+}

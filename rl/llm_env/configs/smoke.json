@@ -1,0 +1,11 @@
+{
+  "profile": "smoke",
+  "_comment": "Infrastructure only: cutoff 64 fails the registered gates, so gates are not enforced here; never a result.",
+  "cutoff": 64,
+  "per_state": 2,
+  "rounds": 2,
+  "enforce_gates": false,
+  "workers": 1,
+  "log_dir": null,
+  "limits": {"call_timeout": 2.0, "cpu_seconds": 60, "memory_mb": 1024}
+}

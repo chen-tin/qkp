@@ -1,0 +1,65 @@
+{
+  "config": {
+    "schema": 1,
+    "profile": "registered",
+    "seed": 26120701,
+    "per_state": 64,
+    "rounds": 8,
+    "cutoffs": [
+      1024,
+      2048,
+      3072,
+      4096
+    ],
+    "conditions": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "N1",
+      "N2",
+      "N3",
+      "N4"
+    ],
+    "decoders": [
+      "nearest",
+      "bayes"
+    ],
+    "device": "cpu",
+    "dtype": "complex128",
+    "delta": 0.3,
+    "sigma_m_over_L": 0.05,
+    "rules": {
+      "headroom_ci_low": 0.02,
+      "cutoff_margin": 0.01,
+      "min_trainable": 4
+    },
+    "reference_cutoff": 4096
+  },
+  "digest": "76754b11caa50e62",
+  "source_hashes": {
+    "experiments/llm_env_qualification.py": "a795717ec989f39268691af870e30af9a1ca5f308f151d7465d022dccf8414f1",
+    "rl/llm_env/conditions.py": "7a227e736189367a86e5759a887328ad29bbff49dc837ce030100f677da46ace",
+    "rl/llm_env/simulation.py": "17ed8b40703c2943906bedacc6c99809cc58f14130a8ec9dcbe60930483953ac",
+    "quantum/torch_reference.py": "f7286227b716c63b1107c26acfdcb982e65794ef5093246dce452facc087635f",
+    "quantum/qutip_reference.py": "c01d7112d3a47f1e68970ed374b25811d4f28463dfbf56983b6bc38e24545de5",
+    "quantum/continuous_ancilla.py": "32a50a47a8ba8bb90686920a7fd0aa9cd0fdeb861d79367c406da234b8299616",
+    "quantum/reference_noise.py": "110f966222e8075f026300c5968eb4b0bfd3763b34c0ce85d50dd1741382ec6d",
+    "quantum/quality.py": "5d11eb08a8891d79d5ddf80df2710e081cbf9737149f89972ffa2c0fe829b749",
+    "simulator/nonstationary.py": "9fb2a29722c8adaf3c901408977d6825d6f0707d25511d0e1e5adab265a1ce1b",
+    "decoders/bayesian/grid_filter.py": "3a6befd5377552089d0b633a0689f043cd2dab9514d05cc0d6fa5acd877d7e06",
+    "experiments/open_system_decoders.py": "adc4343b232ecae4d2493799f929a8e23550a3ba4717d5210b7b55d347067986",
+    "docs/llm_rl_decoder_experiment.md": "c67b048b341f5e0d61b003ad7a8ea6c71fcc4eefa91349f610a3628b02acf0da"
+  },
+  "python": "3.13.13",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "torch": "2.15.0",
+  "qutip": "5.3.1",
+  "machine": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "processor": "arm",
+  "command": "/Users/christopherbabayan/programs/QUANTUM/qkp/.venv/bin/python -m experiments.llm_env_qualification --workers 4",
+  "started": "2026-12-07T21:54:56-0800"
+}

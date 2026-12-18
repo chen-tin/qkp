@@ -1,0 +1,13 @@
+{
+  "profile": "train_v1",
+  "_comment": "Amendment 1 of docs/llm_rl_decoder_experiment.md. Cutoff from Phase 1 rule 2 (run 76754b11caa50e62); conditions = rule-1 trainable set. per_state 16 is a cost choice made after seeing timing only; not yet validated against Phase 2 generation time.",
+  "cutoff": 4096,
+  "per_state": 16,
+  "rounds": 8,
+  "workers": 8,
+  "enforce_gates": true,
+  "conditions": ["S1", "S2", "S3", "S5", "N1", "N2", "N3", "N4"],
+  "seed_pool": [26120710, 26120711, 26120712, 26120713, 26120714, 26120715, 26120716, 26120717],
+  "log_dir": "results/llm_env/scored",
+  "limits": {"call_timeout": 2.0, "cpu_seconds": 120, "memory_mb": 1024}
+}

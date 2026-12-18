@@ -1,0 +1,23 @@
+{
+ "study": "cost_pareto_cpu",
+ "profile": "smoke",
+ "rounds": 50,
+ "trials": 64,
+ "heavy_trials": 32,
+ "seed": 11,
+ "stream": [
+  "dev",
+  "benchmark_cost"
+ ],
+ "threads": 1,
+ "device": "cpu",
+ "n_x_stat": 64,
+ "stat_seed": 0,
+ "lstm_limit": 2,
+ "heavy_prefixes": [
+  "Bayes-window",
+  "Bayes-IMM",
+  "particle",
+  "gaussian_sum"
+ ]
+}

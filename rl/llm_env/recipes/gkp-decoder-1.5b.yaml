@@ -1,0 +1,31 @@
+# DRAFT, not registered: Phase 3 of docs/llm_rl_decoder_experiment.md.
+# `updates`, `data` and the reward config are fixed by a dated protocol
+# amendment after Phases 1-2. Do not launch before the owner's go-ahead.
+# pocketrl pinned to ab1aa2da0af22f4ac75e579440e7b3b205a6e38d, separate venv,
+# plus this repository's requirements.txt.
+# Run from the repo root:
+#   PYTHONPATH=. QKP_LLM_ENV_CONFIG=rl/llm_env/configs/train.json \
+#   pocketrl train rl/llm_env/recipes/gkp-decoder-1.5b.yaml
+model: Qwen/Qwen2.5-Coder-1.5B-Instruct
+data: results/llm_env/prompts/phase1_trainable/train.jsonl  # sha256 b2413b77...
+reward: rl.llm_env.reward:gkp_decoder_reward
+prompt_mode: chat
+output: runs/gkp-decoder-1.5b
+device: cuda
+gpus: 1
+seed: 26120703
+updates: 100
+prompts_per_step: 16
+samples: 8
+context_length: 2048
+max_new_tokens: 1500
+temperature: 1.0
+top_p: 1.0
+zero_on_truncation: true
+rank: 128
+refresh: 8
+min_sketch_tokens: 1024
+remainder_bits: 8
+lr: 0.000001
+max_grad_norm: 1.0
+save_every: 25

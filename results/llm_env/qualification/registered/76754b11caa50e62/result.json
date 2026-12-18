@@ -1,0 +1,691 @@
+{
+  "config": {
+    "schema": 1,
+    "profile": "registered",
+    "seed": 26120701,
+    "per_state": 64,
+    "rounds": 8,
+    "cutoffs": [
+      1024,
+      2048,
+      3072,
+      4096
+    ],
+    "conditions": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "N1",
+      "N2",
+      "N3",
+      "N4"
+    ],
+    "decoders": [
+      "nearest",
+      "bayes"
+    ],
+    "device": "cpu",
+    "dtype": "complex128",
+    "delta": 0.3,
+    "sigma_m_over_L": 0.05,
+    "rules": {
+      "headroom_ci_low": 0.02,
+      "cutoff_margin": 0.01,
+      "min_trainable": 4
+    },
+    "reference_cutoff": 4096
+  },
+  "digest": "76754b11caa50e62",
+  "decision": {
+    "rule1_headroom": {
+      "S1": {
+        "mean": 0.04894051782767302,
+        "se": 0.010885277247192552,
+        "ci95_low": 0.027605766461442905,
+        "ci95_high": 0.07027526919390314,
+        "gates_pass": true,
+        "trainable": true,
+        "F_nearest": 0.9469462617814739,
+        "F_bayes": 0.995886779609147
+      },
+      "S2": {
+        "mean": 0.11357308991543226,
+        "se": 0.015800956967287293,
+        "ci95_low": 0.08260378333828278,
+        "ci95_high": 0.14454239649258174,
+        "gates_pass": true,
+        "trainable": true,
+        "F_nearest": 0.8719702187785595,
+        "F_bayes": 0.9855433086939919
+      },
+      "S3": {
+        "mean": 0.16508411211173726,
+        "se": 0.01940136760235754,
+        "ci95_low": 0.1270581303602953,
+        "ci95_high": 0.20311009386317921,
+        "gates_pass": true,
+        "trainable": true,
+        "F_nearest": 0.8128676913029574,
+        "F_bayes": 0.9779518034146948
+      },
+      "S4": {
+        "mean": 0.028464336090263404,
+        "se": 0.009937904959599057,
+        "ci95_low": 0.008986400287667808,
+        "ci95_high": 0.047942271892859004,
+        "gates_pass": true,
+        "trainable": false,
+        "F_nearest": 0.9442720780893885,
+        "F_bayes": 0.9727364141796521
+      },
+      "S5": {
+        "mean": 0.1085538690637992,
+        "se": 0.01923413559015302,
+        "ci95_low": 0.07085565603334026,
+        "ci95_high": 0.14625208209425813,
+        "gates_pass": true,
+        "trainable": true,
+        "F_nearest": 0.7971066425303436,
+        "F_bayes": 0.9056605115941428
+      },
+      "S6": {
+        "mean": 0.05456759529281555,
+        "se": 0.02588203310910747,
+        "ci95_low": 0.0038397425522930725,
+        "ci95_high": 0.10529544803333804,
+        "gates_pass": true,
+        "trainable": false,
+        "F_nearest": 0.6628896647576379,
+        "F_bayes": 0.7174572600504533
+      },
+      "N1": {
+        "mean": 0.11622637944799495,
+        "se": 0.017188047665555532,
+        "ci95_low": 0.08253842505894929,
+        "ci95_high": 0.14991433383704061,
+        "gates_pass": true,
+        "trainable": true,
+        "F_nearest": 0.8694287489395928,
+        "F_bayes": 0.9856551283875876
+      },
+      "N2": {
+        "mean": 0.12909929718159632,
+        "se": 0.01807938405276805,
+        "ci95_low": 0.09366435557550412,
+        "ci95_high": 0.16453423878768852,
+        "gates_pass": true,
+        "trainable": true,
+        "F_nearest": 0.8460555670739502,
+        "F_bayes": 0.9751548642555466
+      },
+      "N3": {
+        "mean": 0.08241858578765932,
+        "se": 0.018607474651942114,
+        "ci95_low": 0.0459486056266118,
+        "ci95_high": 0.11888856594870684,
+        "gates_pass": true,
+        "trainable": true,
+        "F_nearest": 0.8563610320919808,
+        "F_bayes": 0.9387796178796401
+      },
+      "N4": {
+        "mean": 0.11387237348297091,
+        "se": 0.016831538110117897,
+        "ci95_low": 0.08088316498272738,
+        "ci95_high": 0.14686158198321445,
+        "gates_pass": true,
+        "trainable": true,
+        "F_nearest": 0.8640519197434259,
+        "F_bayes": 0.9779242932263968
+      }
+    },
+    "trainable": [
+      "S1",
+      "S2",
+      "S3",
+      "S5",
+      "N1",
+      "N2",
+      "N3",
+      "N4"
+    ],
+    "rule1_go": true,
+    "rule2_cutoffs": {
+      "1024": {
+        "qualifies": false,
+        "checks": [
+          {
+            "cid": "S1",
+            "decoder": "nearest",
+            "mean": -0.015595304626404294,
+            "se": 0.007022200884096696,
+            "ci95_low": -0.029358565451438765,
+            "ci95_high": -0.0018320438013698214,
+            "gates_pass": false,
+            "qualifies": false
+          },
+          {
+            "cid": "S1",
+            "decoder": "bayes",
+            "mean": -0.0137812751562325,
+            "se": 0.004401843248705001,
+            "ci95_low": -0.02240872938928485,
+            "ci95_high": -0.005153820923180149,
+            "gates_pass": false,
+            "qualifies": false
+          },
+          {
+            "cid": "S2",
+            "decoder": "nearest",
+            "mean": -0.004966037193515349,
+            "se": 0.008646959166760462,
+            "ci95_low": -0.021913765736153865,
+            "ci95_high": 0.011981691349123167,
+            "gates_pass": false,
+            "qualifies": false
+          },
+          {
+            "cid": "S2",
+            "decoder": "bayes",
+            "mean": -0.011475203888228003,
+            "se": 0.0050251974257310705,
+            "ci95_low": -0.021324409857864025,
+            "ci95_high": -0.0016259979185919825,
+            "gates_pass": false,
+            "qualifies": false
+          },
+          {
+            "cid": "S3",
+            "decoder": "nearest",
+            "mean": -0.036021043305823376,
+            "se": 0.013474991539890076,
+            "ci95_low": -0.062431541415989125,
+            "ci95_high": -0.00961054519565763,
+            "gates_pass": false,
+            "qualifies": false
+          },
+          {
+            "cid": "S3",
+            "decoder": "bayes",
+            "mean": -0.015199086442188222,
+            "se": 0.00436717403924265,
+            "ci95_low": -0.023758590273321892,
+            "ci95_high": -0.006639582611054552,
+            "gates_pass": false,
+            "qualifies": false
+          },
+          {
+            "cid": "S5",
+            "decoder": "nearest",
+            "mean": -0.010839414768990594,
+            "se": 0.011026328464244114,
+            "ci95_low": -0.032450621440617305,
+            "ci95_high": 0.01077179190263612,
+            "gates_pass": false,
+            "qualifies": false
+          },
+          {
+            "cid": "S5",
+            "decoder": "bayes",
+            "mean": -0.025095499482225305,
+            "se": 0.009659504834214995,
+            "ci95_low": -0.04402778106577672,
+            "ci95_high": -0.006163217898673891,
+            "gates_pass": false,
+            "qualifies": false
+          },
+          {
+            "cid": "N1",
+            "decoder": "nearest",
+            "mean": -0.011824411407778767,
+            "se": 0.012421790915667663,
+            "ci95_low": -0.03617067422597354,
+            "ci95_high": 0.012521851410416002,
+            "gates_pass": false,
+            "qualifies": false
+          },
+          {
+            "cid": "N1",
+            "decoder": "bayes",
+            "mean": -0.018637680287310162,
+            "se": 0.0052384334640481756,
+            "ci95_low": -0.028904821212253698,
+            "ci95_high": -0.008370539362366624,
+            "gates_pass": false,
+            "qualifies": false
+          },
+          {
+            "cid": "N2",
+            "decoder": "nearest",
+            "mean": -0.0027723360846511167,
+            "se": 0.009245319014589824,
+            "ci95_low": -0.020892828378830015,
+            "ci95_high": 0.015348156209527782,
+            "gates_pass": false,
+            "qualifies": false
+          },
+          {
+            "cid": "N2",
+            "decoder": "bayes",
+            "mean": -0.015926819306303113,
+            "se": 0.005256743632786466,
+            "ci95_low": -0.02622984750252455,
+            "ci95_high": -0.005623791110081676,
+            "gates_pass": false,
+            "qualifies": false
+          },
+          {
+            "cid": "N3",
+            "decoder": "nearest",
+            "mean": 0.011589209183365866,
+            "se": 0.009943421204739452,
+            "ci95_low": -0.007899538261034797,
+            "ci95_high": 0.03107795662776653,
+            "gates_pass": false,
+            "qualifies": false
+          },
+          {
+            "cid": "N3",
+            "decoder": "bayes",
+            "mean": 0.0010630794831396455,
+            "se": 0.005159680861921727,
+            "ci95_low": -0.009049709177947245,
+            "ci95_high": 0.011175868144226537,
+            "gates_pass": false,
+            "qualifies": false
+          },
+          {
+            "cid": "N4",
+            "decoder": "nearest",
+            "mean": -0.00562543360157118,
+            "se": 0.008747543953299733,
+            "ci95_low": -0.02277030470321931,
+            "ci95_high": 0.011519437500076949,
+            "gates_pass": false,
+            "qualifies": false
+          },
+          {
+            "cid": "N4",
+            "decoder": "bayes",
+            "mean": -0.012134897971976632,
+            "se": 0.006171663574392196,
+            "ci95_low": -0.02423113630248274,
+            "ci95_high": -3.8659641470524184e-05,
+            "gates_pass": false,
+            "qualifies": false
+          }
+        ]
+      },
+      "2048": {
+        "qualifies": false,
+        "checks": [
+          {
+            "cid": "S1",
+            "decoder": "nearest",
+            "mean": 0.007740708813519528,
+            "se": 0.005742196426229331,
+            "ci95_low": -0.0035137893740442615,
+            "ci95_high": 0.018995207001083318,
+            "gates_pass": false,
+            "qualifies": false
+          },
+          {
+            "cid": "S1",
+            "decoder": "bayes",
+            "mean": -0.0025594119210517225,
+            "se": 0.002561236070825625,
+            "ci95_low": -0.0075793423757746885,
+            "ci95_high": 0.002460518533671243,
+            "gates_pass": false,
+            "qualifies": false
+          },
+          {
+            "cid": "S2",
+            "decoder": "nearest",
+            "mean": 0.010379596639418084,
+            "se": 0.00723085601740767,
+            "ci95_low": -0.003792620732095289,
+            "ci95_high": 0.024551814010931455,
+            "gates_pass": false,
+            "qualifies": false
+          },
+          {
+            "cid": "S2",
+            "decoder": "bayes",
+            "mean": 0.005208699478766832,
+            "se": 0.0036179648697015282,
+            "ci95_low": -0.0018823813631791168,
+            "ci95_high": 0.012299780320712782,
+            "gates_pass": false,
+            "qualifies": false
+          },
+          {
+            "cid": "S3",
+            "decoder": "nearest",
+            "mean": -0.00530028234791156,
+            "se": 0.01034601742370017,
+            "ci95_low": -0.02557810388178721,
+            "ci95_high": 0.01497753918596409,
+            "gates_pass": false,
+            "qualifies": false
+          },
+          {
+            "cid": "S3",
+            "decoder": "bayes",
+            "mean": 0.0024956435620780587,
+            "se": 0.0024992436272801397,
+            "ci95_low": -0.002402783935982127,
+            "ci95_high": 0.007394071060138244,
+            "gates_pass": false,
+            "qualifies": false
+          },
+          {
+            "cid": "S5",
+            "decoder": "nearest",
+            "mean": -0.005132309879951543,
+            "se": 0.009698848906289066,
+            "ci95_low": -0.024141704427773282,
+            "ci95_high": 0.013877084667870195,
+            "gates_pass": false,
+            "qualifies": false
+          },
+          {
+            "cid": "S5",
+            "decoder": "bayes",
+            "mean": -0.002452928478902622,
+            "se": 0.006710931711457344,
+            "ci95_low": -0.015606112936066402,
+            "ci95_high": 0.010700255978261157,
+            "gates_pass": false,
+            "qualifies": false
+          },
+          {
+            "cid": "N1",
+            "decoder": "nearest",
+            "mean": -0.0026518769015163326,
+            "se": 0.01189403505442772,
+            "ci95_low": -0.025963757239050922,
+            "ci95_high": 0.02066000343601826,
+            "gates_pass": false,
+            "qualifies": false
+          },
+          {
+            "cid": "N1",
+            "decoder": "bayes",
+            "mean": -0.005233775090321646,
+            "se": 0.0036638690481296064,
+            "ci95_low": -0.012414826468726527,
+            "ci95_high": 0.0019472762880832339,
+            "gates_pass": false,
+            "qualifies": false
+          },
+          {
+            "cid": "N2",
+            "decoder": "nearest",
+            "mean": 8.622721529140051e-06,
+            "se": 0.006370438757558885,
+            "ci95_low": -0.01247720780900402,
+            "ci95_high": 0.0124944532520623,
+            "gates_pass": false,
+            "qualifies": false
+          },
+          {
+            "cid": "N2",
+            "decoder": "bayes",
+            "mean": -6.56806785926635e-05,
+            "se": 5.2004133343764774e-05,
+            "ci95_low": -0.00016760690699365818,
+            "ci95_high": 3.6245549808331176e-05,
+            "gates_pass": false,
+            "qualifies": false
+          },
+          {
+            "cid": "N3",
+            "decoder": "nearest",
+            "mean": 8.876726867645494e-05,
+            "se": 0.008178913109923542,
+            "ci95_low": -0.015941607859455732,
+            "ci95_high": 0.016119142396808644,
+            "gates_pass": false,
+            "qualifies": false
+          },
+          {
+            "cid": "N3",
+            "decoder": "bayes",
+            "mean": -0.0025679459811918256,
+            "se": 0.0025816321789733756,
+            "ci95_low": -0.007627852073309165,
+            "ci95_high": 0.0024919601109255145,
+            "gates_pass": false,
+            "qualifies": false
+          },
+          {
+            "cid": "N4",
+            "decoder": "nearest",
+            "mean": 0.005196261042690314,
+            "se": 0.0072850001863061,
+            "ci95_low": -0.009082076949836832,
+            "ci95_high": 0.01947459903521746,
+            "gates_pass": false,
+            "qualifies": false
+          },
+          {
+            "cid": "N4",
+            "decoder": "bayes",
+            "mean": -5.048340237806421e-05,
+            "se": 0.005162310767670333,
+            "ci95_low": -0.010168426584014957,
+            "ci95_high": 0.01006745977925883,
+            "gates_pass": false,
+            "qualifies": false
+          }
+        ]
+      },
+      "3072": {
+        "qualifies": false,
+        "checks": [
+          {
+            "cid": "S1",
+            "decoder": "nearest",
+            "mean": 0.0051107345892227206,
+            "se": 0.0036029334053806657,
+            "ci95_low": -0.00195088512401944,
+            "ci95_high": 0.012172354302464881,
+            "gates_pass": true,
+            "qualifies": false
+          },
+          {
+            "cid": "S1",
+            "decoder": "bayes",
+            "mean": -1.743347453586937e-05,
+            "se": 3.064931719324865e-05,
+            "ci95_low": -7.750503238537931e-05,
+            "ci95_high": 4.263808331364058e-05,
+            "gates_pass": true,
+            "qualifies": true
+          },
+          {
+            "cid": "S2",
+            "decoder": "nearest",
+            "mean": 0.0025772869568580297,
+            "se": 0.0068360092318699986,
+            "ci95_low": -0.010821044935590118,
+            "ci95_high": 0.015975618849306178,
+            "gates_pass": true,
+            "qualifies": false
+          },
+          {
+            "cid": "S2",
+            "decoder": "bayes",
+            "mean": 1.9381527480441443e-05,
+            "se": 2.8086275123165103e-05,
+            "ci95_low": -3.566656022084392e-05,
+            "ci95_high": 7.442961518172681e-05,
+            "gates_pass": true,
+            "qualifies": true
+          },
+          {
+            "cid": "S3",
+            "decoder": "nearest",
+            "mean": -0.012897744216851506,
+            "se": 0.011780920309070592,
+            "ci95_low": -0.035987923727365714,
+            "ci95_high": 0.0101924352936627,
+            "gates_pass": true,
+            "qualifies": false
+          },
+          {
+            "cid": "S3",
+            "decoder": "bayes",
+            "mean": -5.55407895877121e-05,
+            "se": 4.312087583926944e-05,
+            "ci95_low": -0.00014005615321450126,
+            "ci95_high": 2.8974574039077046e-05,
+            "gates_pass": true,
+            "qualifies": true
+          },
+          {
+            "cid": "S5",
+            "decoder": "nearest",
+            "mean": -0.010343700391787843,
+            "se": 0.008988605005758031,
+            "ci95_low": -0.027961042474329543,
+            "ci95_high": 0.007273641690753858,
+            "gates_pass": true,
+            "qualifies": false
+          },
+          {
+            "cid": "S5",
+            "decoder": "bayes",
+            "mean": -0.005112823879638438,
+            "se": 0.00624940043726441,
+            "ci95_low": -0.01736142366164521,
+            "ci95_high": 0.007135775902368334,
+            "gates_pass": true,
+            "qualifies": false
+          },
+          {
+            "cid": "N1",
+            "decoder": "nearest",
+            "mean": -0.002588927487828513,
+            "se": 0.005791237483854078,
+            "ci95_low": -0.013939544382100556,
+            "ci95_high": 0.00876168940644353,
+            "gates_pass": true,
+            "qualifies": false
+          },
+          {
+            "cid": "N1",
+            "decoder": "bayes",
+            "mean": -0.005150799662351417,
+            "se": 0.003663387445283153,
+            "ci95_low": -0.012330907116522398,
+            "ci95_high": 0.002029307791819563,
+            "gates_pass": true,
+            "qualifies": false
+          },
+          {
+            "cid": "N2",
+            "decoder": "nearest",
+            "mean": 0.010332620912385982,
+            "se": 0.0063655383607187765,
+            "ci95_low": -0.0021436050168306114,
+            "ci95_high": 0.022808846841602573,
+            "gates_pass": true,
+            "qualifies": false
+          },
+          {
+            "cid": "N2",
+            "decoder": "bayes",
+            "mean": -7.2177242449153875e-06,
+            "se": 2.170494838638403e-05,
+            "ci95_low": -4.975864136852768e-05,
+            "ci95_high": 3.532319287869691e-05,
+            "gates_pass": true,
+            "qualifies": true
+          },
+          {
+            "cid": "N3",
+            "decoder": "nearest",
+            "mean": 7.879519930505813e-05,
+            "se": 0.007280780170725111,
+            "ci95_low": -0.014191271714669152,
+            "ci95_high": 0.014348862113279268,
+            "gates_pass": true,
+            "qualifies": false
+          },
+          {
+            "cid": "N3",
+            "decoder": "bayes",
+            "mean": -4.432062142648048e-05,
+            "se": 3.1763395801699054e-05,
+            "ci95_low": -0.00010657573322449967,
+            "ci95_high": 1.7934490371538705e-05,
+            "gates_pass": true,
+            "qualifies": true
+          },
+          {
+            "cid": "N4",
+            "decoder": "nearest",
+            "mean": -0.002538778178688745,
+            "se": 0.005785987717091089,
+            "ci95_low": -0.013879105719178095,
+            "ci95_high": 0.008801549361800606,
+            "gates_pass": true,
+            "qualifies": false
+          },
+          {
+            "cid": "N4",
+            "decoder": "bayes",
+            "mean": 0.0025974481673373376,
+            "se": 0.004498962734433622,
+            "ci95_low": -0.006220356759940159,
+            "ci95_high": 0.011415253094614834,
+            "gates_pass": true,
+            "qualifies": false
+          }
+        ]
+      }
+    },
+    "training_cutoff": 4096,
+    "rule3_cost": {
+      "4096": {
+        "setup_seconds": 33.96796224999707,
+        "peak_rss_mb": 2223.21875,
+        "seconds_per_run": {
+          "nearest": 17.65330525850004,
+          "bayes": 16.748865491700418
+        }
+      },
+      "3072": {
+        "setup_seconds": 21.78835970799264,
+        "peak_rss_mb": 1408.9375,
+        "seconds_per_run": {
+          "nearest": 12.786373629499575,
+          "bayes": 13.144052425200062
+        }
+      },
+      "2048": {
+        "setup_seconds": 9.807066749999649,
+        "peak_rss_mb": 1077.84375,
+        "seconds_per_run": {
+          "nearest": 9.65658914980013,
+          "bayes": 9.762428645903128
+        }
+      },
+      "1024": {
+        "setup_seconds": 1.4169461670098826,
+        "peak_rss_mb": 588.921875,
+        "seconds_per_run": {
+          "nearest": 5.466912800098362,
+          "bayes": 5.068345770800079
+        }
+      }
+    }
+  },
+  "wall_seconds": 380.7767601250089,
+  "complete": true
+}
