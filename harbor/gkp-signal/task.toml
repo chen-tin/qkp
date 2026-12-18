@@ -1,0 +1,17 @@
+schema_version = "1.4"
+artifacts = ["/app/decoder.py"]
+
+[agent]
+timeout_sec = 600
+
+[environment]
+network_mode = "no-network"
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 900
+
+[verifier.environment]
+network_mode = "no-network"
+memory_mb = 8192
+cpus = 2

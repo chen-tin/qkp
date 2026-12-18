@@ -1,0 +1,44 @@
+{
+  "kind": "scored",
+  "reward": 0.9541582550929641,
+  "reference_fidelity": 0.9541062642821846,
+  "paired_difference": 5.199081077969051e-05,
+  "trajectories": 24,
+  "hardware": {
+    "target": "iCEstick HX1K-TQ144",
+    "constraint_mhz": 12,
+    "clocks": {
+      "clk$SB_IO_IN_$glb_clk": {
+        "achieved": 162.7604217529297,
+        "constraint": 12
+      }
+    },
+    "utilization": {
+      "ICESTORM_LC": {
+        "available": 1280,
+        "used": 85
+      },
+      "ICESTORM_PLL": {
+        "available": 1,
+        "used": 0
+      },
+      "ICESTORM_RAM": {
+        "available": 16,
+        "used": 0
+      },
+      "SB_GB": {
+        "available": 8,
+        "used": 4
+      },
+      "SB_IO": {
+        "available": 112,
+        "used": 4
+      },
+      "SB_WARMBOOT": {
+        "available": 1,
+        "used": 0
+      }
+    },
+    "bitstream_sha256": "fa6889a81a81af30492e8e2ebe1d6bfe1ef0e9c5277526cae741e9b4ae2f618f"
+  }
+}

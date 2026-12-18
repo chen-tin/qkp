@@ -1,0 +1,17 @@
+name: GKP FPGA build
+on:
+  push:
+    paths: ['harbor/gkp-signal/**', 'rl/llm_env/sandbox.py', '.github/workflows/gkp-fpga.yml']
+  pull_request:
+    paths: ['harbor/gkp-signal/**', 'rl/llm_env/sandbox.py', '.github/workflows/gkp-fpga.yml']
+permissions:
+  contents: read
+jobs:
+  build-and-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y yosys nextpnr-ice40 fpga-icestorm fpga-icestorm-chipdb iverilog python3-numpy
+      - run: /usr/bin/python3 harbor/gkp-signal/hardware/check_build.py
+      - run: /usr/bin/python3 harbor/gkp-signal/hardware/test_resource_score.py

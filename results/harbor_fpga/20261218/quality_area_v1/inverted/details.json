@@ -1,0 +1,91 @@
+{
+  "kind": "scored",
+  "reward": 0.0,
+  "reference_fidelity": 0.9541582550929643,
+  "paired_difference": -0.521874933628335,
+  "trajectories": 24,
+  "per_seed_difference": {
+    "26121731": -0.5586987168510457,
+    "26121732": -0.4850511504056246
+  },
+  "grading_version": "fpga-quality-area-v1",
+  "candidate_fidelity": 0.4322833214646293,
+  "quality_margin": 0.01,
+  "quality_passed": false,
+  "candidate_area": 0.0796875,
+  "reference_area": 0.0671875,
+  "reference_hardware": {
+    "target": "iCEstick HX1K-TQ144",
+    "constraint_mhz": 12,
+    "clocks": {
+      "clk$SB_IO_IN_$glb_clk": {
+        "achieved": 180.0504150390625,
+        "constraint": 12
+      }
+    },
+    "utilization": {
+      "ICESTORM_LC": {
+        "available": 1280,
+        "used": 86
+      },
+      "ICESTORM_PLL": {
+        "available": 1,
+        "used": 0
+      },
+      "ICESTORM_RAM": {
+        "available": 16,
+        "used": 0
+      },
+      "SB_GB": {
+        "available": 8,
+        "used": 1
+      },
+      "SB_IO": {
+        "available": 96,
+        "used": 4
+      },
+      "SB_WARMBOOT": {
+        "available": 1,
+        "used": 0
+      }
+    },
+    "bitstream_sha256": "36257da16ba4fd7c3be6ae125d955c3e9b9f1276a28118c97781fddc78ab4cee"
+  },
+  "hardware": {
+    "target": "iCEstick HX1K-TQ144",
+    "constraint_mhz": 12,
+    "clocks": {
+      "clk$SB_IO_IN_$glb_clk": {
+        "achieved": 180.7011260986328,
+        "constraint": 12
+      }
+    },
+    "utilization": {
+      "ICESTORM_LC": {
+        "available": 1280,
+        "used": 102
+      },
+      "ICESTORM_PLL": {
+        "available": 1,
+        "used": 0
+      },
+      "ICESTORM_RAM": {
+        "available": 16,
+        "used": 0
+      },
+      "SB_GB": {
+        "available": 8,
+        "used": 1
+      },
+      "SB_IO": {
+        "available": 96,
+        "used": 4
+      },
+      "SB_WARMBOOT": {
+        "available": 1,
+        "used": 0
+      }
+    },
+    "bitstream_sha256": "02489094672a764804c10784449734daf60dade974f1ccdf01edfa7251c8f045"
+  }
+}

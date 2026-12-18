@@ -1,0 +1,91 @@
+{
+  "kind": "scored",
+  "reward": 0.5,
+  "reference_fidelity": 0.9541582550929641,
+  "paired_difference": 0.0,
+  "trajectories": 24,
+  "per_seed_difference": {
+    "26121731": 0.0,
+    "26121732": 0.0
+  },
+  "grading_version": "fpga-quality-area-v1",
+  "candidate_fidelity": 0.9541582550929641,
+  "quality_margin": 0.01,
+  "quality_passed": true,
+  "candidate_area": 0.06640625,
+  "reference_area": 0.06640625,
+  "reference_hardware": {
+    "target": "iCEstick HX1K-TQ144",
+    "constraint_mhz": 12,
+    "clocks": {
+      "clk$SB_IO_IN_$glb_clk": {
+        "achieved": 162.7604217529297,
+        "constraint": 12
+      }
+    },
+    "utilization": {
+      "ICESTORM_LC": {
+        "available": 1280,
+        "used": 85
+      },
+      "ICESTORM_PLL": {
+        "available": 1,
+        "used": 0
+      },
+      "ICESTORM_RAM": {
+        "available": 16,
+        "used": 0
+      },
+      "SB_GB": {
+        "available": 8,
+        "used": 4
+      },
+      "SB_IO": {
+        "available": 112,
+        "used": 4
+      },
+      "SB_WARMBOOT": {
+        "available": 1,
+        "used": 0
+      }
+    },
+    "bitstream_sha256": "fa6889a81a81af30492e8e2ebe1d6bfe1ef0e9c5277526cae741e9b4ae2f618f"
+  },
+  "hardware": {
+    "target": "iCEstick HX1K-TQ144",
+    "constraint_mhz": 12,
+    "clocks": {
+      "clk$SB_IO_IN_$glb_clk": {
+        "achieved": 162.7604217529297,
+        "constraint": 12
+      }
+    },
+    "utilization": {
+      "ICESTORM_LC": {
+        "available": 1280,
+        "used": 85
+      },
+      "ICESTORM_PLL": {
+        "available": 1,
+        "used": 0
+      },
+      "ICESTORM_RAM": {
+        "available": 16,
+        "used": 0
+      },
+      "SB_GB": {
+        "available": 8,
+        "used": 4
+      },
+      "SB_IO": {
+        "available": 112,
+        "used": 4
+      },
+      "SB_WARMBOOT": {
+        "available": 1,
+        "used": 0
+      }
+    },
+    "bitstream_sha256": "fa6889a81a81af30492e8e2ebe1d6bfe1ef0e9c5277526cae741e9b4ae2f618f"
+  }
+}

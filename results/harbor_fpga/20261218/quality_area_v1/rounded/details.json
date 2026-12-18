@@ -1,0 +1,91 @@
+{
+  "kind": "scored",
+  "reward": 0.524390243902439,
+  "reference_fidelity": 0.9541582550929643,
+  "paired_difference": 0.00021678690019323368,
+  "trajectories": 24,
+  "per_seed_difference": {
+    "26121731": 0.0004798280076428185,
+    "26121732": -4.6254207256351175e-05
+  },
+  "grading_version": "fpga-quality-area-v1",
+  "candidate_fidelity": 0.9543750419931575,
+  "quality_margin": 0.01,
+  "quality_passed": true,
+  "candidate_area": 0.0609375,
+  "reference_area": 0.0671875,
+  "reference_hardware": {
+    "target": "iCEstick HX1K-TQ144",
+    "constraint_mhz": 12,
+    "clocks": {
+      "clk$SB_IO_IN_$glb_clk": {
+        "achieved": 180.0504150390625,
+        "constraint": 12
+      }
+    },
+    "utilization": {
+      "ICESTORM_LC": {
+        "available": 1280,
+        "used": 86
+      },
+      "ICESTORM_PLL": {
+        "available": 1,
+        "used": 0
+      },
+      "ICESTORM_RAM": {
+        "available": 16,
+        "used": 0
+      },
+      "SB_GB": {
+        "available": 8,
+        "used": 1
+      },
+      "SB_IO": {
+        "available": 96,
+        "used": 4
+      },
+      "SB_WARMBOOT": {
+        "available": 1,
+        "used": 0
+      }
+    },
+    "bitstream_sha256": "36257da16ba4fd7c3be6ae125d955c3e9b9f1276a28118c97781fddc78ab4cee"
+  },
+  "hardware": {
+    "target": "iCEstick HX1K-TQ144",
+    "constraint_mhz": 12,
+    "clocks": {
+      "clk$SB_IO_IN_$glb_clk": {
+        "achieved": 172.8309783935547,
+        "constraint": 12
+      }
+    },
+    "utilization": {
+      "ICESTORM_LC": {
+        "available": 1280,
+        "used": 78
+      },
+      "ICESTORM_PLL": {
+        "available": 1,
+        "used": 0
+      },
+      "ICESTORM_RAM": {
+        "available": 16,
+        "used": 0
+      },
+      "SB_GB": {
+        "available": 8,
+        "used": 1
+      },
+      "SB_IO": {
+        "available": 96,
+        "used": 4
+      },
+      "SB_WARMBOOT": {
+        "available": 1,
+        "used": 0
+      }
+    },
+    "bitstream_sha256": "107bcadbaf3790c9457ec1e7b0764d6315914052bd49ad9ff7b04dc566dcdab1"
+  }
+}
